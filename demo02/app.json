@@ -1,42 +1,42 @@
 {
-  "pages":[
+  "pages": [
     "pages/home/index",
     "pages/sort/index",
     "pages/user/user",
     "pages/release/index",
+    "pages/detail/detail",
     "pages/search/index"
   ],
-  "window":{
-		"backgroundTextStyle": "light",
-		"navigationBarBackgroundColor": "#851de0",
-		"navigationBarTitleText": "校园二手购",
-		"navigationBarTextStyle": "white"
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#851de0",
+    "navigationBarTitleText": "校园二手购",
+    "navigationBarTextStyle": "white"
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json",
-
   "tabBar": {
-		"selectedColor": "#851DE0",
-		"color": "#cdcdcd",
-		"list": [
-			{
-				"pagePath": "pages/home/index",
-				"text": "首页",
-				"iconPath": "static/icon32/tarBar/home1.png",
-				"selectedIconPath": "static/icon32/tarBar/home1Selected.png"
-			},
-			{
-				"pagePath": "pages/sort/index",
-				"text": "分类",
-				"iconPath": "static/icon32/tarBar/sort1.png",
-				"selectedIconPath": "static/icon32/tarBar/sort1Selected.png"
+    "selectedColor": "#851DE0",
+    "color": "#cdcdcd",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "static/icon32/tarBar/home1.png",
+        "selectedIconPath": "static/icon32/tarBar/home1Selected.png"
       },
-			{
-				"pagePath": "pages/user/user",
-				"text": "我的",
-				"iconPath": "static/icon32/tarBar/user1.png",
-				"selectedIconPath": "static/icon32/tarBar/user1Selected.png"
-			}
-		]
-	}
+      {
+        "pagePath": "pages/sort/index",
+        "text": "分类",
+        "iconPath": "static/icon32/tarBar/sort1.png",
+        "selectedIconPath": "static/icon32/tarBar/sort1Selected.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的",
+        "iconPath": "static/icon32/tarBar/user1.png",
+        "selectedIconPath": "static/icon32/tarBar/user1Selected.png"
+      }
+    ]
+  }
 }

@@ -1,0 +1,119 @@
+/* pages/detail/detail.wxss */
+/*图片展示块样式*/
+.display-box {
+    padding: 10rpx 15rpx;
+    margin: 10rpx 0;
+    overflow: hidden;
+    background-color: white;
+
+}
+
+.display-box > swiper {
+    height: 500rpx;
+}
+
+swiper-item {
+    border-radius: 10rpx;
+    overflow: hidden;
+}
+
+/*用户信息模块*/
+.user-message {
+    display: table;
+    width: 100%;
+    vertical-align: top;
+    background-color: white;
+    padding: 10rpx;
+}
+
+.user-message-container {
+    display: table-row;
+}
+
+.user-image, .user-information {
+    display: table-cell;
+    padding: 20rpx 0;
+    vertical-align: top;
+}
+
+.user-image {
+    width: 15%;
+}
+
+.user-image image {
+    display: block;
+    margin: 0 auto;
+    height: 80rpx;
+    width: 80rpx;
+    border-radius: 40rpx;
+}
+
+.user-name {
+    margin-right: 20rpx;
+    font-size: 1rem;
+    letter-spacing: 0.2rpx;
+    font-weight: bold;
+}
+
+.user-arrive-time {
+    color: slategrey;
+    display: block;
+    font-size: 0.75rem;
+}
+
+.image-v {
+    width: 1rem;
+    height: 1rem;
+    display: inline-block;
+    margin-left: 5rpx;
+}
+
+/*菜单留言购买浮动板块*/
+.menu {
+    background-color: white;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 15rpx;
+    position: fixed;
+    bottom: 0;
+}
+
+.menu-image {
+    margin-left: 30rpx;
+}
+.menu-image image {
+    width: 45rpx;
+    height: 45rpx;
+    display: block;
+}
+.menu-image text{
+    display: block;
+    font-size: .75rem;
+    color: #242223;
+    letter-spacing: 2rpx;
+}
+
+.menu button{
+    width: 180rpx!important;
+    display: inline;
+    padding: 10rpx 0;
+    background-image: radial-gradient(#AD130E, #AD2A26);
+    color: white;
+    border-radius: 20rpx;
+    margin: 0 30rpx 0 0!important;
+    font-weight: normal;
+    font-size: .95rem;
+}
+
+.menu button:checked{
+    background-image: radial-gradient(#AD2A26, #AD130E);
+}
+
+/*占位*/
+.vacant {
+    height: 100rpx;
+    width: 100%;
+}
