@@ -4,40 +4,40 @@ Page({
     StatusBar: app.globalData.StatusBar,
     CustomBar: app.globalData.CustomBar,
     iconList: [{
-      icon: 'cardboardfill',
+      icon: 'game',
       color: 'red',
       badge: 120,
-      name: 'VR'
+      name: '游戏外设'
     }, {
-      icon: 'recordfill',
+      icon: 'mobile',
       color: 'orange',
       badge: 1,
-      name: '录像'
+      name: '二手手机'
     }, {
-      icon: 'picfill',
+      icon: 'clothes',
       color: 'yellow',
       badge: 0,
-      name: '图像'
+      name: '服装箱包'
     }, {
-      icon: 'noticefill',
+      icon: 'taxi',
       color: 'olive',
       badge: 22,
-      name: '通知'
+      name: '交通工具'
     }, {
-      icon: 'upstagefill',
+      icon: 'ticket',
       color: 'cyan',
       badge: 0,
-      name: '排行榜'
+      name: '票券转让'
     }, {
-      icon: 'clothesfill',
+      icon: 'camerarotate',
       color: 'blue',
       badge: 0,
-      name: '皮肤'
+      name: '数码产品'
     }, {
-      icon: 'discoverfill',
+      icon: 'shopfill',
       color: 'purple',
       badge: 0,
-      name: '发现'
+      name: '二手电器'
     }, {
       icon: 'questionfill',
       color: 'mauve',

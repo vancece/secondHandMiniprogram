@@ -15,26 +15,26 @@
   "sitemapLocation": "sitemap.json",
 
   "tabBar": {
-		"selectedColor": "#50b349",
+		"selectedColor": "#851DE0",
 		"color": "#cdcdcd",
 		"list": [
 			{
 				"pagePath": "pages/home/index",
 				"text": "首页",
-				"iconPath": "static/icon32/tarBar/home.png",
-				"selectedIconPath": "static/icon32/tarBar/homeSelected.png"
+				"iconPath": "static/icon32/tarBar/home1.png",
+				"selectedIconPath": "static/icon32/tarBar/home1Selected.png"
 			},
 			{
 				"pagePath": "pages/sort/index",
 				"text": "分类",
-				"iconPath": "static/icon32/tarBar/sort.png",
-				"selectedIconPath": "static/icon32/tarBar/sortSelected.png"
+				"iconPath": "static/icon32/tarBar/sort1.png",
+				"selectedIconPath": "static/icon32/tarBar/sort1Selected.png"
       },
 			{
 				"pagePath": "pages/user/index",
 				"text": "我的",
-				"iconPath": "static/icon32/tarBar/user.png",
-				"selectedIconPath": "static/icon32/tarBar/userSelected.png"
+				"iconPath": "static/icon32/tarBar/user1.png",
+				"selectedIconPath": "static/icon32/tarBar/user1Selected.png"
 			}
 		]
 	}
