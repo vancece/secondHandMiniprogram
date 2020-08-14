@@ -1,5 +1,7 @@
 {
   "usingComponents": {
-    "searchbar-real": "/components/searchbar-real/searchbar-real"
-  }
+    "searchbar-real": "/components/searchbar-real/searchbar-real",
+    "goods": "/components/goods/goods"
+  },
+  "navigationBarTitleText": "搜索"
 }

@@ -1,2 +1,63 @@
-<!--pages/release/index.wxml-->
-<text>pages/release/index.wxml</text>
+	<view class="cu-form-group align-start">
+		<view class="title">商品描述</view>
+		<textarea maxlength="-1" disabled="{{modalName!=null}}" bindinput="textareaBInput" placeholder="请输入对商品的描述"></textarea>
+	</view>
+
+    <view class="picture-box">
+        <view class="cu-bar bg-white ">
+            <view class="action">
+                图片上传
+            </view>
+            <view class="action">
+                {{imgList.length}}/8
+            </view>
+        </view>
+        <view class="cu-form-group">
+            <view class="grid col-4 grid-square flex-sub">
+                <view class="bg-img" wx:for="{{imgList}}" wx:key="{{index}}" bindtap="ViewImage" data-url="{{imgList[index]}}">
+                    <image src='{{imgList[index]}}' mode='aspectFill'></image>
+                    <view class="cu-tag bg-red" catchtap="DelImg" data-index="{{index}}">
+                        <text class="cuIcon-close"></text>
+                    </view>
+                </view>
+                <view class="solids" bindtap="ChooseImage" wx:if="{{imgList.length<4}}">
+                    <text class="cuIcon-cameraadd"></text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+	<view class="cu-form-group ">
+		<view class="title">商品分类</view>
+		<picker bindchange="PickerChange" value="{{index}}" range="{{picker}}">
+			<view class="picker">
+				{{index?picker[index]:'选择商品分类'}}
+			</view>
+		</picker>
+	</view>
+
+    <view class="is-new">
+        <view class="cu-form-group">
+            <view class="title">是否全新</view>
+            <switch></switch>
+        </view>
+    </view>
+
+    <view class="cu-form-group">
+		<view class="title">不接受还价</view>
+		<switch class="red sm" checked></switch>
+	</view>
+
+    <view class="cu-form-group">
+		<view class="title">购入价</view>
+		<input placeholder="购买价格"></input>
+	</view>
+
+    <view class="cu-form-group">
+		<view class="title">现卖价</view>
+		<input placeholder="现售价格"></input>
+	</view>
+
+    <view class="cu-bar btn-group margin-top">
+        <button class="cu-btn bg-green shadow-blur round lg">发布</button>
+    </view>
