@@ -2,7 +2,7 @@
   "pages":[
     "pages/home/index",
     "pages/sort/index",
-    "pages/user/index",
+    "pages/user/user",
     "pages/release/index"
   ],
   "window":{

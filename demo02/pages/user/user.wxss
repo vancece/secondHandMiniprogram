@@ -1,0 +1,47 @@
+.page {
+  height: 100Vh;
+  width: 100vw;
+}
+
+.page.show {
+  overflow: hidden;
+}
+
+.switch-sex::after {
+  content: "\e716";
+}
+
+.switch-sex::before {
+  content: "\e7a9";
+}
+
+.switch-music::after {
+  content: "\e66a";
+}
+
+.switch-music::before {
+  content: "\e6db";
+}
+
+.cu-avatar.la {
+  width: 110rpx;
+  height: 110rpx;
+  margin-right: 10rpx;
+}
+
+.cu-list.menu {
+  background-color: white;
+}
+
+.special-item {
+  background-color: white;
+  margin: 30rpx;
+}
+
+.cu-list.grid.no-border {
+  padding: 0 10rpx!important;
+}
+.cu-list.grid.no-border>.cu-item {
+  padding-top: 2rpx!important;
+  padding-bottom: 5rpx!important;
+}
