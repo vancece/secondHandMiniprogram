@@ -36,6 +36,18 @@
         "text": "我的",
         "iconPath": "static/icon32/tarBar/user1.png",
         "selectedIconPath": "static/icon32/tarBar/user1Selected.png"
+      },
+      {
+        "pagePath": "pages/detail/detail",
+        "text": "detail测试",
+        "iconPath": "static/icon32/tarBar/user1.png",
+        "selectedIconPath": "static/icon32/tarBar/user1Selected.png"
+      },
+      {
+        "pagePath": "pages/release/index",
+        "text": "release测试",
+        "iconPath": "static/icon32/tarBar/user1.png",
+        "selectedIconPath": "static/icon32/tarBar/user1Selected.png"
       }
     ]
   }
