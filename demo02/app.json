@@ -31,7 +31,7 @@
 				"selectedIconPath": "static/icon32/tarBar/sort1Selected.png"
       },
 			{
-				"pagePath": "pages/user/index",
+				"pagePath": "pages/user/user",
 				"text": "我的",
 				"iconPath": "static/icon32/tarBar/user1.png",
 				"selectedIconPath": "static/icon32/tarBar/user1Selected.png"
