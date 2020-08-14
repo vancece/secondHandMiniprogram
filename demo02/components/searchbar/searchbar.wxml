@@ -19,7 +19,7 @@
         <view>{{item.text}}</view>
     </mp-cell>
 </mp-cells>
-<!-- <view class="search-tips-box">
+<view class="search-tips-box">
     <text class="search-tips">二手书</text>
     <text class="search-tips">数码产品</text>
     <text class="search-tips">服装箱包</text>
@@ -27,4 +27,4 @@
  
 
 
-</view> -->
+</view>
