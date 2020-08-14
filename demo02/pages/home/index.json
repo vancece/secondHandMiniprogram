@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "searchbar": "/components/searchbar/searchbar",
+    "card-swiper": "/components/card-swiper/card-swiper",
+    "list-menu": "/components/list-menu/list-menu",
+    "goods": "/components/goods/goods"
+  }
+
+}

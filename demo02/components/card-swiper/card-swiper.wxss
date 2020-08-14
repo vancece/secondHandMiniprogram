@@ -1,0 +1,3 @@
+.card-swiper {
+	background: linear-gradient(to top,white 60%,#aa26da 60%,#851de0 90%);
+}
