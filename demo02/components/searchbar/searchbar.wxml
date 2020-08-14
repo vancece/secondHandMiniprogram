@@ -1,5 +1,5 @@
 <view class="weui-search-bar {{extClass}}">
-    <view class="weui-search-bar__form">
+    <navigator class="weui-search-bar__form" url="/pages/search/index">
         <view class="weui-search-bar__box">
             <icon class="weui-icon-search_in-box" type="search" size="18"></icon>
             <input type="text" class="weui-search-bar__input" placeholder="{{placeholder}}" value="{{value}}" focus="{{focus}}" bindblur="inputBlur" bindfocus="inputFocus" bindinput="inputChange" />
@@ -11,7 +11,7 @@
             <icon class="weui-icon-search" type="search" size="18"></icon>
             <view class="weui-search-bar__text">搜索</view>
         </label>
-    </view>
+    </navigator>
     <view wx:if="{{cancel && searchState}}" class="weui-search-bar__cancel-btn" bindtap="hideInput">{{cancelText}}</view>
 </view>
 <mp-cells class="searchbar-result  {{extClass}}" wx:if="{{searchState && result.length > 0}}">
@@ -19,12 +19,11 @@
         <view>{{item.text}}</view>
     </mp-cell>
 </mp-cells>
-<view class="search-tips-box">
+<!-- <view class="search-tips-box">
     <text class="search-tips">二手书</text>
     <text class="search-tips">数码产品</text>
     <text class="search-tips">服装箱包</text>
     <text class="search-tips">家具家电</text>
- 
 
 
-</view>
+</view> -->

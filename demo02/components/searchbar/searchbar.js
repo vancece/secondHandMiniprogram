@@ -163,7 +163,7 @@ Component({
         showInput: function showInput() {
             this.setData({
                 focus: true,
-                searchState: true
+                searchState: false
             });
         },
         hideInput: function hideInput() {

@@ -3,7 +3,8 @@
     "pages/home/index",
     "pages/sort/index",
     "pages/user/user",
-    "pages/release/index"
+    "pages/release/index",
+    "pages/search/index"
   ],
   "window":{
 		"backgroundTextStyle": "light",

@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "searchbar-real": "/components/searchbar-real/searchbar-real"
+  }
+}
