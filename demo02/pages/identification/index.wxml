@@ -1,0 +1,94 @@
+	<view class="cu-form-group ">
+		<view class="title">本人姓名</view>
+		<input placeholder="请输入姓名"></input>
+	</view>
+	<view class="cu-form-group">
+		<view class="title">身份证号</view>
+		<input placeholder="请输入身份证号码"></input>
+    </view>
+    
+    <view class="cu-form-group">
+		<view class="title">手机号码</view>
+		<input placeholder="输入框带标签"></input>
+		<view class="cu-capsule radius">
+			<view class="cu-tag bg-blue">
+				+86
+			</view>
+			<view class="cu-tag line-blue">
+				中国大陆
+			</view>
+		</view>
+	</view>
+
+    <view class="cu-form-group">
+		<view class="title">学校名称</view>
+		<input placeholder="请输入学校名称"></input>
+    </view>
+
+    
+    <view class="cu-form-group">
+		<view class="title">学校地址选择</view>
+		<picker mode="region" bindchange="RegionChange" value="{{region}}" custom-item="{{customItem}}">
+			<view class="picker">
+				{{region[0]}}，{{region[1]}}，{{region[2]}}
+			</view>
+		</picker>
+    </view>
+    
+
+    <view class="cu-form-group">
+		<view class="title">学历</view>
+		<picker bindchange="PickerChange" value="{{choosePicker}}" range="{{picker}}">
+			<view class="picker">
+				{{choosePicker?picker[choosePicker]:'请选择学历'}}
+			</view>
+		</picker>
+    </view>
+    
+    <view class="cu-form-group">
+		<view class="title">入学年份</view>
+		<picker bindchange="YearChange" value="{{chooseYear}}" range="{{year}}">
+			<view class="picker">
+				{{chooseYear?year[chooseYear]:'请选择入学年份'}}
+			</view>
+		</picker>
+    </view>
+    
+    <view class="cu-form-group">
+		<view class="title">学制</view>
+		<picker bindchange="schoolYearChange" value="{{chooseschoolYear}}" range="{{schoolYear}}">
+			<view class="picker">
+				{{chooseschoolYear?schoolYear[chooseschoolYear]:'请选择学制'}}
+			</view>
+		</picker>
+    </view>
+    
+    <view class="picture-box picture">
+        <view class="cu-bar bg-white ">
+            <view class="action">
+                上传学生证
+            </view>
+            <view class="action">
+                {{imgList.length}}/2
+            </view>
+        </view>
+        <view class="cu-form-group">
+            <view class="grid col-4 grid-square flex-sub">
+                <view class="bg-img" wx:for="{{imgList}}" wx:key="{{index}}" bindtap="ViewImage" data-url="{{imgList[index]}}">
+                    <image src='{{imgList[index]}}' mode='aspectFill'></image>
+                    <view class="cu-tag bg-red" catchtap="DelImg" data-index="{{index}}">
+                        <text class="cuIcon-close"></text>
+                    </view>
+                </view>
+                <view class="solids" bindtap="ChooseImage" wx:if="{{imgList.length<2}}">
+                    <text class="cuIcon-cameraadd"></text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+
+    
+    <view class="cu-bar btn-group btn">
+        <button class="cu-btn bg-green shadow-blur round lg">申请认证</button>
+    </view>

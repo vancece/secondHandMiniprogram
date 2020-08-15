@@ -1,0 +1,7 @@
+/* pages/identification/index.wxss */
+.picture{
+    border-top: 1px solid #eee;
+}
+.btn{
+    margin-top: 5rpx;
+}

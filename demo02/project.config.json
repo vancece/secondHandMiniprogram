@@ -98,6 +98,27 @@
 					"id": -1,
 					"name": "我的发布",
 					"pathName": "pages/mypost/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "学生认证",
+					"pathName": "pages/identification/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "常见问题",
+					"pathName": "pages/question/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "商品详情",
+					"pathName": "pages/detail/detail",
 					"scene": null
 				}
 			]
