@@ -1,0 +1,41 @@
+
+.main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+textarea {
+    height: 70rpx!important;
+    box-sizing: border-box!important;
+    display: block;
+    border: 1px solid #EEEEEE;
+    padding: 9rpx 10rpx!important;
+    border-radius: 15rpx;
+    background-color: #f2f7f5;
+    color: #423a3c;
+    font-size: .95rem;
+    letter-spacing: 1.5rpx;
+    width: 100%;
+}
+
+.comment-bar {
+    width: 80%;
+}
+
+.submit {
+    display: block;
+    color: white!important;
+    font-weight: normal;
+    letter-spacing: 2rpx;
+    font-size: .95rem;
+    padding: 10rpx 0!important;
+    width: 200rpx!important;
+    margin: 0 20rpx!important;
+    background-image: radial-gradient(#839DF9, #407EF9);
+    border-radius: 12rpx;
+}
+
+
+.cu-form-group .title {
+    min-width: calc(4em + 30rpx);
+}

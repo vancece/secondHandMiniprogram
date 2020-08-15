@@ -129,17 +129,22 @@
     </view>
 
 </view>
-<!--菜单留言购买浮动板块-->
-<view class="menu solids-top">
-    <view class="menu-image">
-        <image src="/static/icon/response.png"></image>
-        <text>留言</text>
+        <!--菜单留言购买浮动板块-->
+<view class="menu solids-top cu-form-group" adjust-position="true">
+    <view class="menu-image" wx:if="{{!commentBarShow}}">
+        <image src="/static/icon/response.png" bindtap="tapName"></image>
     </view>
-<!--    按钮-->
-   <button>
-       我想要
-   </button>
+    <!--    按钮-->
+    <button class="leave-message-button" wx:if="{{!commentBarShow}}">
+        我想要
+    </button>
+    <!--    * @Param: disable记录是否禁用搜索框，placeholder记录输入框的提示信息，button-message记录按钮显示字，button-disable记录按钮是否能按下-->
+
+    <comment-bar bind:lost="fuck" wx:if="{{commentBarShow}}" class="comment-bar {{commentBarshow?'display-none':''}}" disable="{{false}}" placeholder="输入留言信息"
+                 button-message="留言" button-disable="{{false}}"></comment-bar>
+    <!--    提交留言按钮-->
 </view>
-<!--仅仅起到占位作用-->
+
+        <!--仅仅起到占位作用-->
 <view class="vacant">
 </view>

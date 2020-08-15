@@ -96,7 +96,7 @@ swiper-item {
     letter-spacing: 2rpx;
 }
 
-.menu button{
+.leave-message-button{
     width: 180rpx!important;
     display: inline;
     padding: 10rpx 0;
@@ -108,12 +108,16 @@ swiper-item {
     font-size: .95rem;
 }
 
-.menu button:checked{
-    background-image: radial-gradient(#AD2A26, #AD130E);
+/*留言输入*/
+comment-bar {
+    width: 100%;
 }
-
 /*占位*/
 .vacant {
     height: 100rpx;
     width: 100%;
+}
+
+.display-none {
+    display: none;
 }
