@@ -9,7 +9,9 @@
     "pages/chat/index",
     "pages/chatting/index",
     "pages/user-information/index",
-    "pages/mypost/index"
+    "pages/mypost/index",
+    "pages/identification/index",
+    "pages/question/index"
   ],
   "window": {
     "backgroundTextStyle": "light",
