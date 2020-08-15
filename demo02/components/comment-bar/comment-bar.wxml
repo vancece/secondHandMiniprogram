@@ -1,0 +1,18 @@
+<!--
+* @FileName: comment-bar
+* @FilePath: I:\WeiXin\ershougou\demo02\components\comment-bar\comment-bar.wxml
+* @Author: vancece
+* @Email: vancece@outlook.com
+* @CreatedTime: 2020/8/15 15:21
+* @LastChangeTime: 15:21
+* @Declaration: 评论输入
+* @Param: disable记录是否禁用搜索框，placeholder记录输入框的提示信息，button-message记录按钮显示字，button-disable记录按钮是否能按下
+* @ParentFunction: 当input失去焦点时，触发lost事件，父组件绑定方法：bind:lost="父组件的函数"
+-->
+<view class="main cu-form-group">
+    <view class="comment-bar">
+        <textarea class="weui-input" disabled="{{disable}}" maxlength="255" type="text" confirm-type="done" focus auto-focus placeholder="{{placeholder}}" bindblur="lostFocus"/>
+    </view>
+    <button class="submit cu-btn shadow" disabled="{{buttonDisable}}">{{buttonMessage}}</button>
+</view>
+
