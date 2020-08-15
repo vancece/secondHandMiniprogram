@@ -1,0 +1,50 @@
+/*用户信息模块*/
+.user-message {
+    display: table;
+    width: 100%;
+    vertical-align: top;
+    background-color: white;
+    padding: 10rpx;
+}
+
+.user-message-container {
+    display: table-row;
+}
+
+.user-image, .user-information {
+    display: table-cell;
+    padding: 20rpx 0;
+    vertical-align: top;
+}
+
+.user-image {
+    width: 15%;
+}
+
+.user-image image {
+    display: block;
+    margin: 0 auto;
+    height: 80rpx;
+    width: 80rpx;
+    border-radius: 40rpx;
+}
+
+.user-name {
+    margin-right: 20rpx;
+    font-size: 1rem;
+    letter-spacing: 0.2rpx;
+    font-weight: bold;
+}
+
+.user-arrive-time {
+    color: slategrey;
+    display: block;
+    font-size: 0.75rem;
+}
+
+.image-v {
+    width: 1rem;
+    height: 1rem;
+    display: inline-block;
+    margin-left: 5rpx;
+}

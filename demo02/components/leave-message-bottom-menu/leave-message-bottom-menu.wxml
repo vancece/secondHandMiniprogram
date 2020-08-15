@@ -1,0 +1,26 @@
+<!--
+* @FileName: leave-message-bottom-menu
+* @FilePath: I:\WeiXin\ershougou\demo02\components\leave-message-bottom-menu\leave-message-bottom-menu.wxml
+* @Author: vancece
+* @Email: vancece@outlook.com
+* @CreatedTime: 2020/8/15 23:02
+* @LastChangeTime: 23:02
+* @Declaration: 留言板底部菜单
+-->
+<view class="menu solids-top cu-form-group" auto-position="{{true}}">
+    <view class="menu-image" wx:if="{{!commentBarShow}}">
+        <image src="/static/icon/response.png" bindtap="tapName"></image>
+        <image src="/static/icon/favorite.png" bindtap="addToFavorite"></image>
+        <image src="/static/icon/already-favorite.png" bindtap="cancelFavorite"></image>
+    </view>
+    <!--    按钮-->
+    <button class="leave-message-button" wx:if="{{!commentBarShow}}">
+        我想要
+    </button>
+    <!--    * @Param: disable记录是否禁用搜索框，placeholder记录输入框的提示信息，button-message记录按钮显示字，button-disable记录按钮是否能按下-->
+
+    <comment-bar bind:lost="fuck" wx:if="{{commentBarShow}}" class="comment-bar {{commentBarshow?'display-none':''}}"
+                 disable="{{false}}" placeholder="输入留言信息"
+                 button-message="留言" button-disable="{{false}}"></comment-bar>
+    <!--    提交留言按钮-->
+</view>

@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "comment-bar": "/components/comment-bar/comment-bar"
+  }
+}
