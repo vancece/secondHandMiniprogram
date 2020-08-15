@@ -1,0 +1,4 @@
+/* pages/chatting/index.wxss */
+.chat{
+    margin-bottom: 40px;
+}
