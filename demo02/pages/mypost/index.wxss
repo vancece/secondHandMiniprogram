@@ -1,0 +1,6 @@
+/* pages/mypost/index.wxss */
+.mypost{
+    margin-bottom: 10rpx;
+    margin-left: 10rpx;
+    margin-right: 10rpx;
+}

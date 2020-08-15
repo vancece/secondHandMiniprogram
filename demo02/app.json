@@ -5,7 +5,11 @@
     "pages/user/user",
     "pages/release/index",
     "pages/detail/detail",
-    "pages/search/index"
+    "pages/search/index",
+    "pages/chat/index",
+    "pages/chatting/index",
+    "pages/user-information/index",
+    "pages/mypost/index"
   ],
   "window": {
     "backgroundTextStyle": "light",
@@ -44,8 +48,8 @@
         "selectedIconPath": "static/icon32/tarBar/user1Selected.png"
       },
       {
-        "pagePath": "pages/release/index",
-        "text": "release测试",
+        "pagePath": "pages/chat/index",
+        "text": "聊天测试",
         "iconPath": "static/icon32/tarBar/user1.png",
         "selectedIconPath": "static/icon32/tarBar/user1Selected.png"
       }
