@@ -1,0 +1,25 @@
+<!--
+* @FileName: user-top-message-bar
+* @FilePath: I:\WeiXin\ershougou\demo02\components\user-top-message-bar\user-top-message-bar.wxml
+* @Author: vancece
+* @Email: vancece@outlook.com
+* @CreatedTime: 2020/8/15 20:54
+* @LastChangeTime: 20:54
+* @Declaration: 用户顶部信息栏，显示用户头像，名字，发布时间，标签等等，一般是用作用户发布二手商品上面的用户信息栏
+* @Param: user-name:用户名称 student-identifying:布尔变量，记录用户是否经过学生验证 bottom-message: 在用户名下面显示的信息 userHeadImageUrl用户头像的url
+-->
+        <!--用户信息栏-->
+<view class="user-message">
+    <view class="user-message-container">
+        <view class="user-image">
+            <image src="{{userHeadImageUrl}}"></image>
+        </view>
+        <view class="user-information">
+            <text class="user-name">{{userName}}</text>
+            <view class="cu-tag round bg-blue light" wx:if="{{studentIdentifying}}">认证学生用户
+                <image class="image-v" src="/static/icon/v.png"></image>
+            </view>
+            <text class="user-arrive-time">{{bottomMessage}}</text>
+        </view>
+    </view>
+</view>

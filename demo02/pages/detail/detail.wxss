@@ -1,22 +1,14 @@
 /* pages/detail/detail.wxss */
-/*图片展示块样式*/
-.display-box {
-    padding: 10rpx 15rpx;
+
+/*用户信息模块*/
+user-top-message-bar {
+    margin: 0 0 10rpx 0;
+}
+/*图片展示块*/
+photo-display-normal-swiper {
     margin: 10rpx 0;
-    overflow: hidden;
-    background-color: white;
-
+    width: 100%;
 }
-
-.display-box > swiper {
-    height: 500rpx;
-}
-
-swiper-item {
-    border-radius: 10rpx;
-    overflow: hidden;
-}
-
 /*用户信息模块*/
 .user-message {
     display: table;

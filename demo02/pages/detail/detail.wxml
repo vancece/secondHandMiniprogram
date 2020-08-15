@@ -1,35 +1,19 @@
-<!--pages/detail/detail.wxml-->
-        <!--用户信息栏-->
-<view class="user-message">
-    <view class="user-message-container">
-        <view class="user-image">
-            <image src="https://ossweb-img.qq.com/images/lol/web201310/skin/big10004.jpg"></image>
-        </view>
-        <view class="user-information">
-            <text class="user-name">vance</text>
-            <view class="cu-tag round bg-blue light">认证学生用户
-                <image class="image-v" src="/static/icon/v.png"></image>
-            </view>
-            <text class="user-arrive-time">发布于一个小时之前</text>
-        </view>
-    </view>
-</view>
+<!--
+* @FileName: detail
+* @FilePath: I:\WeiXin\ershougou\demo02\pages\detail\detail.wxml
+* @Author: vancece
+* @Email: vancece@outlook.com
+* @CreatedTime: 2020/8/14 20:23
+* @LastChangeTime: 20:23
+* @Declaration:
+-->
+<!--用户顶部信息栏-->
+<user-top-message-bar user-name="vance" student-identifying="{{true}}" bottom-message="于一小时之前发布"
+                      user-head-image-url="https://ossweb-img.qq.com/images/lol/web201310/skin/big10004.jpg"></user-top-message-bar>
+        <!--        标题-->
+<title-bar color="orange">图片展示</title-bar>
         <!--图片展示块-->
-<view class="display-box">
-    <view class="cu-bar bg-white solid-bottom">
-        <view class='action'>
-            <text class='cuIcon-titles text-orange '></text>
-            图片详情
-        </view>
-    </view>
-    <swiper class="screen-swiper square-dot" indicator-dots="true" circular="true" interval="5000" duration="500">
-        <swiper-item wx:for="{{swiperList}}" wx:key>
-            <image src="{{item.url}}" mode="aspectFill" wx:if="{{item.type=='image'}}"></image>
-            <video src="{{item.url}}" autoplay loop muted show-play-btn="{{false}}" controls="{{false}}"
-                   objectFit="cover" wx:if="{{item.type=='video'}}"></video>
-        </swiper-item>
-    </swiper>
-</view>
+<photo-display-normal-swiper class="box"></photo-display-normal-swiper>
         <!--留言板块-->
 <view class="message-box">
     <!--    标题-->
@@ -140,7 +124,8 @@
     </button>
     <!--    * @Param: disable记录是否禁用搜索框，placeholder记录输入框的提示信息，button-message记录按钮显示字，button-disable记录按钮是否能按下-->
 
-    <comment-bar bind:lost="fuck" wx:if="{{commentBarShow}}" class="comment-bar {{commentBarshow?'display-none':''}}" disable="{{false}}" placeholder="输入留言信息"
+    <comment-bar bind:lost="fuck" wx:if="{{commentBarShow}}" class="comment-bar {{commentBarshow?'display-none':''}}"
+                 disable="{{false}}" placeholder="输入留言信息"
                  button-message="留言" button-disable="{{false}}"></comment-bar>
     <!--    提交留言按钮-->
 </view>

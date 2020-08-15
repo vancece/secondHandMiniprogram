@@ -3940,6 +3940,4 @@ scroll-view.cu-steps .cu-item {
 	color: var(--white);
 }
 
-.display-none {
-	display: none;
-}
+

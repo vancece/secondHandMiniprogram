@@ -1,0 +1,123 @@
+/*用户信息模块*/
+.user-message {
+    display: table;
+    width: 100%;
+    vertical-align: top;
+    background-color: white;
+    padding: 10rpx;
+}
+
+.user-message-container {
+    display: table-row;
+}
+
+.user-image, .user-information {
+    display: table-cell;
+    padding: 20rpx 0;
+    vertical-align: top;
+}
+
+.user-image {
+    width: 15%;
+}
+
+.user-image image {
+    display: block;
+    margin: 0 auto;
+    height: 80rpx;
+    width: 80rpx;
+    border-radius: 40rpx;
+}
+
+.user-name {
+    margin-right: 20rpx;
+    font-size: 1rem;
+    letter-spacing: 0.2rpx;
+    font-weight: bold;
+}
+
+.user-arrive-time {
+    color: slategrey;
+    display: block;
+    font-size: 0.75rem;
+}
+
+.image-v {
+    width: 1rem;
+    height: 1rem;
+    display: inline-block;
+    margin-left: 5rpx;
+}
+
+.cu-tag {
+    font-size: 24rpx;
+    vertical-align: middle;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0rpx 16rpx;
+    height: 48rpx;
+    font-family: Helvetica Neue, Helvetica, sans-serif;
+    white-space: nowrap;
+}
+
+
+/*colorUI .round*/
+.round {
+    border-radius: 5000rpx;
+}
+checkbox.round .wx-checkbox-input {
+    border-radius: 100rpx;
+}
+.cu-btn.round[class*="line"]::after {
+    border-radius: 1000rpx;
+}
+.cu-tag.round[class*="line"]::after {
+    border-radius: 1000rpx;
+}
+.cu-capsule.round .cu-tag:first-child {
+    border-top-left-radius: 200rpx;
+    border-bottom-left-radius: 200rpx;
+    text-indent: 4rpx;
+}
+.cu-capsule.round .cu-tag:last-child::after,
+.cu-capsule.round .cu-tag:last-child {
+    border-top-right-radius: 200rpx;
+    border-bottom-right-radius: 200rpx;
+    text-indent: -4rpx;
+}
+swiper.round-dot .wx-swiper-dot {
+    width: 10rpx;
+    height: 10rpx;
+    position: relative;
+    margin: 4rpx 8rpx !important;
+}
+swiper.round-dot .wx-swiper-dot.wx-swiper-dot-active::after {
+    content: "";
+    position: absolute;
+    width: 10rpx;
+    height: 10rpx;
+    top: 0rpx;
+    left: 0rpx;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    background-color: var(--white);
+    border-radius: 20rpx;
+}
+swiper.round-dot .wx-swiper-dot.wx-swiper-dot-active {
+    width: 18rpx;
+    height: 18rpx;
+}
+.bg-blue {
+    background-color: var(--blue);
+    color: var(--white);
+}
+
+.bg-blue.light {
+    color: var(--blue);
+    background-color: var(--blueLight);
+}
+

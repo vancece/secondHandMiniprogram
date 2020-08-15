@@ -1,5 +1,8 @@
 {
   "usingComponents": {
-    "comment-bar": "/components/comment-bar/comment-bar"
+    "comment-bar": "/components/comment-bar/comment-bar",
+    "photo-display-normal-swiper": "/components/photo-display-normal-swiper/photo-display-normal-swiper",
+    "title-bar": "/components/title-bar/title-bar",
+    "user-top-message-bar": "/components/user-top-message-bar/user-top-message-bar"
   }
 }

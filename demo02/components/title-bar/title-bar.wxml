@@ -1,0 +1,16 @@
+<!--
+* @FileName: title-bar
+* @FilePath: I:\WeiXin\ershougou\demo02\components\title-bar\title-bar.wxml
+* @Author: vancece
+* @Email: vancece@outlook.com
+* @CreatedTime: 2020/8/15 20:38
+* @LastChangeTime: 20:38
+* @Declaration: 用作标题
+* @Pram: color代表颜色比如color=orange、blue
+-->
+<view class="cu-bar bg-white solid-bottom">
+    <view class='action'>
+        <text class='cuIcon-titles text-{{color}}'></text>
+        <slot></slot>
+    </view>
+</view>
