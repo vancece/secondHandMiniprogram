@@ -10,7 +10,7 @@ Page({
     },
 
     data: {
-        commentBarShow: true,
+        commentBarShow: false,
         cardCur: 0,
         swiperList: [{
             id: 0,

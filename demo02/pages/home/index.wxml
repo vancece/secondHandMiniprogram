@@ -1,4 +1,14 @@
-<!-- 
+<!--
+* @FileName: index
+* @FilePath: I:\WeiXin\ershougou\demo02\pages\home\index.wxml
+* @Author: vancece
+* @Email: vancece@outlook.com
+* @CreatedTime: 2020/5/15 19:58
+* @LastChangeTime: 2020年8月15日19:58:33
+* @Declaration: 主页
+-->
+
+<!--
 <view class="tarbar">
 	<image src="/static/tarbar.jpg" class="tarbar-image"></image>
   <text class="tarbar-text">校园二手购</text>
@@ -8,11 +18,7 @@
 <card-swiper></card-swiper>
 <list-menu class="component"></list-menu>
 
-
-<view class="cu-bar bg-white solid-bottom">
-  <view class="action">
-    <text class="cuIcon-titles text-orange"></text>推荐好物
-  </view>
-</view>
-
+<!--导航栏和分类-->
+<nav class="component" >推荐好物</nav>
+<!--商品-->
 <goods></goods>
