@@ -4,7 +4,8 @@
     "card-swiper": "/components/card-swiper/card-swiper",
     "list-menu": "/components/list-menu/list-menu",
     "goods": "/components/goods/goods",
-    "nav": "/components/nav/nav"
+    "nav-bar": "/components/nav-bar/nav-bar",
+    "title-bar": "/components/title-bar/title-bar"
   }
 
 }
