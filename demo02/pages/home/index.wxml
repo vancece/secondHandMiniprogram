@@ -19,6 +19,7 @@
 <list-menu class="component"></list-menu>
 
 <!--导航栏和分类-->
-<nav class="component" >推荐好物</nav>
+<title-bar color="orange">推荐好物</title-bar>
+<nav-bar class="component" menus="{{menus}}"></nav-bar>
 <!--商品-->
 <goods></goods>
