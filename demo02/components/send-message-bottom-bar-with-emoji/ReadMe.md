@@ -77,7 +77,7 @@
 
 各个方法的作用看注释
 
-##修改图标
+## 修改图标
 **参数left-icon=colorUI图标名字**
 ```html
 <send-message-bar-with-emoji bind:cemojiCfBg="cemojiCfBg"
