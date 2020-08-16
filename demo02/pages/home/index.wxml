@@ -17,7 +17,6 @@
 <searchbar></searchbar>
 <card-swiper></card-swiper>
 <list-menu class="component"></list-menu>
-
 <!--导航栏和分类-->
 <nav class="component" >推荐好物</nav>
 <!--商品-->

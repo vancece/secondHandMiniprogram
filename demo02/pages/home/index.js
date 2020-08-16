@@ -1,3 +1,11 @@
+/*
+ * @Descripttion: 
+ * @version: 
+ * @Author: Ghost
+ * @Date: 2020-08-14 17:50:12
+ * @LastEditors: Ghost
+ * @LastEditTime: 2020-08-16 15:45:40
+ */
 // pages/home/index.js
 Page({
 
@@ -5,7 +13,7 @@ Page({
    * 页面的初始数据
    */
   data: {
-
+    
   },
 
   /**

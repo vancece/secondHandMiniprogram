@@ -1,0 +1,85 @@
+<!-- /*
+ * @Descripttion: 收藏页面
+ * @version: 
+ * @Author: Ghost
+ * @Date: 2020-08-16 11:43:06
+ * @LastEditors: Ghost
+ * @LastEditTime: 2020-08-16 11:48:05
+ */ -->
+
+<view class="mypost">
+    <view class="cu-card article no-card">
+        <view class="cu-item shadow">
+            <view class="title">
+                <view class="text-cut">无意者 烈火焚身;以正义的烈火拔出黑暗。我有自己的正义，见证至高的烈火吧。</view>
+            </view>
+            <view class="content">
+            <image src="https://ossweb-img.qq.com/images/lol/web201310/skin/big10006.jpg" mode="aspectFill"></image>
+            <view class="desc">
+                <view class="text-content"> 折磨生出苦难，苦难又会加剧折磨，凡间这无穷的循环，将有我来终结！真正的恩典因不完整而美丽，因情感而真诚，因脆弱而自由！</view>
+                <view>
+                <view class="price">¥10086</view>
+                </view>
+            </view>
+            </view>
+            <view class="bottom-box">
+                <view class="bottom-text">来自广州大学</view>
+                <view class="btn-self">
+                   <button size="mini" plain ><text class="cuIcon-favorfill yellow"></text><text class="btn-text">取消收藏</text></button>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+
+
+<view class="mypost">
+    <view class="cu-card article no-card">
+        <view class="cu-item shadow">
+            <view class="title">
+                <view class="text-cut">无意者 烈火焚身;以正义的烈火拔出黑暗。我有自己的正义，见证至高的烈火吧。</view>
+            </view>
+            <view class="content">
+            <image src="https://ossweb-img.qq.com/images/lol/web201310/skin/big10006.jpg" mode="aspectFill"></image>
+            <view class="desc">
+                <view class="text-content"> 折磨生出苦难，苦难又会加剧折磨，凡间这无穷的循环，将有我来终结！真正的恩典因不完整而美丽，因情感而真诚，因脆弱而自由！</view>
+                <view>
+                <view class="price">¥10086</view>
+                </view>
+            </view>
+            </view>
+            <view class="bottom-box">
+                <view class="bottom-text">来自广州大学</view>
+                <view class="btn-self">
+                   <button size="mini" plain ><text class="cuIcon-favorfill yellow"></text><text class="btn-text">取消收藏</text></button>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+
+
+<view class="mypost">
+    <view class="cu-card article no-card">
+        <view class="cu-item shadow">
+            <view class="title">
+                <view class="text-cut">无意者 烈火焚身;以正义的烈火拔出黑暗。我有自己的正义，见证至高的烈火吧。</view>
+            </view>
+            <view class="content">
+            <image src="https://ossweb-img.qq.com/images/lol/web201310/skin/big10006.jpg" mode="aspectFill"></image>
+            <view class="desc">
+                <view class="text-content"> 折磨生出苦难，苦难又会加剧折磨，凡间这无穷的循环，将有我来终结！真正的恩典因不完整而美丽，因情感而真诚，因脆弱而自由！</view>
+                <view>
+                <view class="price">¥10086</view>
+                </view>
+            </view>
+            </view>
+            <view class="bottom-box">
+                <view class="bottom-text">来自广州大学</view>
+                <view class="btn-self">
+                   <button size="mini" plain ><text class="cuIcon-favorfill yellow"></text><text class="btn-text">取消收藏</text></button>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

@@ -1,3 +1,12 @@
+<!-- /*
+ * @Descripttion: 学生认证页面
+ * @version: 
+ * @Author: Ghost
+ * @Date: 2020-08-15 15:43:13
+ * @LastEditors: Ghont
+ * @LastEditTime: 2020-08-16 11:36:43
+ */ -->
+	
 	<view class="cu-form-group ">
 		<view class="title">本人姓名</view>
 		<input placeholder="请输入姓名"></input>

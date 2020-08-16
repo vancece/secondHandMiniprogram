@@ -11,7 +11,9 @@
     "pages/user-information/index",
     "pages/mypost/index",
     "pages/identification/index",
-    "pages/question/index"
+    "pages/question/index",
+    "pages/collection/index",
+    "pages/notice/index"
   ],
   "window": {
     "backgroundTextStyle": "light",

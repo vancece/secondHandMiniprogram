@@ -1,3 +1,13 @@
+<!-- /*
+ * @Descripttion: 我的发布页面，展示已经发布的商品
+ * @version: 
+ * @Author: Ghost
+ * @Date: 2020-08-15 13:13:02
+ * @LastEditors: Ghont
+ * @LastEditTime: 2020-08-16 11:37:10
+ */ -->
+
+<nav class="component" >我的发布</nav>
 <view class="mypost">
     <view class="cu-card article no-card">
         <view class="cu-item shadow">
@@ -16,13 +26,13 @@
             </view>
             <view class="btn">
                 <view class="margin-tb-sm text-center btn-content">
-                    <button class="cu-btn round bg-olive" role="button" aria-disabled="false" size="mini">橄榄</button>
+                    <button class="cu-btn round bg-olive" role="button" aria-disabled="false" size="mini">下架</button>
                 </view>
                 <view class="margin-tb-sm text-center btn-content">
-                    <button class="cu-btn round bg-olive" role="button" aria-disabled="false" size="mini">橄榄</button>
+                    <button class="cu-btn round bg-olive" role="button" aria-disabled="false" size="mini">修改价格</button>
                 </view>
                 <view class="margin-tb-sm text-center btn-content">
-                    <button class="cu-btn round bg-olive" role="button" aria-disabled="false" size="mini">橄榄</button>
+                    <button class="cu-btn round bg-olive" role="button" aria-disabled="false" size="mini">编辑</button>
                 </view>
             </view>
         </view>

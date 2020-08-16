@@ -119,6 +119,20 @@
 					"id": -1,
 					"name": "商品详情",
 					"pathName": "pages/detail/detail",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "收藏",
+					"pathName": "pages/collection/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "留言通知",
+					"pathName": "pages/notice/index",
 					"scene": null
 				}
 			]

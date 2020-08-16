@@ -1,3 +1,12 @@
+<!-- /*
+ * @Descripttion: 具体和谁聊天的页面
+ * @version: 
+ * @Author: Ghost
+ * @Date: 2020-08-15 12:43:55
+ * @LastEditors: Ghont
+ * @LastEditTime: 2020-08-16 11:36:00
+ */ -->
+
 <view class="cu-chat">
 <view class="chat">
   <view class="cu-item self">
