@@ -1,6 +1,6 @@
    !!!!!!!!!!!父组件调用方式(绑定tap函数)!!!!!!!!!!!!!!
    
-        <nav-bar class="component" menus="{{menus}}" bind:tap ="tap"></nav-bar>
+        <nav-bar menus="{{menus}}" bind:tap ="tap"></nav-bar>
 
 
    !!!!!!!!!!!!父组件对应tap js代码!!!!!!!!!!!!

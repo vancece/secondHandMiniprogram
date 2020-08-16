@@ -8,7 +8,7 @@
 * @Declaration: 页面分类导航条 需要传入一个名字为menus的数组参数，数组里面包含一个对象，对象至少含有id,value属性，value是名字，id用来处理点击后返回给父页面的值
 -->
 <!--        !!!!!!!!!!!父组件调用方式(绑定tap函数)!!!!!!!!!!!!!!-->
-<!--        <nav-bar class="component" menus="{{menus}}" bind:tap ="tap"></nav-bar>-->
+<!--        <nav-bar menus="{{menus}}" bind:tap ="tap"></nav-bar>-->
 
 
 <!--        !!!!!!!!!!!!父组件js代码！！！！！！！！！！！！-->
