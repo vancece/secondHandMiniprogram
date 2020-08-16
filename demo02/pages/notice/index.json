@@ -1,4 +1,6 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "title-bar": "/components/title-bar/title-bar"
+  },
   "navigationBarTitleText": "新留言"
 }

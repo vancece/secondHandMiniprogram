@@ -25,7 +25,7 @@
             <view class="bottom-box">
                 <view class="bottom-text">来自广州大学</view>
                 <view class="btn-self">
-                   <button size="mini" plain ><text class="cuIcon-favorfill yellow"></text><text class="btn-text">取消收藏</text></button>
+                   <button size="mini" plain ><text class="cuIcon-favorfill text-yellow"></text><text class="btn-text">取消收藏</text></button>
                 </view>
             </view>
         </view>
@@ -51,7 +51,7 @@
             <view class="bottom-box">
                 <view class="bottom-text">来自广州大学</view>
                 <view class="btn-self">
-                   <button size="mini" plain ><text class="cuIcon-favorfill yellow"></text><text class="btn-text">取消收藏</text></button>
+                   <button size="mini" plain ><text class="cuIcon-favorfill text-yellow"></text><text class="btn-text">取消收藏</text></button>
                 </view>
             </view>
         </view>
@@ -77,7 +77,7 @@
             <view class="bottom-box">
                 <view class="bottom-text">来自广州大学</view>
                 <view class="btn-self">
-                   <button size="mini" plain ><text class="cuIcon-favorfill yellow"></text><text class="btn-text">取消收藏</text></button>
+                   <button size="mini" plain ><text class="cuIcon-favorfill text-yellow"></text><text class="btn-text">取消收藏</text></button>
                 </view>
             </view>
         </view>

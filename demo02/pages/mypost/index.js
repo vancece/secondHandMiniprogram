@@ -1,3 +1,11 @@
+/*
+ * @Descripttion: 
+ * @version: 
+ * @Author: Ghost
+ * @Date: 2020-08-15 13:13:02
+ * @LastEditors: Ghost
+ * @LastEditTime: 2020-08-16 16:28:24
+ */
 // pages/mypost/index.js
 Page({
 
@@ -5,7 +13,25 @@ Page({
    * 页面的初始数据
    */
   data: {
-
+    menus: [
+      {
+          id: 1,
+          value: '未售出'
+      },
+     {
+          id: 2,
+          value: '已取消'
+      },
+      {
+        id: 3,
+        value: '已售出'
+      },
+      {
+        id: 4,
+        value: '已超时'
+      }
+      
+    ]
   },
 
   /**

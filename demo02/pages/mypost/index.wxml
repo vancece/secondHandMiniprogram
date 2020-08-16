@@ -7,7 +7,7 @@
  * @LastEditTime: 2020-08-16 11:37:10
  */ -->
 
-<nav class="component" >我的发布</nav>
+<nav-bar class="component" menus="{{menus}}">我的发布</nav-bar>
 <view class="mypost">
     <view class="cu-card article no-card">
         <view class="cu-item shadow">
