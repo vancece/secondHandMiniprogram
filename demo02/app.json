@@ -13,7 +13,8 @@
     "pages/identification/index",
     "pages/question/index",
     "pages/collection/index",
-    "pages/notice/index"
+    "pages/notice/index",
+    "pages/user-information-others/index"
   ],
   "window": {
     "backgroundTextStyle": "light",
