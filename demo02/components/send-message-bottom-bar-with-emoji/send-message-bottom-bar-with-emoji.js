@@ -12,7 +12,12 @@ Component({
     options: {
         styleIsolation: "apply-shared"
     },
-    properties: {},
+    properties: {
+        leftIcon: {
+            type: String,
+            value: 'favor'
+        }
+    },
     data: {
         inputData: "",
         focus: false, //记录input focus状态
@@ -143,8 +148,14 @@ Component({
                 inputData: ""
             });
         },
+        //改变父组件遮罩状态
         changeBf: function (exit) {
             this.triggerEvent('parentChangeBg', {value: exit});
+        },
+        //当最左边的按钮被按下时
+        leftIconPassed: function () {
+            console.log("子：最左边按钮被按下");
+            this.triggerEvent('parentLeftIconPassed', {});
         }
     }
 });

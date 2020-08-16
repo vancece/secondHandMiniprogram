@@ -1,10 +1,10 @@
 {
   "pages": [
+    "pages/detail/detail",
     "pages/home/index",
     "pages/sort/sort",
     "pages/user/user",
     "pages/release/index",
-    "pages/detail/detail",
     "pages/search/index",
     "pages/chat/index",
     "pages/chatting/index",
@@ -13,9 +13,8 @@
     "pages/identification/index",
     "pages/question/index",
     "pages/collection/index",
-    "pages/notice/index",
     "pages/test/emoji/emoji",
-    "pages/test/send-message-bar/send-message-bar"
+    "pages/test/send-message-bar/send-message-bar",
     "pages/notice/index",
     "pages/user-information-others/index"
   ],

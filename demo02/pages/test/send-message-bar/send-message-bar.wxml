@@ -3,4 +3,5 @@
         <!--<button bindtap="clearInput">父组件的clearInput</button>-->
 <send-message-bar-with-emoji bind:cemojiCfBg="cemojiCfBg"
                              bind:parentButtonTap="parentButtonTap" id="send-message-bar"
-                             bind:parentChangeBg="parentChangeBg"></send-message-bar-with-emoji>
+                             bind:parentChangeBg="parentChangeBg" left-icon="favor"
+                             bind:parentLeftIconPassed="parentLeftIconPassed"></send-message-bar-with-emoji>

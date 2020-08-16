@@ -8,11 +8,11 @@ Page({
 
     //父组件处理子组件按钮点击函数
     parentButtonTap: function (e) {
-        console.log("父组件收到信息", e.detail.message);
+        console.log("父：组件收到按下按钮信息" + e.detail.message);
     },
     //父组件处理子组件要求改变遮罩状态
     parentChangeBg:function(e) {
-        console.log("父组件收到信息", e.detail.value);
+        console.log("父：收到改变遮罩信息", e.detail.value);
         this.setData({
             cfBg: e.detail.value
         })
@@ -34,5 +34,9 @@ Page({
             cfBg: false
         });
         this.selectComponent("#send-message-bar").hideEmoji();
+    },
+    //子组件最左边的按钮按下时触发的事件
+    parentLeftIconPassed: function (e) {
+        console.log("父：输入框最左边的按钮被按下");
     }
 });

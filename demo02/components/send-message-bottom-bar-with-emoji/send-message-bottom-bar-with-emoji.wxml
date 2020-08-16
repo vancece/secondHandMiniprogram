@@ -13,7 +13,7 @@
 <view class="comment-fixed">
     <view class="cf-box cu-bar input {{InputBottom!=0?'cur':''}}" style="bottom:{{InputBottom}}px">
         <view class="action">
-            <text class="cuIcon-sound text-grey"></text>
+            <text class="cuIcon-{{leftIcon}} text-grey" bindtap="leftIconPassed"></text>
         </view>
         <input class="solid-bottom" bindfocus="InputFocus" bindblur="InputBlur" adjust-position="{{true}}"
                focus="{{focus}}" maxlength="255" cursor-spacing="10" value="{{inputData}}" bindinput="getinput"
