@@ -1,3 +1,11 @@
+/*
+ * @Descripttion: 
+ * @version: 
+ * @Author: Ghost
+ * @Date: 2020-08-14 17:50:12
+ * @LastEditors: Ghost
+ * @LastEditTime: 2020-08-16 16:19:59
+ */
 // pages/home/index.js
 Page({
     /**

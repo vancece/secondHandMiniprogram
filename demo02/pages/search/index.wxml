@@ -1,2 +1,11 @@
+<!-- /*
+ * @Descripttion: 搜索页面
+ * @version: 
+ * @Author: Ghost
+ * @Date: 2020-08-14 18:17:39
+ * @LastEditors: Ghont
+ * @LastEditTime: 2020-08-16 11:37:47
+ */ -->
+
 <searchbar-real></searchbar-real>
 <goods></goods>

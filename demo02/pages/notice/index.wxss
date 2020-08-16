@@ -1,0 +1,23 @@
+/* pages/notice/index.wxss */
+.price{
+    color: red;
+    font-size: 40rpx;
+}
+.bottom-box{
+    border-top: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content:space-between;
+    margin:10rpx 30rpx 0 30rpx;
+    padding-top: 30rpx;
+}
+.btn-text{
+    font-size: 30rpx;
+}
+.mypost{
+    border-bottom: 1px solid #eee;
+    width: 100%;
+}
+.bottom-text{
+    color: blue;
+}

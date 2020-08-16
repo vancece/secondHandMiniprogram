@@ -1,4 +1,13 @@
-	<view class="cu-form-group align-start">
+<!-- /*
+ * @Descripttion: 发布商品的页面
+ * @version: 
+ * @Author: Ghost
+ * @Date: 2020-08-14 17:50:12
+ * @LastEditors: Ghont
+ * @LastEditTime: 2020-08-16 11:37:27
+ */ -->
+	
+    <view class="cu-form-group align-start">
 		<view class="title">商品描述</view>
 		<textarea maxlength="-1" disabled="{{modalName!=null}}" bindinput="textareaBInput" placeholder="请输入对商品的描述"></textarea>
 	</view>

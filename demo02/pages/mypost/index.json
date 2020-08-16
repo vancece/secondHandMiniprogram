@@ -1,4 +1,6 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "nav": "/components/nav/nav"
+  },
   "navigationBarTitleText": "我的发布"
 }

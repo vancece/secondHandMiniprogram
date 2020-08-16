@@ -1,3 +1,12 @@
+<!-- /*
+ * @Descripttion: 聊天列表页面，列出聊天的对象
+ * @version: 
+ * @Author: Ghost
+ * @Date: 2020-08-15 11:55:02
+ * @LastEditors: Ghont
+ * @LastEditTime: 2020-08-16 11:35:47
+ */ -->
+  
   <view class="cu-bar bg-white solid-bottom ">
     <view class="action">
       <text class="cuIcon-title text-orange "></text> 消息列表

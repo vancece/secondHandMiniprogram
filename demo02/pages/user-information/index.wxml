@@ -1,3 +1,12 @@
+<!-- /*
+ * @Descripttion: 个人信息页面
+ * @version: 
+ * @Author: Ghost
+ * @Date: 2020-08-15 12:57:59
+ * @LastEditors: Ghost
+ * @LastEditTime: 2020-08-16 11:40:01
+ */ -->
+
 <view class="cu-form-group">
 		<view class="title">邮件</view>
 		<input placeholder="两字短标题"></input>
