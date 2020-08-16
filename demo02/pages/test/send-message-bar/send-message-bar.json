@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "send-message-bar-with-emoji": "/components/send-message-bottom-bar-with-emoji/send-message-bottom-bar-with-emoji"
+  }
+}

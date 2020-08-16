@@ -1,0 +1,6 @@
+<!--遮罩，点击的时候让子组件收起emoji菜单-->
+<view class="cf-bg" catchtap="tapBg" style="display:{{cfBg ? 'block' : 'none'}}"></view>
+        <!--<button bindtap="clearInput">父组件的clearInput</button>-->
+<send-message-bar-with-emoji bind:cemojiCfBg="cemojiCfBg"
+                             bind:parentButtonTap="parentButtonTap" id="send-message-bar"
+                             bind:parentChangeBg="parentChangeBg"></send-message-bar-with-emoji>

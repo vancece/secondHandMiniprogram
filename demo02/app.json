@@ -14,6 +14,9 @@
     "pages/question/index",
     "pages/collection/index",
     "pages/notice/index",
+    "pages/test/emoji/emoji",
+    "pages/test/send-message-bar/send-message-bar"
+    "pages/notice/index",
     "pages/user-information-others/index"
   ],
   "window": {
@@ -29,14 +32,14 @@
     "color": "#cdcdcd",
     "list": [
       {
-        "pagePath": "pages/home/index",
+        "pagePath": "pages/detail/detail",
         "text": "首页",
         "iconPath": "static/icon32/tarBar/home1.png",
         "selectedIconPath": "static/icon32/tarBar/home1Selected.png"
       },
       {
-        "pagePath": "pages/sort/sort",
-        "text": "分类",
+        "pagePath": "pages/test/send-message-bar/send-message-bar",
+        "text": "sendBar测试",
         "iconPath": "static/icon32/tarBar/sort1.png",
         "selectedIconPath": "static/icon32/tarBar/sort1Selected.png"
       },
@@ -47,8 +50,8 @@
         "selectedIconPath": "static/icon32/tarBar/user1Selected.png"
       },
       {
-        "pagePath": "pages/detail/detail",
-        "text": "detail测试",
+        "pagePath": "pages/test/emoji/emoji",
+        "text": "emoji测试",
         "iconPath": "static/icon32/tarBar/user1.png",
         "selectedIconPath": "static/icon32/tarBar/user1Selected.png"
       },

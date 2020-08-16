@@ -1,0 +1,12 @@
+page{
+    padding-bottom: 100rpx;
+}
+.cf-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-color: transparent;
+    z-index: 99;
+}
