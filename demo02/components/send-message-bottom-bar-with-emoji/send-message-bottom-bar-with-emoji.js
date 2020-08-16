@@ -13,12 +13,24 @@ Component({
         styleIsolation: "apply-shared"
     },
     properties: {
+        // 最左边默认按钮
         leftIcon: {
             type: String,
             value: 'favor'
+        },
+        // 最左边默认点击按钮
+        leftIconChanged: {
+            type: String,
+            value: 'favorfill'
+        },
+        leftIconChangedColor: {
+            type: String,
+            value: 'orange'
         }
+
     },
     data: {
+        showDefaultLeftIcon: true,//最左边的按钮是否时默认的
         inputData: "",
         focus: false, //记录input focus状态
         InputBottom: 0,//设置input底部的距离，与position:flex的view
@@ -155,7 +167,20 @@ Component({
         //当最左边的按钮被按下时
         leftIconPassed: function () {
             console.log("子：最左边按钮被按下");
-            this.triggerEvent('parentLeftIconPassed', {});
+            this.triggerEvent('parentLeftIconPassed', {isDefault: this.data.showDefaultLeftIcon});
+        },
+        // 改变最左边的按钮，由父组件触发
+        childChangeLeftIcon: function () {
+            this.setData({
+                showDefaultLeftIcon: !this.data.showDefaultLeftIcon
+            })
+        },
+        // 调用此函数可以设置聚焦在input上
+        setFocus: function () {
+            console.log("子：设置聚焦");
+            this.setData({
+                focus: true
+            });
         }
     }
 });

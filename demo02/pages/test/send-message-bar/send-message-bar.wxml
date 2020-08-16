@@ -4,4 +4,5 @@
 <send-message-bar-with-emoji bind:cemojiCfBg="cemojiCfBg"
                              bind:parentButtonTap="parentButtonTap" id="send-message-bar"
                              bind:parentChangeBg="parentChangeBg" left-icon="favor"
-                             bind:parentLeftIconPassed="parentLeftIconPassed"></send-message-bar-with-emoji>
+                             bind:parentLeftIconPassed="parentLeftIconPassed" left-icon-changed="favorfill"
+                             left-icon-changed-color="orange"></send-message-bar-with-emoji>

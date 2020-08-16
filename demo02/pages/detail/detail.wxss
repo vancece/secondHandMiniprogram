@@ -17,17 +17,26 @@ title-bar {
     margin-top: 10rpx;
 }
 
-
-/*占位*/
-.vacant {
-    height: 70rpx;
-    width: 100%;
-    background-color: white;
-}
-
 leave-message-bottom-menu {
     width: 100%;
     display: block;
     position: fixed;
     bottom: 0;
 }
+
+/*底部评论组件*/
+page{
+    padding-bottom: 100rpx;
+}
+.cf-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-color: transparent;
+    z-index: 99;
+}
+
+
+

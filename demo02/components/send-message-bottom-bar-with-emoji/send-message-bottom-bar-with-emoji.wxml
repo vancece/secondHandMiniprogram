@@ -13,7 +13,8 @@
 <view class="comment-fixed">
     <view class="cf-box cu-bar input {{InputBottom!=0?'cur':''}}" style="bottom:{{InputBottom}}px">
         <view class="action">
-            <text class="cuIcon-{{leftIcon}} text-grey" bindtap="leftIconPassed"></text>
+            <text class="cuIcon-{{leftIcon}} text-grey" bindtap="leftIconPassed" wx:if="{{showDefaultLeftIcon}}"></text>
+            <text class=" cuIcon-{{leftIconChanged}} text-{{leftIconChangedColor}}" bindtap="leftIconPassed" wx:if="{{!showDefaultLeftIcon}}"></text>
         </view>
         <input class="solid-bottom" bindfocus="InputFocus" bindblur="InputBlur" adjust-position="{{true}}"
                focus="{{focus}}" maxlength="255" cursor-spacing="10" value="{{inputData}}" bindinput="getinput"
@@ -22,6 +23,7 @@
             <text class="cuIcon-emojifill text-grey"></text>
         </view>
         <button bindtap="buttonTap" class="cu-btn bg-green shadow" size="mini">发送</button>
+
     </view>
     <!--emoji表情盒子-->
     <view class="emoji-box {{isShow ? 'emoji-move-in' : 'emoji-move-out'}} {{isLoad ? 'no-emoji-move' : ''}}">
@@ -36,3 +38,4 @@
         </scroll-view>
     </view>
 </view>
+

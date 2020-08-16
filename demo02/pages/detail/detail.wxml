@@ -17,10 +17,15 @@
         <!--标题-->
 <title-bar color="orange">留言板块</title-bar>
         <!--留言板块-->
-<leave-message></leave-message>
-        <!--菜单留言购买浮动板块-->
-<leave-message-bottom-menu></leave-message-bottom-menu>
+        <leave-message></leave-message>
 
-        <!--仅仅起到占位作用-->
-<view class="vacant">
-</view>
+        <!--        底部评论组件-->
+        <!--遮罩，点击的时候让子组件收起emoji菜单-->
+<view class="cf-bg" catchtap="tapBg" style="display:{{cfBg ? 'block' : 'none'}}"></view>
+        <!--<button bindtap="clearInput">父组件的clearInput</button>-->
+<send-message-bar-with-emoji bind:cemojiCfBg="cemojiCfBg"
+                             bind:parentButtonTap="parentButtonTap" id="send-message-bar"
+                             bind:parentChangeBg="parentChangeBg" left-icon="favor"
+                             bind:parentLeftIconPassed="parentLeftIconPassed" left-icon-changed="favorfill"
+                             left-icon-changed-color="orange"></send-message-bar-with-emoji>
+
