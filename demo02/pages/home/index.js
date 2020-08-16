@@ -1,6 +1,5 @@
 // pages/home/index.js
 Page({
-
     /**
      * 页面的初始数据 分类
      */
@@ -69,5 +68,22 @@ Page({
      */
     onShareAppMessage: function () {
 
+    },
+    // * @FileName: index
+    // * @FilePath: I:\WeiXin\ershougou\demo02\pages\home\index.js
+    // * @Author: vancece
+    // * @Email: vancece@outlook.com
+    // * @CreatedTime: 2020/8/16 16:21
+    // * @LastChangeTime: 16:21
+    // * @Declaration: 用户点击顶部导航分类栏的触发函数，由子组件nav-bar触发
+    tap: function (e) {
+        var target = e.detail.target;
+        if (!e.detail.target) {
+            console.log("und");
+        } else {
+            console.log(target);
+            //函数正文
+
+        }
     }
 })

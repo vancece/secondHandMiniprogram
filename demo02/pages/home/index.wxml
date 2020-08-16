@@ -20,6 +20,6 @@
 
 <!--导航栏和分类-->
 <title-bar color="orange">推荐好物</title-bar>
-<nav-bar class="component" menus="{{menus}}"></nav-bar>
+<nav-bar class="component" menus="{{menus}}" bind:tap ="tap"></nav-bar>
 <!--商品-->
 <goods></goods>
