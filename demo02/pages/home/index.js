@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-16 16:19:59
+ * @LastEditTime: 2020-08-17 15:00:46
  */
 // pages/home/index.js
 Page({
@@ -26,6 +26,18 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
+        wx.getSetting({
+            success (res){
+              if (res.authSetting['scope.userInfo']) {
+                // 已经授权，可以直接调用 getUserInfo 获取头像昵称
+                wx.getUserInfo({
+                  success: function(res) {
+                    console.log(res.userInfo)
+                  }
+                })
+              }
+            }
+          })
 
     },
 
