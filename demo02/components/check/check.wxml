@@ -1,0 +1,33 @@
+<!-- /*
+ * @Descripttion: 检查用户有没有授权获取信息并且弹出模态框让用户授权
+ * @version: 
+ * @Author: Ghost
+ * @Date: 2020-08-17 20:21:56
+ * @LastEditors: Ghost
+ * @LastEditTime: 2020-08-17 20:22:33
+ */ -->
+
+<view class="cu-bar bg-white margin-top">
+  <view class="action">
+    <text class="cuIcon-title text-orange "></text> 你还没有授权获取你的信息，点击获取
+  </view>
+  <view class="action">
+    <button class="cu-btn bg-green shadow" bindtap="showModal" data-target="Modal">申请获取</button>
+  </view>
+</view>
+<view class="cu-modal {{modalName=='Modal'?'show':''}}">
+  <view class="cu-dialog">
+    <view class="cu-bar bg-white justify-end">
+      <view class="content">授权</view>
+      <view class="action" bindtap="hideModal">
+        <text class="cuIcon-close text-red"></text>
+      </view>
+    </view>
+    <view class="padding-xl">
+     你还没有授权获取你的信息，点击授权
+    </view>
+    <button class="cu-btn bg-green shadow margin-bottom" bindgetuserinfo="getInfo" open-type="getUserInfo"  >申请获取</button>
+  </view>
+</view>
+
+<!-- bindtap="getInfo" -->

@@ -14,6 +14,7 @@
     "pages/question/index",
     "pages/collection/index",
     "pages/test/emoji/emoji",
+    "pages/test/check/check",
     "pages/test/send-message-bar/send-message-bar",
     "pages/notice/index",
     "pages/user-information-others/index"
@@ -55,8 +56,8 @@
         "selectedIconPath": "static/icon32/tarBar/user1Selected.png"
       },
       {
-        "pagePath": "pages/chat/index",
-        "text": "聊天测试",
+        "pagePath": "pages/test/check/check",
+        "text": "检查测试",
         "iconPath": "static/icon32/tarBar/user1.png",
         "selectedIconPath": "static/icon32/tarBar/user1Selected.png"
       }

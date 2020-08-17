@@ -1,6 +1,6 @@
 {
 	"description": "项目配置文件",
-	"cloudfunctionRoot": "/cloud",
+	"cloudfunctionRoot": "cloud/",
 	"packOptions": {
 		"ignore": []
 	},
@@ -148,6 +148,12 @@
 					"name": "其他人信息",
 					"pathName": "pages/user-information-others/index",
 					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "检查测试",
+					"pathName": "pages/test/check/check",
 					"scene": null
 				}
 			]
