@@ -2,7 +2,7 @@
     <navigator class="weui-search-bar__form" url="/pages/search/index">
         <view class="weui-search-bar__box">
             <icon class="weui-icon-search_in-box" type="search" size="18"></icon>
-            <input type="text" class="weui-search-bar__input" placeholder="{{placeholder}}" value="{{value}}" focus="{{focus}}" bindblur="inputBlur" bindfocus="inputFocus" bindinput="inputChange" />
+            <input disabled="{{true}}" type="text" class="weui-search-bar__input" placeholder="{{placeholder}}" value="{{value}}" focus="{{focus}}" bindblur="inputBlur" bindfocus="inputFocus" bindinput="inputChange" />
             <view class="weui-icon-clear" wx:if="{{value.length > 0}}" bindtap="clearInput">
                 <icon type="clear" size="18"></icon>
             </view>
