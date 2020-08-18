@@ -1,1 +1,2 @@
-<check></check>
+<check bind:traCheckedNum="checkNum" id="check"></check>
+<button bindtap="btn">dsads</button>
