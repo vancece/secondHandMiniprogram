@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-18 17:03:24
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-18 21:11:15
+ * @LastEditTime: 2020-08-19 10:25:57
  */
 // 云函数入口文件
 const cloud = require('wx-server-sdk')
@@ -66,50 +66,4 @@ exports.main = async (event, context) => {
     }
   }
 
-  //return event.e.detail;
-  //return existence;
-  //if(existence.result.data[0].length==0){
-    //数据库没有该用户，表明是第一次进入，把信息插入数据库
-    // await db.collection('user').add({
-    // data: {
-    //         openid:"wxContext.OPENID",
-    //         isAuthorize:false,
-    //         username:"随机",
-    //         imageUrl:"指定",
-    //         telephone:"",
-    //         schoolName:"",
-    //         identified:false,
-    //         campus:"",
-    //         campusNumber:"",
-    //         major:"",
-    //         class:"",
-    //         admissionDate:"",
-    //         dateOfGraduationAdmission:"",
-    //         integral:"",
-    //         favor:[],
-    //         gid:[],
-    //         discussionId:[],
-    //       }
-    //  })
-  //    return "插入数据库";
-  //  }
-  // else{
-  //   //之前已经进入过
-  //   if(event.detail.errMsg=="getUserInfo:ok"){
-  //     //说明已经授权过了
-  //     return true;
-  //   }else{
-  //     //之前进入过但是没授权
-  //     return false;
-  //   }
-  // }
-
-  
-
-  // return {
-  //   event,
-  //   openid: wxContext.OPENID,
-  //   appid: wxContext.APPID,
-  //   unionid: wxContext.UNIONID,
-  // }
 }

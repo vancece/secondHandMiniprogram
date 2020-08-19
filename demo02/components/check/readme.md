@@ -4,20 +4,37 @@
  * @Author: Ghost
  * @Date: 2020-08-18 23:08:33
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-18 23:19:14
+ * @LastEditTime: 2020-08-19 11:23:10
 -->
 使用check组件方法
 <check bind:traCheckedNum="checkNum" id="check"></check>
 
-id="check"：设定一个id，以便在父组件调用子组件的**方法检查用户的权限，返回值是一个promise对象
-使用：this.selectComponent("#check").xx().then(res=>{console.log(res.result);}); 解构promise对象获取返回值（xx是子组件的方法名）
-        res.result有两个值，true代表用户已经授权，false代表没有授权
-        当没有授权的时候就要传值给子组件以触发子组件的getInfo方法拉取授权页面
+在父组件加上这两个函数 然后在备注同意或者拒绝那里进行相应的操作  btn是封装的一个函数，用于查询有没有权限，如果已经授权，则直接返回true，否则将调起授权页面，然后在checkNum函数相应位置进行同意或者拒绝相应的操作
 
-授权页面返回的结果：
-bind:traCheckedNum="checkNum" ：绑定一个函数作为接受用户点击了允许还是拒绝的按钮结果
+
   checkNum: function (e) {
-    console.log(e.detail.data)//e.detail.data的值有yes和no，yes代表用户点击了允许，no代表拒绝
+    console.log(e.detail.data);
+    if(e.detail.data==true){
+       //点击了同意  导航到下一页面
+       wx.navigateTo({
+         url: '/pages/search/index',
+       })
+    }else{
+       //点击了拒绝  不导航到下一页面
+       console.log("您拒绝了授权");
+    }
  },
 
-
+async btn(url){
+    var tmp=await this.selectComponent("#check").test();
+    if(tmp==true){
+       //验证通过  导航到下一页面
+       console.log("验证通过");
+       wx.navigateTo({
+         //url: '/pages/search/index',
+         url:url
+       })
+    }else{
+      console.log("验证不通过");
+   }
+ }
