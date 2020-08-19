@@ -156,6 +156,27 @@
 					"name": "检查测试",
 					"pathName": "pages/test/check/check",
 					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "数据库测试",
+					"pathName": "pages/test/dataTest",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "图片压缩测试",
+					"pathName": "pages/test/photo-compress-test/photo-compress-test",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": 14,
+					"name": "pages/test/get-user-setting/get-user-setting",
+					"pathName": "pages/test/photo-compress-test/photo-compress-test",
+					"query": "",
+					"scene": null
 				}
 			]
 		}

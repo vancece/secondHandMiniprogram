@@ -1,7 +1,7 @@
 {
   "pages": [
-    "pages/detail/detail",
     "pages/home/index",
+    "pages/detail/detail",
     "pages/sort/sort",
     "pages/user/user",
     "pages/release/index",
@@ -17,7 +17,9 @@
     "pages/test/check/check",
     "pages/test/send-message-bar/send-message-bar",
     "pages/notice/index",
-    "pages/user-information-others/index"
+    "pages/user-information-others/index",
+    "pages/test/photo-compress-test/photo-compress-test",
+    "pages/test/get-user-setting/get-user-setting"
   ],
   "window": {
     "backgroundTextStyle": "light",

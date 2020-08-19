@@ -1,0 +1,5 @@
+<button bindtap="buttonClick00">不压缩</button>
+<button bindtap="buttonClick">质量80%</button>
+<button bindtap="buttonClick40">质量40%</button>
+<button bindtap="buttonClick10">质量10%</button>
+<button bindtap="buttonClick0">质量1</button>
