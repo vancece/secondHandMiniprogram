@@ -27,7 +27,9 @@ Page({
         gridCol: 4,
         skin: false
     },
-
+    onLoad(query) {
+       console.log(wx.getUserInfo())
+    },
     switchSex: function (e) {
         this.setData({
             skin: e.detail.value

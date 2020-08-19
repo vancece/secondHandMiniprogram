@@ -34,7 +34,7 @@
     "color": "#cdcdcd",
     "list": [
       {
-        "pagePath": "pages/detail/detail",
+        "pagePath": "pages/home/index",
         "text": "首页",
         "iconPath": "static/icon32/tarBar/home1.png",
         "selectedIconPath": "static/icon32/tarBar/home1Selected.png"
