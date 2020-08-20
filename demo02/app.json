@@ -59,7 +59,7 @@
       },
       {
         "pagePath": "pages/test/check/check",
-        "text": "检查测试",
+        "text": "检查测",
         "iconPath": "static/icon32/tarBar/user1.png",
         "selectedIconPath": "static/icon32/tarBar/user1Selected.png"
       }
