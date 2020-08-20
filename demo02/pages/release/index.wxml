@@ -7,9 +7,13 @@
  * @LastEditTime: 2020-08-16 11:37:27
  */ -->
 	
+    <view class="cu-form-group">
+		<view class="title">商品标题：</view>
+		<input bindinput="title" placeholder="商品标题"></input>
+	</view>
     <view class="cu-form-group align-start">
-		<view class="title">商品描述</view>
-		<textarea maxlength="-1" disabled="{{modalName!=null}}" bindinput="textareaBInput" placeholder="请输入对商品的描述"></textarea>
+		<view class="title">商品描述：</view>
+		<textarea maxlength="-1" disabled="{{modalName!=null}}" bindinput="goodsDetail" placeholder="请输入对商品的描述"></textarea>
 	</view>
 
     <view class="picture-box">
@@ -48,25 +52,25 @@
     <view class="is-new">
         <view class="cu-form-group">
             <view class="title">是否全新</view>
-            <switch></switch>
+            <switch bindchange="isNew"></switch>
         </view>
     </view>
 
     <view class="cu-form-group">
-		<view class="title">不接受还价</view>
-		<switch class="red sm" checked></switch>
+		<view class="title">是否接受还价</view>
+		<switch class="red sm" bindchange="isBargain" checked="{{true}}"></switch>
 	</view>
 
     <view class="cu-form-group">
 		<view class="title">购入价</view>
-		<input placeholder="购买价格"></input>
+		<input bindinput="purchasePrice" placeholder="购买价格"></input>
 	</view>
 
     <view class="cu-form-group">
 		<view class="title">现卖价</view>
-		<input placeholder="现售价格"></input>
+		<input bindinput="sellingPrice" placeholder="现售价格"></input>
 	</view>
 
     <view class="cu-bar btn-group margin-top">
-        <button class="cu-btn bg-green shadow-blur round lg">发布</button>
+        <button bindtap="release" class="cu-btn bg-green shadow-blur round lg">发布</button>
     </view>

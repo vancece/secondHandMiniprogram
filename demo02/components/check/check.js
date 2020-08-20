@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-17 20:21:56
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-19 11:05:58
+ * @LastEditTime: 2020-08-20 14:12:29
  */
 // components/check/check.js
 Component({
@@ -63,14 +63,6 @@ Component({
 
 
         getInfo(e) {
-            //console.log(e);
-            //  wx.cloud.callFunction({
-            //   // 云函数名称
-            //   name: 'checkAuthority',
-            //   success: function(res) {
-            //     console.log(res.result);//true or false
-            //   }
-            // })
 
 
             if (e.detail.errMsg == "getUserInfo:ok") {

@@ -1,3 +1,11 @@
+/*
+ * @Descripttion: 
+ * @version: 
+ * @Author: Ghost
+ * @Date: 2020-08-14 17:50:12
+ * @LastEditors: Ghost
+ * @LastEditTime: 2020-08-20 22:43:32
+ */
 const app = getApp();
 Page({
   data: {
@@ -6,15 +14,27 @@ Page({
     index: null,
     imgList: [],
     picker: ['手机', '衣服鞋包', '票券','电器','外设'],
+
+    //商品对象
+    goods:{
+      title:"",
+      describe:"",
+      sort:"",
+      hot:0,
+      new:false,
+      bargain:true,
+      purchasePrice:0,
+      sellingPrice:0,
+      picturesUrl:[],
+      status:1,
+      publishTime:new Date(),
+      beOverdueTime:new Date(),
+      view:0
+    }
   },
 
-  PickerChange(e) {
-    console.log(e);
-    this.setData({
-      index: e.detail.value
-    })
-  },
 
+  //处理图片
   ChooseImage() {
     wx.chooseImage({
       count: 8, //默认9
@@ -54,5 +74,108 @@ Page({
         }
       }
     })
+  },
+
+  // 商品标题
+  title(e){
+    let title="goods.title";
+    this.setData({
+      [title]:e.detail.value
+    })
+  },
+  //商品详情的输入框
+  goodsDetail(e){
+   // console.log(e);
+   let describe="goods.describe";
+    this.setData({
+      [describe]:e.detail.value
+    })
+  },
+
+  //商品分类
+  PickerChange(e) {
+   // console.log(e);
+    this.setData({
+      index: e.detail.value
+    })
+    let sort="goods.sort";
+    this.setData({
+      [sort]:this.data.picker[e.detail.value]
+    })
+  },
+
+  // 是否全新
+  isNew(e){
+    //console.log(e);
+    let isnew ="goods.new";
+    this.setData({
+      [isnew]:e.detail.value
+    })
+  },
+
+  // 不接受还价
+  isBargain(e){
+    console.log(e);
+    let isBargain ="goods.bargain";
+    this.setData({
+      [isBargain]:e.detail.value
+    })
+  },
+
+  // 购入价
+  purchasePrice(e){
+    //console.log(e);
+    let purchasePrice ="goods.purchasePrice";
+    this.setData({
+      [purchasePrice]:e.detail.value
+    })
+  },
+
+  //现卖价
+  sellingPrice(e){
+    //console.log(e);
+    let sellingPrice ="goods.sellingPrice";
+    this.setData({
+      [sellingPrice]:e.detail.value
+    })
+  },
+
+  //点击发布
+  async release(){
+     console.log(this.data.goods);
+
+    //上传图片，返回文件id，存储文件id
+    // var tmp;
+    // for(let i=0;i<this.data.imgList.length;i++)
+    // {
+    //   //压缩图片
+    //     tmp=await wx.compressImage({
+    //     src: this.data.imgList[i], // 图片路径
+    //     quality: 80 // 压缩质量
+    //   })
+    //   // 上传到云端
+    //     var tmp1= await wx.cloud.uploadFile({
+    //     cloudPath: 'example.png', // 上传至云端的路径
+    //     filePath: tmp.tempFilePath, // 小程序临时文件路径
+    //     })
+    //     this.data.goods.picturesUrl.push(tmp1.fileID);
+    // }
+    // console.log(this.data.goods.picturesUrl);
+
+
+    // wx.cloud.callFunction({
+    //   // 云函数名称
+    //   name: 'release',
+    //   // 传给云函数的参数
+    //   data: {
+    //    goods:this.data.goods
+    //   },
+    //   success: function(res) {
+    //     console.log(res) // 3
+    //   },
+    //   fail: console.error
+    // })
+
   }
+
 })
