@@ -159,6 +159,7 @@
                     "id": -1,
                     "name": "检查测试",
                     "pathName": "pages/test/check/check",
+                    "query": "",
                     "scene": null
                 },
                 {
@@ -179,6 +180,20 @@
                     "id": 14,
                     "name": "pages/test/get-user-setting/get-user-setting",
                     "pathName": "pages/test/photo-compress-test/photo-compress-test",
+                    "query": "",
+                    "scene": null
+                },
+                {
+                    "id": 16,
+                    "name": "申请获取用户信息模态框测试页面",
+                    "pathName": "pages/test/modal-dialog-to-get-user-information/modal-dialog-to-get-user-information",
+                    "query": "",
+                    "scene": null
+                },
+                {
+                    "id": 17,
+                    "name": "加载中模态框测试",
+                    "pathName": "pages/test/modal-loading/modal-loading",
                     "query": "",
                     "scene": null
                 }

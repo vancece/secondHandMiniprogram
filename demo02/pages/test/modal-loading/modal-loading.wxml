@@ -1,0 +1,3 @@
+<modal-loading id="modal-loading"></modal-loading>
+
+<button bindtap="showLoadingModal">显示</button>

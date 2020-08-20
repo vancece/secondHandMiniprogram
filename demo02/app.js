@@ -12,7 +12,7 @@ App({
         wx.cloud.init({
             env: "second-hand-5w4l0"
         });
-
+        this.globalData.userDataInitFinished = false;
 
         // * @FileName: app
         // * @FilePath: I:\WeiXin\ershougou\demo02\app.js
@@ -87,13 +87,13 @@ App({
                                         this.globalData.userData.lastLoginTime = res.result.lastLoginTime;
                                         console.log(this.globalData.userData);
                                     })
+                                    //设置已经初始化userData
+                                    .then(res => {
+                                        this.globalData.userDataInitFinished = true;
+                                    });
                             })
                             .catch(console.error);
                     })
-
-
-                //2.4 更新用户信息
-
 
             } else {
                 console.log('用户未注册');
@@ -120,6 +120,10 @@ App({
                         console.log('用户信息:', res.result.data[0]);
                         this.globalData.userData = res.result.data[0];
                     })
+                    .then(res => {
+                        //设置已经初始化userData
+                        this.globalData.userDataInitFinished = true;
+                    })
                     .catch(console.error);
             }
         }).catch(console.error);
@@ -127,6 +131,7 @@ App({
 
     },
     globalData: {
-        userData: {}
+        userData: {},
+        userDataInitFinished: false
     },
 })

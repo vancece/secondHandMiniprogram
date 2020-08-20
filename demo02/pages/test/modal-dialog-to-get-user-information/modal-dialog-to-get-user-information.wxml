@@ -1,0 +1,10 @@
+<modal-dialog-to-get-user-information modal-title="申请授权"
+                                      content="小程序想要申请获取您的个人信息，包括昵称，头像等"
+                                      confirm-value="朕同意了"
+                                      cancel-value="残忍拒绝~" id="get-user-information-modal"
+                                      bind:modalParentCloseClick="modalParentCloseClick"
+                                      bind:modalParentConfirmClick="modalParentConfirmClick"
+                                      bind:modalParentCancelClick="modalParentCancelClick"
+                                      bind:modalParentApplySuccess="modalParentApplySuccess"
+                                      bind:modalParentApplyFail="modalParentApplyFail">
+</modal-dialog-to-get-user-information>

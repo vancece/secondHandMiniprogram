@@ -1,8 +1,6 @@
 const app = getApp();
 Page({
     data: {
-        StatusBar: app.globalData.StatusBar,
-        CustomBar: app.globalData.CustomBar,
         iconList: [{
             icon: 'cardboardfill',
             color: 'red',
@@ -27,9 +25,23 @@ Page({
         gridCol: 4,
         skin: false
     },
+    //页面加载
     onLoad(query) {
-       //console.log(wx.getUserInfo())
-       //this.btn();
+        const app = getApp();
+        //等待直到userData初始化完成
+        if (!app.globalData.userDataInitFinished) {
+            this.showLoadingModal();
+        }
+        setTimeout(()=>{
+            this.hideLoadingModal();
+            if (!app.globalData.userData.isAuthorize) {
+                this.selectComponent("get-user-information-modal").showModal();
+            }
+        },4000)
+    },
+    //页面渲染完成后
+    onReady() {
+
     },
     switchSex: function (e) {
         this.setData({
@@ -38,21 +50,21 @@ Page({
     },
 
     // ListTouch触摸开始
-    ListTouchStart: function(e) {
+    ListTouchStart: function (e) {
         this.setData({
             ListTouchStart: e.touches[0].pageX
         })
     },
 
     // ListTouch计算方向
-    ListTouchMove: function(e) {
+    ListTouchMove: function (e) {
         this.setData({
             ListTouchDirection: e.touches[0].pageX - this.data.ListTouchStart > 0 ? 'right' : 'left'
         })
     },
 
     // ListTouch计算滚动
-    ListTouchEnd: function(e) {
+    ListTouchEnd: function (e) {
         if (this.data.ListTouchDirection == 'left') {
             this.setData({
                 modalName: e.currentTarget.dataset.target
@@ -66,71 +78,49 @@ Page({
             ListTouchDirection: null
         })
     },
+    //模态框组件
+    // !!显示模态框
+    // this.selectComponent("get-user-information-modal").showModal();
+    // !!隐藏模态框
+    // this.selectComponent("get-user-information-modal").hideModal();
 
-    onTap: function() {
-        console.log("按钮被点击了");
-        wx.request({
-            url: 'https://localhost:8080/test',
-            success: function (res) {
-                console.log("回调成功");
-                console.log(res);
-            },
-        });
+    //模态框被点击关闭
+    modalParentCloseClick() {
+        console.log("模态框被关闭");
     },
-
-    login: function() {
-        console.log("登录按钮被点击,开始登录");
-        wx.login({
-            success: function (res) {
-                console.log("获取成功");
-                console.log(res);
-            },
-            fail: function () {
-                console.log("获取失败");
+    //模态框被点击取消
+    modalParentCancelClick() {
+        console.log("模态框被点击取消");
+    },
+    //模态框被点击确认
+    modalParentConfirmClick() {
+        console.log("模态框被点击确认");
+    },
+    //用户成功授权
+    modalParentApplySuccess() {
+        console.log("用户成功授权");
+        this.globalData.userData.isAuthorize = true;
+        wx.cloud.callFunction({
+            name: 'setIsAuthorize',
+            data: {
+                isAuthorize: true
             }
+        }).then(res => {
+            console.log("更新用户授权状态");
+            console.log(res);
         })
-
     },
-
-    //触发验证的两个函数
-     checkNum: function (e) {
-         let that=this;
-        console.log(e.detail.data);
-        if(e.detail.data==true){
-           //点击了同意  已经更新了用户的用户名，头像，授权状态和unionid，需要返回更新后的数据设置为全局变量
-           console.log("您允许了授权");
-             wx.cloud.callFunction({
-                // 云函数名称
-                name: 'getUserInfo',
-                success(res){
-                    //that.globalData.userData = res.result.data[0]  //更新全局变量
-                }
-            })
-            
-          
-        }else{
-           //点击了拒绝  
-           console.log("您拒绝了授权");
-        }
-     },
-    
-    async btn(){
-        var tmp=await this.selectComponent("#check").test();
-        if(tmp==true){
-           //验证通过 
-           console.log("验证通过");
-         
-        }else{
-             //验证不通过  弹出授权页面
-          console.log("验证不通过");
-       }
-     },
-
-     async btnn(){
-        var tmp=await wx.cloud.callFunction({
-            // 云函数名称
-            name: 'getUserInfo',
-        })
-        console.log(tmp.result.data[0]);
-     }
+    //用户拒绝授权
+    modalParentApplyFail() {
+        console.log("用户拒绝授权");
+    },
+    //等待模态框
+    //显示loading-modal
+    showLoadingModal() {
+        this.selectComponent("#modal-loading").showLoadingModal();
+    },
+    //隐藏loading-modal
+    hideLoadingModal() {
+        this.selectComponent("#modal-loading").hideLoadingModal();
+    }
 })

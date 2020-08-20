@@ -3,11 +3,20 @@
 @time: 2020年8月14日16:30:39
 @作用：用户标签页面
 -->
+<!--等待模态框-->
+<modal-loading id="modal-loading"></modal-loading>
 
-<!-- 验证模块 -->
-<check bind:traCheckedNum="checkNum" id="check"></check>
-<button bindtap="btn">dsads</button>
-<button bindtap="btnn">ds1456ads</button>
+<!--模态框-->
+<modal-dialog-to-get-user-information modal-title="申请授权"
+                                      content="小程序想要申请获取您的个人信息，包括昵称，头像等"
+                                      confirm-value="朕同意了"
+                                      cancel-value="残忍拒绝~" id="get-user-information-modal"
+                                      bind:modalParentCloseClick="modalParentCloseClick"
+                                      bind:modalParentConfirmClick="modalParentConfirmClick"
+                                      bind:modalParentCancelClick="modalParentCancelClick"
+                                      bind:modalParentApplySuccess="modalParentApplySuccess"
+                                      bind:modalParentApplyFail="modalParentApplyFail">
+</modal-dialog-to-get-user-information>
 
 <!--我的-->
 <scroll-view scroll-y="{{modalName==null}}" class="page {{modalName!=null?'show':''}}">
@@ -131,6 +140,3 @@
         </view>
     </view>
 </scroll-view>
-
-<button bindtap="onTap">点击这个按钮将触发“myevent”事件</button>
-<button bindtap="login">点击这个按钮将触发登录</button>

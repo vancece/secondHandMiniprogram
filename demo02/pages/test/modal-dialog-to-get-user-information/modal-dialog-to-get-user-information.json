@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "modal-dialog-to-get-user-information": "/components/modal-dialog-to-get-user-information/modal-dialog-to-get-user-information"
+  }
+}

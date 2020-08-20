@@ -1,0 +1,28 @@
+<!--
+* @FileName: modal-dialog-to-get-user-information
+* @FilePath: I:\WeiXin\ershougou\demo02\components\modal-dialog-to-get-user-information\modal-dialog-to-get-user-information.wxml
+* @Author: vancece
+* @Email: vancece@outlook.com
+* @CreatedTime: 2020/8/21 1:22
+* @LastChangeTime: 1:22
+* @Declaration: 对话模态框
+-->
+<view class="cu-modal {{show?'show':''}}">
+    <view class="cu-dialog">
+        <view class="cu-bar bg-white justify-end">
+            <view class="content">{{modalTitle}}</view>
+            <view class="action" bindtap="closeClick">
+                <text class="cuIcon-close text-red"></text>
+            </view>
+        </view>
+        <view class="padding-xl">
+            {{content}}
+        </view>
+        <view class="cu-bar bg-white justify-end">
+            <view class="action">
+                <button class="cu-btn line-green text-green" bindtap="cancelClick">{{cancelValue}}</button>
+                <button class="cu-btn bg-green margin-left" bindtap="confirmClick" open-type="getUserInfo" bindgetuserinfo="applyCompleted">{{confirmValue}}</button>
+            </view>
+        </view>
+    </view>
+</view>
