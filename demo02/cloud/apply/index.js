@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-18 18:44:05
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-18 22:26:25
+ * @LastEditTime: 2020-08-20 15:25:42
  */
 // 云函数入口文件
 const cloud = require('wx-server-sdk')
@@ -25,7 +25,8 @@ exports.main = async (event, context) => {
     data: {
       isAuthorize: true,
       username:event.e.detail.userInfo.nickName,
-      imageUrl:event.e.detail.userInfo.avatarUrl
+      imageUrl:event.e.detail.userInfo.avatarUrl,
+      unionid:wxContext.UNIONID
     }
   })
   //return tmp;

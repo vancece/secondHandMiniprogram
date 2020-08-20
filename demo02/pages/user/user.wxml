@@ -4,6 +4,11 @@
 @作用：用户标签页面
 -->
 
+<!-- 验证模块 -->
+<check bind:traCheckedNum="checkNum" id="check"></check>
+<button bindtap="btn">dsads</button>
+<button bindtap="btnn">ds1456ads</button>
+
 <!--我的-->
 <scroll-view scroll-y="{{modalName==null}}" class="page {{modalName!=null?'show':''}}">
     <!--用户信息模块-->

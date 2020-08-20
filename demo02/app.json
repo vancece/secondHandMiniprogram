@@ -18,8 +18,7 @@
     "pages/test/send-message-bar/send-message-bar",
     "pages/notice/index",
     "pages/user-information-others/index",
-    "pages/test/photo-compress-test/photo-compress-test",
-    "pages/test/get-user-setting/get-user-setting"
+    "pages/test/photo-compress-test/photo-compress-test"
   ],
   "window": {
     "backgroundTextStyle": "light",
