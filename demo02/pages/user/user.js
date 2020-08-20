@@ -28,7 +28,7 @@ Page({
         skin: false
     },
     onLoad(query) {
-       console.log(wx.getUserInfo())
+       //console.log(wx.getUserInfo())
        //this.btn();
     },
     switchSex: function (e) {
@@ -92,7 +92,7 @@ Page({
 
     },
 
-    //出力验证的两个函数
+    //触发验证的两个函数
      checkNum: function (e) {
          let that=this;
         console.log(e.detail.data);

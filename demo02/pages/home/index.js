@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-17 15:00:46
+ * @LastEditTime: 2020-08-20 22:20:04
  */
 // pages/home/index.js
 Page({
@@ -32,7 +32,7 @@ Page({
                 // 已经授权，可以直接调用 getUserInfo 获取头像昵称
                 wx.getUserInfo({
                   success: function(res) {
-                    console.log(res.userInfo)
+                    //console.log(res.userInfo)
                   }
                 })
               }
