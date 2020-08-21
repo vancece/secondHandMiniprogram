@@ -9,6 +9,7 @@
 //app.js
 App({
     onLaunch: function () {
+        console.log("app.js onLaunch");
         const that = this;
         wx.cloud.init({
             env: "second-hand-5w4l0"
@@ -21,7 +22,7 @@ App({
 // * @Author: vancece
 // * @Email: vancece@outlook.com
 // * @CreatedTime: 2020/8/20 15:02
-// * @LastChangeTime: 15:02
+// * @LastChangeTime: 2020年8月21日19:03:22
 // * @Declaration: 用户进入小程序，初始用户信息
 //0.检测存储userData缓存
         console.log("0.检测存储userData缓存")
@@ -229,10 +230,13 @@ App({
 
 
     },
+    // 给子页面调用，升级页面数据
+    updateUserData(obj) {
+        this.globalData.userData = obj;
+    },
     globalData: {
         userData: {}
         ,
         userDataInitFinished: false
-    }
-    ,
+    },
 })
