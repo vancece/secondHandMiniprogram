@@ -32,72 +32,71 @@ App({
             key: 'userData',
             success(res) {
                 console.log("0.存在");
-                //等待页面加载完成
-                setTimeout(() => {
-                    //0.2调用云函数更新用户登录时间
-                    wx
-                        .cloud
-                        .callFunction({
-                            name: 'updateUserLastLoginTime',
-                            data: {}
-                        })
-                        .then(res => {
-                            // 获取用户的全部信息
-                            wx
-                                .cloud
-                                .callFunction({
-                                    name: 'getUserAllData',
-                                    data: {}
-                                })
-                                .then(res => {
-                                    //0.3更新本地用户登录时间
-                                    that.globalData.userData = res.result.data[0];
-                                    wx.setStorage({
-                                        key: 'userData',
-                                        data: that.globalData.userData
-                                    });
-                                })
-                                .then(() => {
-                                    //1.2 查看用户是否已授权
-                                    if (that.globalData.userData.isAuthorize) {
-                                        console.log("用户已经授权获取信息");
-                                        // 2.1调用getUserInfo,更新本地数据
-                                        wx.getUserInfo({
-                                            lang: 'zh_CN',
-                                            success: function (res) {
-                                                const userInfo = res.userInfo;
-                                                //跳过
-                                                if (!that.globalData.userData.username) {
-                                                    that.globalData.userData.username = userInfo.nickName;
-                                                }
-
-                                                that.globalData.userData.imageUrl = userInfo.avatarUrl;
-                                                that.globalData.userData.gender = userInfo.gender;
-                                                if (!that.globalData.userData.province) {
-                                                    that.globalData.userData.province = userInfo.province;
-                                                }
-                                                if (!that.globalData.userData.city) {
-                                                    that.globalData.userData.city = userInfo.city;
-                                                }
-                                                if (!that.globalData.userData.country) {
-                                                    that.globalData.userData.country = userInfo.country;
-                                                }
-                                                //2.2更新缓存UserData
-                                                wx.setStorage({
-                                                    key: 'userData',
-                                                    data: that.globalData.userData
-                                                })
+                //0.1将缓存的userData设为全局变量的userData
+                that.globalData.userData = res
+                that.globalData.userDataInitFinished = true;
+                //0.2调用云函数更新用户登录时间
+                wx
+                    .cloud
+                    .callFunction({
+                        name: 'updateUserLastLoginTime',
+                        data: {}
+                    })
+                    .then(res => {
+                        // 获取用户的全部信息
+                        wx
+                            .cloud
+                            .callFunction({
+                                name: 'getUserAllData',
+                                data: {}
+                            })
+                            .then(res => {
+                                //0.3更新本地用户登录时间
+                                that.globalData.userData = res.result.data[0];
+                                wx.setStorage({
+                                    key: 'userData',
+                                    data: that.globalData.userData
+                                });
+                            })
+                            .then(() => {
+                                //1.2 查看用户是否已授权
+                                if (that.globalData.userData.isAuthorize) {
+                                    console.log("用户已经授权获取信息");
+                                    // 2.1调用getUserInfo,更新本地数据
+                                    wx.getUserInfo({
+                                        lang: 'zh_CN',
+                                        success: function (res) {
+                                            const userInfo = res.userInfo;
+                                            //跳过
+                                            if (!that.globalData.userData.username) {
+                                                that.globalData.userData.username = userInfo.nickName;
                                             }
-                                        });
-                                        console.log("更新后的信息为：", that.globalData.userData);
-                                    } else {
-                                        console.log("用户未授权获取信息");
-                                        console.log(that.globalData.userData);
-                                    }
-                                })
-                        });
 
-                }, 2000);
+                                            that.globalData.userData.imageUrl = userInfo.avatarUrl;
+                                            that.globalData.userData.gender = userInfo.gender;
+                                            if (!that.globalData.userData.province) {
+                                                that.globalData.userData.province = userInfo.province;
+                                            }
+                                            if (!that.globalData.userData.city) {
+                                                that.globalData.userData.city = userInfo.city;
+                                            }
+                                            if (!that.globalData.userData.country) {
+                                                that.globalData.userData.country = userInfo.country;
+                                            }
+                                            //2.2更新缓存UserData
+                                            wx.setStorage({
+                                                key: 'userData',
+                                                data: that.globalData.userData
+                                            })
+                                        }
+                                    });
+                                    console.log("更新后的信息为：", that.globalData.userData);
+                                } else {
+                                    console.log("用户未授权获取信息");
+                                    console.log(that.globalData.userData);
+                                }
+                            })
+                    });
                 // 0.1将缓存的userData设为全局变量的userData
             },
             fail() {
@@ -132,6 +131,7 @@ App({
                                     .then(res => {
                                         console.log('用户信息:', res.result.data[0]);
                                         that.globalData.userData = res.result.data[0];
+                                        that.globalData.userDataInitFinished = true;
                                     })
                                     .then(res => {
                                         //1.2 查看用户是否已授权
