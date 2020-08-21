@@ -81,7 +81,7 @@ exports.main = async (event, context) => {
                 favor: [],
                 gid: [],
                 discussionId: [],
-                gender: [],
+                gender: 0,
                 unionid: [],
                 lastLoginTime: (Y + M + D + " " + h + m + s),
                 isAuthorize: false,
