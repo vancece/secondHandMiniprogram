@@ -6,9 +6,9 @@ Page({
         this.selectComponent("#get-user-information-modal").showModal();
     },
     // !!显示模态框
-    // this.selectComponent("get-user-information-modal").showModal();
+    // this.selectComponent("#get-user-information-modal").showModal();
     // !!隐藏模态框
-    // this.selectComponent("get-user-information-modal").hideModal();
+    // this.selectComponent("#get-user-information-modal").hideModal();
 
     //模态框被点击关闭
     modalParentCloseClick() {

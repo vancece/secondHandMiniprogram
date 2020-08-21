@@ -53,11 +53,11 @@
 ## js显示模态框的方法
 ```javascript
  // !!显示模态框
-    this.selectComponent("get-user-information-modal").showModal();
+    this.selectComponent("#get-user-information-modal").showModal();
 ```
 
 ## js隐藏模态框的方法
 ```javascript
 // !!隐藏模态框
-    this.selectComponent("get-user-information-modal").hideModal();
+    this.selectComponent("#get-user-information-modal").hideModal();
 ```

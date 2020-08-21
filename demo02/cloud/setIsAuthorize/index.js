@@ -1,12 +1,12 @@
-<!--
-* @FileName: index
-* @FilePath: I:\WeiXin\ershougou\demo02\cloud\setIsAuthorize\index.js
-* @Author: vancece
-* @Email: vancece@outlook.com
-* @CreatedTime: 2020/8/21 2:55
-* @LastChangeTime: 2:55
-* @Declaration: 修改用户授权状态
--->
+// <!--
+// * @FileName: index
+// * @FilePath: I:\WeiXin\ershougou\demo02\cloud\setIsAuthorize\index.js
+// * @Author: vancece
+// * @Email: vancece@outlook.com
+// * @CreatedTime: 2020/8/21 2:55
+// * @LastChangeTime: 2:55
+// * @Declaration: 修改用户授权状态
+// -->
 
 // 云函数入口文件
 const cloud = require('wx-server-sdk')

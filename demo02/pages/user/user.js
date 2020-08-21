@@ -26,18 +26,52 @@ Page({
         skin: false
     },
     //页面加载
-    onLoad(query) {
+    onLoad() {
         const app = getApp();
         //等待直到userData初始化完成
         if (!app.globalData.userDataInitFinished) {
             this.showLoadingModal();
+
+            //等待四秒的时间，其中每两秒都检查是否已经初始化用户数据了，十秒过后，即超时
+            setTimeout(() => {
+                if (app.globalData.userDataInitFinished) {
+                    this.hideLoadingModal();
+                    if (!app.globalData.userData.isAuthorize) {
+                        this.selectComponent("#get-user-information-modal").showModal();
+                    }
+                } else {
+                    setTimeout(() => {
+                        if (app.globalData.userDataInitFinished) {
+                            this.hideLoadingModal();
+                            if (!app.globalData.userData.isAuthorize) {
+                                this.selectComponent("#get-user-information-modal").showModal();
+                            }
+                        } else {
+                            setTimeout(() => {
+                                if (app.globalData.userDataInitFinished) {
+                                    this.hideLoadingModal();
+                                    if (!app.globalData.userData.isAuthorize) {
+                                        this.selectComponent("#get-user-information-modal").showModal();
+                                    }
+                                } else {
+                                    setTimeout(() => {
+                                        if (app.globalData.userDataInitFinished) {
+                                            this.hideLoadingModal();
+                                            if (!app.globalData.userData.isAuthorize) {
+                                                this.selectComponent("#get-user-information-modal").showModal();
+                                            }
+                                        }
+                                    }, 4000)
+                                    console.error("user等待数据初始化超时")
+                                }
+                            }, 3000);
+                        }
+                    }, 2000);
+                }
+            }, 1000);
+        } else {
+            //初始化页面数据
         }
-        setTimeout(()=>{
-            this.hideLoadingModal();
-            if (!app.globalData.userData.isAuthorize) {
-                this.selectComponent("get-user-information-modal").showModal();
-            }
-        },4000)
     },
     //页面渲染完成后
     onReady() {
@@ -65,7 +99,7 @@ Page({
 
     // ListTouch计算滚动
     ListTouchEnd: function (e) {
-        if (this.data.ListTouchDirection == 'left') {
+        if (this.data.ListTouchDirection === 'left') {
             this.setData({
                 modalName: e.currentTarget.dataset.target
             })
@@ -80,9 +114,9 @@ Page({
     },
     //模态框组件
     // !!显示模态框
-    // this.selectComponent("get-user-information-modal").showModal();
+    // this.selectComponent("#get-user-information-modal").showModal();
     // !!隐藏模态框
-    // this.selectComponent("get-user-information-modal").hideModal();
+    // this.selectComponent("#get-user-information-modal").hideModal();
 
     //模态框被点击关闭
     modalParentCloseClick() {
@@ -99,7 +133,7 @@ Page({
     //用户成功授权
     modalParentApplySuccess() {
         console.log("用户成功授权");
-        this.globalData.userData.isAuthorize = true;
+        app.globalData.userData.isAuthorize = true;
         wx.cloud.callFunction({
             name: 'setIsAuthorize',
             data: {
@@ -123,4 +157,5 @@ Page({
     hideLoadingModal() {
         this.selectComponent("#modal-loading").hideLoadingModal();
     }
+    //初始化页面数据
 })

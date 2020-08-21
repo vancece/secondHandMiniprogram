@@ -56,7 +56,7 @@
         </view>
         <view class="cu-item {{menuArrow?'arrow':''}}">
             <view class="content">
-                <image src="/images/logo.png" class="png" mode="aspectFit"></image>
+                <image src="/static/icon/v.png" class="png" mode="aspectFit"></image>
                 <text class="text-grey">图片 + 标题</text>
             </view>
         </view>
