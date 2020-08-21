@@ -23,7 +23,8 @@
     "pages/test/modal-loading/modal-loading",
     "pages/hire/hire",
     "pages/rank/rank",
-    "pages/cheap/cheap"
+    "pages/cheap/cheap",
+    "pages/footprint/footprint"
   ],
   "window": {
     "backgroundTextStyle": "light",

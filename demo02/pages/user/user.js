@@ -4,12 +4,12 @@ Page({
         iconList: [{
             icon: 'people',
             color: 'red',
-            badge: 120,
+            badge: 0,
             name: '个人资料'
         }, {
             icon: 'likefill',
             color: 'orange',
-            badge: 1,
+            badge: 0,
             name: '我的收藏'
         }, {
             icon: 'footprint',
@@ -91,11 +91,11 @@ Page({
         console.log(this.data.myInfo);
     },
 
-    switchSex: function (e) {
-        this.setData({
-            skin: e.detail.value
-        });
-    },
+    // switchSex: function (e) {
+    //     this.setData({
+    //         skin: e.detail.value
+    //     });
+    // },
 
     // ListTouch触摸开始
     ListTouchStart: function (e) {
@@ -223,19 +223,19 @@ Page({
         switch (e.currentTarget.dataset.id) {
             case 0: {
                 wx.navigateTo({
-                    url: '../../pages/release/index'
+                    url: '../../pages/user-information/index'
                 });
                 break;
             }
             case 1: {
                 wx.navigateTo({
-                    url: '../../pages/sort/sort'
+                    url: '../../pages/collection/index'
                 });
                 break;
             }
             case 2: {
                 wx.navigateTo({
-                    url: 'test?id=1',
+                    url: '../../pages/footprint/footprint'
                 })
                 break;
             }
@@ -246,5 +246,12 @@ Page({
                 break;
             }
         }
+    },
+
+    //导航到认证页面
+    toIdentification(){
+        wx.navigateTo({
+            url: '../../pages/identification/index'
+        });
     }
 })

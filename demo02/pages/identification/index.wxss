@@ -3,5 +3,5 @@
     border-top: 1px solid #eee;
 }
 .btn{
-    margin-top: 5rpx;
+    margin-top: 15rpx;
 }
