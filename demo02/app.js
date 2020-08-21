@@ -54,7 +54,45 @@ App({
                                     key: 'userData',
                                     data: that.globalData.userData
                                 });
-                            });
+                            })
+                            .then(() => {
+                                //1.2 查看用户是否已授权
+                                if (that.globalData.userData.isAuthorize) {
+                                    console.log("用户已经授权获取信息");
+                                    // 2.1调用getUserInfo,更新本地数据
+                                    wx.getUserInfo({
+                                        lang: 'zh_CN',
+                                        success: function (res) {
+                                            const userInfo = res.userInfo;
+                                            //跳过
+                                            if (!that.globalData.userData.username) {
+                                                that.globalData.userData.username = userInfo.nickName;
+                                            }
+
+                                            that.globalData.userData.imageUrl = userInfo.avatarUrl;
+                                            that.globalData.userData.gender = userInfo.gender;
+                                            if (!that.globalData.userData.province) {
+                                                that.globalData.userData.province = userInfo.province;
+                                            }
+                                            if (!that.globalData.userData.city) {
+                                                that.globalData.userData.city = userInfo.city;
+                                            }
+                                            if (!that.globalData.userData.country) {
+                                                that.globalData.userData.country = userInfo.country;
+                                            }
+                                            //2.2更新缓存UserData
+                                            wx.setStorage({
+                                                key: 'userData',
+                                                data: that.globalData.userData
+                                            })
+                                        }
+                                    });
+                                    console.log("更新后的信息为：", that.globalData.userData);
+                                } else {
+                                    console.log("用户未授权获取信息");
+                                    console.log(that.globalData.userData);
+                                }
+                            })
                     });
             },
             fail() {
