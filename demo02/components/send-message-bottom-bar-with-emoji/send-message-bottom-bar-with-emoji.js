@@ -64,7 +64,6 @@ Component({
         created: function () {
             var em = {}, that = this, emChar = that.data.emojiChar.split("-");
             that.data.emoji.forEach(function (v, i) {
-                console.log("hello")
                 em = {
                     char: emChar[i],
                     emoji: "0x1f" + v
