@@ -200,7 +200,10 @@ Page({
                                 key: 'userData',
                                 data: targetUserData
                             })
-
+                            //更新视图
+                            this.setData({
+                                myInfo: targetUserData
+                            })
                         })
                 }
             });
