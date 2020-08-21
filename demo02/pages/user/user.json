@@ -3,5 +3,6 @@
       "check": "/components/check/check",
       "modal-dialog-to-get-user-information": "/components/modal-dialog-to-get-user-information/modal-dialog-to-get-user-information",
       "modal-loading": "/components/modal-loading/modal-loading"
-    }
+    },
+    "navigationBarTitleText": "我的"
   }

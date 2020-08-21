@@ -2,28 +2,29 @@ const app = getApp();
 Page({
     data: {
         iconList: [{
-            icon: 'cardboardfill',
+            icon: 'people',
             color: 'red',
             badge: 120,
-            name: 'VR'
+            name: '个人资料'
         }, {
-            icon: 'recordfill',
+            icon: 'likefill',
             color: 'orange',
             badge: 1,
-            name: '录像'
+            name: '我的收藏'
         }, {
-            icon: 'picfill',
+            icon: 'footprint',
             color: 'yellow',
             badge: 0,
-            name: '图像'
+            name: '我的足迹'
         }, {
             icon: 'noticefill',
             color: 'olive',
             badge: 22,
-            name: '通知'
+            name: '新留言'
         }],
         gridCol: 4,
-        skin: false
+        skin: false,
+        myInfo:{}
     },
     //页面加载
     onLoad() {
@@ -82,8 +83,16 @@ Page({
     },
     //页面渲染完成后
     onReady() {
-
+        this.setData({
+            myInfo:app.globalData.userData
+        })
+        
     },
+
+    tauch(){
+console.log(this.data.myInfo);
+    },
+
     switchSex: function (e) {
         this.setData({
             skin: e.detail.value
@@ -167,6 +176,38 @@ Page({
     //隐藏loading-modal
     hideLoadingModal() {
         this.selectComponent("#modal-loading").hideLoadingModal();
-    }
+    },
     //初始化页面数据
+
+
+    //点击菜单栏跳转
+    navigateTo(e){
+    switch(e.currentTarget.dataset.id)
+        {
+            case 0:{
+                wx.navigateTo({
+                url: '../../pages/release/index'
+                });
+                break;
+            }
+            case 1:{
+                wx.navigateTo({
+                url: '../../pages/sort/sort'
+                });
+                break;
+            }
+            case 2:{
+                wx.navigateTo({
+                url: 'test?id=1',
+                })
+                break;
+            }
+            case 3:{
+                wx.navigateTo({
+                url: '../../pages/hire/hire'
+                });
+                break;
+            }
+        }
+    }
 })
