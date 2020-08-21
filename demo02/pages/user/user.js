@@ -28,6 +28,7 @@ Page({
     },
     //页面加载
     onLoad() {
+        const that = this;
         const app = getApp();
         //等待直到userData初始化完成
         console.log("user.js:onLoad")
@@ -148,6 +149,7 @@ Page({
     },
     //用户成功授权
     modalParentApplySuccess() {
+        const that = this;
         console.log("用户成功授权");
         app.globalData.userData.isAuthorize = true;
         wx.setStorage({
@@ -201,7 +203,7 @@ Page({
                                 data: targetUserData
                             })
                             //更新视图
-                            this.setData({
+                            that.setData({
                                 myInfo: targetUserData
                             })
                         })
