@@ -107,24 +107,26 @@ App({
                     .then(res => {
                         console.log("数据库新增一条记录，设置OpenId,随机设置名字，设置未授权状态返回结果");
                         console.log(res);
+                    })
+                    .then(()=>{
+                        //3.1.返回用户的全部信息
+                        wx
+                            .cloud
+                            .callFunction({
+                                name: 'getUserAllData',
+                                data: {}
+                            })
+                            .then(res => {
+                                console.log('用户信息:', res.result.data[0]);
+                                console.log('用户信息:', res.result.data[0]);
+                                this.globalData.userData = res.result.data[0];
+                            })
+                            .then(res => {
+                                //设置已经初始化userData
+                                this.globalData.userDataInitFinished = true;
+                            })
+                            .catch(console.error);
                     });
-
-                //3.1.返回用户的全部信息
-                wx
-                    .cloud
-                    .callFunction({
-                        name: 'getUserAllData',
-                        data: {}
-                    })
-                    .then(res => {
-                        console.log('用户信息:', res.result.data[0]);
-                        this.globalData.userData = res.result.data[0];
-                    })
-                    .then(res => {
-                        //设置已经初始化userData
-                        this.globalData.userDataInitFinished = true;
-                    })
-                    .catch(console.error);
             }
         }).catch(console.error);
 

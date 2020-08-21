@@ -29,7 +29,9 @@ Page({
     onLoad() {
         const app = getApp();
         //等待直到userData初始化完成
+        console.log("user.js:onLoad")
         if (!app.globalData.userDataInitFinished) {
+            console.log("user.js:用户数据未加载完毕,等待")
             this.showLoadingModal();
 
             //等待四秒的时间，其中每两秒都检查是否已经初始化用户数据了，十秒过后，即超时
@@ -70,6 +72,11 @@ Page({
                 }
             }, 1000);
         } else {
+            console.log("user.js:用户数据加载完毕")
+            //如果未授权，弹出模态框
+            if (!app.globalData.userData.isAuthorize) {
+                this.selectComponent("#get-user-information-modal").showModal();
+            }
             //初始化页面数据
         }
     },
