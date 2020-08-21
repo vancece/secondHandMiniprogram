@@ -100,7 +100,7 @@
         </view>
 
         <!-- 年龄 -->
-        <view class="cu-item {{menuArrow?'arrow':''}} border-buttom">
+        <!-- <view class="cu-item {{menuArrow?'arrow':''}} border-buttom">
             <view class="content">
                 <text class="cuIcon-time text-pink"></text>
                 <text class="text-grey">年龄</text>
@@ -111,15 +111,17 @@
                    <text>{{myInfo.integral}}</text>
                 </view>
             </view>
-        </view>
+        </view> -->
 
 
+        <!-- 联系客服 -->
         <view class="cu-item {{menuArrow?'arrow':''}}">
             <button class="cu-btn content" open-type="contact">
                 <text class="cuIcon-btn text-olive"></text>
-                <text class="text-grey">Open-type 按钮</text>
+                <text class="text-grey">联系客服</text>
             </button>
         </view>
+
         <view class="cu-item {{menuArrow?'arrow':''}}">
             <navigator class="content" hover-class="none" url="../list/list" open-type="redirect">
                 <text class="cuIcon-discoverfill text-orange"></text>
