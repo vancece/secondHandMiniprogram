@@ -7,30 +7,57 @@
  * @LastEditTime: 2020-08-16 11:40:01
  */ -->
 
-<view class="cu-form-group">
-		<view class="title">昵称</view>
-		<input placeholder="两字短标题"></input>
+	<!-- 昵称 -->
+	<view class="cu-form-group">
+		<view class="title">昵称：</view>
+		<input placeholder="请输入昵称" value="{{myInfo.username}}"></input>
 	</view>
+	<!-- 头像 -->
     <view class="cu-form-group ">
 		<view class="title">头像</view>
-		<view class="cu-avatar radius bg-gray"></view>
+		<view class="cu-avatar radius bg-gray">
+			<image class="" src="{{myInfo.imageUrl}}" mode="widthFix" lazy-load="false"  />
+		</view>
 	</view>
+	<!-- 国家 -->
 	<view class="cu-form-group">
-		<view class="title">学校</view>
-		<input placeholder="三字标题"></input>
+		<view class="title">国家：</view>
+		<input placeholder="请输入国家名称" value="{{myInfo.country}}"></input>
 	</view>
+	<!-- 省份 -->
 	<view class="cu-form-group">
-		<view class="title">学校地址</view>
-		<input placeholder="统一标题的宽度"></input>
+		<view class="title">省份：</view>
+		<input placeholder="请输入学校名称" value="{{myInfo.province}}"></input>
 	</view>
+	<!-- 城市 -->
 	<view class="cu-form-group">
-		<view class="title">收货地址</view>
-		<input placeholder="输入框带个图标"></input>
-		<text class="cuIcon-locationfill text-orange"></text>
+		<view class="title">城市：</view>
+		<input placeholder="请输入学校名称" value="{{myInfo.city}}"></input>
 	</view>
+	<!-- 学校 -->
+	<view class="cu-form-group">
+		<view class="title">学校：</view>
+		<input placeholder="请输入学校名称" value="{{myInfo.schoolName}}"></input>
+	</view>
+	<!-- 学院 -->
+	<view class="cu-form-group">
+		<view class="title">学院：</view>
+		<input placeholder="请输入学院名称" value="{{myInfo.campus}}"></input>
+	</view>
+	<!-- 专业 -->
+	<view class="cu-form-group">
+		<view class="title">专业：</view>
+		<input placeholder="请输入专业名称" value="{{myInfo.major}}"></input>
+	</view>
+	<!-- 班级 -->
+	<view class="cu-form-group">
+		<view class="title">班级：</view>
+		<input placeholder="请输入班级名称" value="{{myInfo.class}}"></input>
+	</view>
+	
     <view class="cu-form-group">
-		<view class="title">手机号码</view>
-		<input placeholder="输入框带标签"></input>
+		<view class="title">手机号码：</view>
+		<input placeholder="请输入手机号码" value="{{myInfo.telephone}}"></input>
 		<view class="cu-capsule radius">
 			<view class="cu-tag bg-blue">
 				+86
@@ -41,20 +68,7 @@
 		</view>
 	</view>
 
-	<view class="cu-form-group">
-		<view class="title">普通选择</view>
-		<picker bindchange="PickerChange" value="{{index}}" range="{{picker}}">
-			<view class="picker">
-				{{index?picker[index]:'禁止换行，超出容器部分会以 ... 方式截断'}}
-			</view>
-		</picker>
-	</view>
 
-
-	<view class="cu-form-group">
-		<view class="title">开关选择</view>
-		<switch></switch>
-	</view>
 
  <view class="cu-bar btn-group margin-top">
         <button class="cu-btn bg-green shadow-blur round lg">保存</button>

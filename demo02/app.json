@@ -24,6 +24,7 @@
     "pages/hire/hire",
     "pages/rank/rank",
     "pages/cheap/cheap",
+    "pages/footprint/footprint",
     "pages/test/snow-flake-test/snow-flake-test"
   ],
   "window": {

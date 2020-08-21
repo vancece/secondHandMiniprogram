@@ -1,3 +1,11 @@
+/*
+ * @Descripttion: 
+ * @version: 
+ * @Author: Ghost
+ * @Date: 2020-08-15 15:43:13
+ * @LastEditors: Ghost
+ * @LastEditTime: 2020-08-21 21:51:01
+ */
 // pages/identification/index.js
 Page({
 
@@ -10,7 +18,7 @@ Page({
     chooseschoolYear:null,
     region: ['广东省', '广州市', '海珠区'],
     picker: ['高中', '职高', '专科','本科','硕士','博士'],
-    year: ['2020', '2019', '2018','2017','2016','2015'],
+    year: ['2020', '2019', '2018','2017','2016','2015','2014','2013','2012','2011','2010'],
     schoolYear: ['两年', '三年', '四年','五年'],
 
     // index: null,
