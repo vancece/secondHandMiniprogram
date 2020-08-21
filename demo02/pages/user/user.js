@@ -141,6 +141,10 @@ Page({
     modalParentApplySuccess() {
         console.log("用户成功授权");
         app.globalData.userData.isAuthorize = true;
+        wx.setStorage({
+            key: 'userData',
+            data: app.globalData.userData
+        })
         wx.cloud.callFunction({
             name: 'setIsAuthorize',
             data: {
