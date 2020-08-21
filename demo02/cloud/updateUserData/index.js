@@ -37,7 +37,25 @@ exports.main = async (event, context) => {
             .where({openid: wxContext.OPENID})
             .update({
                 data: {
-                    lastLoginTime: (Y + M + D + " " + h + m + s)
+                    username: targetSafeData.username,
+                    imageUrl: targetSafeData.imageUrl,
+                    telephone: targetSafeData.telephone,
+                    schoolName: targetSafeData.schoolName,
+                    campus: targetSafeData.campus,
+                    campusNumber: targetSafeData.campusNumber,
+                    major: targetSafeData.major,
+                    class: targetSafeData.class,
+                    admissionDate: targetSafeData.admissionDate,
+                    dateOfGraduationAdmission: targetSafeData.dateOfGraduationAdmission,
+                    favor: targetSafeData.favor,
+                    discussionId: targetSafeData.discussionId,
+                    gender: targetSafeData.gender,
+                    unionid: targetSafeData.unionid,
+                    lastLoginTime: targetSafeData.lastLoginTime,
+                    isAuthorize: targetSafeData.isAuthorize,
+                    country: targetSafeData.country,
+                    province: targetSafeData.province,
+                    city: targetSafeData.city
                 }
             });
 

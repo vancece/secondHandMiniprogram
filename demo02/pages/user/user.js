@@ -24,10 +24,11 @@ Page({
         }],
         gridCol: 4,
         skin: false,
-        myInfo:{}
+        myInfo: {}
     },
     //页面加载
     onLoad() {
+        const that = this;
         const app = getApp();
         //等待直到userData初始化完成
         console.log("user.js:onLoad")
@@ -84,13 +85,13 @@ Page({
     //页面渲染完成后
     onReady() {
         this.setData({
-            myInfo:app.globalData.userData
+            myInfo: app.globalData.userData
         })
-        
+
     },
 
-    tauch(){
-console.log(this.data.myInfo);
+    tauch() {
+        console.log(this.data.myInfo);
     },
 
     switchSex: function (e) {
@@ -148,6 +149,7 @@ console.log(this.data.myInfo);
     },
     //用户成功授权
     modalParentApplySuccess() {
+        const that = this;
         console.log("用户成功授权");
         app.globalData.userData.isAuthorize = true;
         wx.setStorage({
@@ -162,6 +164,51 @@ console.log(this.data.myInfo);
         }).then(res => {
             console.log("更新用户授权状态");
             console.log(res);
+            console.log("user.js 获取用户信息");
+            var targetUserData = app.globalData.userData;
+            wx.getUserInfo({
+                lang: 'zh_CN',
+                success: function (res) {
+                    console.log("getUserInfo的信息", res);
+                    const userInfo = res.userInfo;
+                    //跳过
+                    targetUserData.username = userInfo.nickName;
+                    targetUserData.imageUrl = userInfo.avatarUrl;
+                    targetUserData.gender = userInfo.gender;
+                    if (!targetUserData.province) {
+                        targetUserData.province = userInfo.province;
+                    }
+                    if (!targetUserData.city) {
+                        targetUserData.city = userInfo.city;
+                    }
+                    if (!targetUserData.country) {
+                        targetUserData.country = userInfo.country;
+                    }
+                    app.updateUserData(targetUserData);
+                    console.log("更改后的userData", app.globalData.userData);
+                    //2.2更新缓存UserData
+                    console.log("user.js 更新用户信息");
+                    //调用云函数更新数据库数据
+                    wx.cloud.callFunction({
+                        name: 'updateUserData',
+                        data: {
+                            userData: targetUserData
+                        }
+                    })
+                        .then(res => {
+                            targetUserData.lastLoginTime = res.result.lastLoginTime;
+                            app.updateUserData(targetUserData);
+                            wx.setStorage({
+                                key: 'userData',
+                                data: targetUserData
+                            })
+                            //更新视图
+                            that.setData({
+                                myInfo: targetUserData
+                            })
+                        })
+                }
+            });
         })
     },
     //用户拒绝授权
@@ -181,30 +228,29 @@ console.log(this.data.myInfo);
 
 
     //点击菜单栏跳转
-    navigateTo(e){
-    switch(e.currentTarget.dataset.id)
-        {
-            case 0:{
+    navigateTo(e) {
+        switch (e.currentTarget.dataset.id) {
+            case 0: {
                 wx.navigateTo({
-                url: '../../pages/release/index'
+                    url: '../../pages/release/index'
                 });
                 break;
             }
-            case 1:{
+            case 1: {
                 wx.navigateTo({
-                url: '../../pages/sort/sort'
+                    url: '../../pages/sort/sort'
                 });
                 break;
             }
-            case 2:{
+            case 2: {
                 wx.navigateTo({
-                url: 'test?id=1',
+                    url: 'test?id=1',
                 })
                 break;
             }
-            case 3:{
+            case 3: {
                 wx.navigateTo({
-                url: '../../pages/hire/hire'
+                    url: '../../pages/hire/hire'
                 });
                 break;
             }
