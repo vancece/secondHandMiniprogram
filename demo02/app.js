@@ -96,14 +96,25 @@ App({
                                             console.log("用户已经授权获取信息");
                                             // 2.1调用getUserInfo,更新本地数据
                                             wx.getUserInfo({
+                                                lang: 'zh_CN',
                                                 success: function (res) {
-                                                    var userInfo = res.userInfo
-                                                    that.globalData.userData.usename = userInfo.nickName;
+                                                    const userInfo = res.userInfo;
+                                                    //跳过
+                                                    if (!that.globalData.userData.username) {
+                                                        that.globalData.userData.username = userInfo.nickName;
+                                                    }
+
                                                     that.globalData.userData.imageUrl = userInfo.avatarUrl;
                                                     that.globalData.userData.gender = userInfo.gender;
-                                                    that.globalData.userData.province = userInfo.province;
-                                                    that.globalData.userData.city = userInfo.city;
-                                                    that.globalData.userData.country = userInfo.country;
+                                                    if (!that.globalData.userData.province) {
+                                                        that.globalData.userData.province = userInfo.province;
+                                                    }
+                                                    if (!that.globalData.userData.city) {
+                                                        that.globalData.userData.city = userInfo.city;
+                                                    }
+                                                    if (!that.globalData.userData.country) {
+                                                        that.globalData.userData.country = userInfo.country;
+                                                    }
                                                     //2.2更新缓存UserData
                                                     wx.setStorage({
                                                         key: 'userData',

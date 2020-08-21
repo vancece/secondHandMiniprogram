@@ -62,6 +62,8 @@ exports.main = async (event, context) => {
     const m = date.getMinutes() + ':';
     const s = date.getSeconds();
     console.log("当前时间", (Y + M + D + " " + h + m + s));
+    // const unionid = cloud.getWXContext().UNIONID;
+
     var fallbackData = await db.collection('user')
         .add({
             data: {
@@ -82,7 +84,7 @@ exports.main = async (event, context) => {
                 gid: [],
                 discussionId: [],
                 gender: 0,
-                unionid: [],
+                unionid: "",
                 lastLoginTime: (Y + M + D + " " + h + m + s),
                 isAuthorize: false,
                 country: "",
