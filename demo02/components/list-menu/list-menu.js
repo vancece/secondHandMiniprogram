@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-20 22:17:33
+ * @LastEditTime: 2020-08-21 15:24:59
  */
 const app = getApp();
 Page({
@@ -98,19 +98,19 @@ Page({
       }
       case 3:{
         wx.reLaunch({
-          url: '../../pages/user/user'
+          url: '../../pages/hire/hire'
         });
         break;
       }
       case 4:{
         wx.reLaunch({
-          url: '../../pages/user/user'
+          url: '../../pages/rank/rank'
         });
         break;
       }
       case 5:{
         wx.reLaunch({
-          url: '../../pages/user/user'
+          url: '../../pages/cheap/cheap'
         });
         break;
       }
