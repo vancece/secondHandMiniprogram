@@ -18,7 +18,6 @@
     "pages/test/send-message-bar/send-message-bar",
     "pages/notice/index",
     "pages/user-information-others/index",
-    "pages/test/photo-compress-test/photo-compress-test",
     "pages/test/modal-dialog-to-get-user-information/modal-dialog-to-get-user-information",
     "pages/test/modal-loading/modal-loading",
     "pages/hire/hire",
