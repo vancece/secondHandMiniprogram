@@ -24,11 +24,8 @@
     "pages/hire/hire",
     "pages/rank/rank",
     "pages/cheap/cheap",
-<<<<<<< HEAD
-    "pages/footprint/footprint"
-=======
+    "pages/footprint/footprint",
     "pages/test/snow-flake-test/snow-flake-test"
->>>>>>> ee445997957875c5e722624fb3296956736ef065
   ],
   "window": {
     "backgroundTextStyle": "light",
