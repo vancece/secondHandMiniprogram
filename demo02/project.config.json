@@ -210,6 +210,13 @@
                     "pathName": "pages/test/snow-flake-test/snow-flake-test",
                     "query": "",
                     "scene": null
+                },
+                {
+                    "id": 20,
+                    "name": "detail",
+                    "pathName": "pages/detail/detail",
+                    "query": "_id= 65825b355f411d0b001af80136bec092",
+                    "scene": null
                 }
             ]
         }

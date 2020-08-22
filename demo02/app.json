@@ -45,7 +45,7 @@
         "selectedIconPath": "static/icon32/tarBar/home1Selected.png"
       },
       {
-        "pagePath": "pages/test/send-message-bar/send-message-bar",
+        "pagePath": "pages/detail/detail",
         "text": "sendBar测试",
         "iconPath": "static/icon32/tarBar/sort1.png",
         "selectedIconPath": "static/icon32/tarBar/sort1Selected.png"

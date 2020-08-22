@@ -12,57 +12,33 @@ Page({
         userData: {},
         processedLastLoginTime: "",
         //展示图片的列表
-        swiperList: [
-            'https://ossweb-img.qq.com/images/lol/web201310/skin/big84000.jpg',
-        ],
+        swiperList: [],
         //动画
         animation: '',
         //控制图片展示栏是否显示
         photoDisplayExit: true,
     },
     onLoad(option) {
-        const that = this;
-        //等待首页加载完全局变量数据,并初始化数据
-        if (!app.globalData.userDataInitFinished) {
-            that.showLoadingModal();
-            setTimeout(() => {
-                if (!app.globalData.userDataInitFinished) {
-                    setTimeout(() => {
-                        if (!app.globalData.userDataInitFinished) {
-                            console.error("等待首页数据加载超时");
-                        } else {
-                            that.initDataOnLaunch();
-                        }
-                    }, 2000)
-                } else {
-                    that.initDataOnLaunch();
-                }
-            }, 1000)
-        } else {
-            that.initDataOnLaunch();
-        }
+        this.initEverThing(option).then(() => {
+            console.log("修改时间")
+            console.log(app.globalData.userData)
+            console.log(app.globalData.userData.lastLoginTime)
+            let tempTime = app.globalData.userData.lastLoginTime;
+            console.log(tempTime)
+            console.log(app.globalData.userData.lastLoginTime)
+            tempTime = tempTime.substring(0, app.globalData.userData.lastLoginTime.length - 8);
+            this.data.processedLastLoginTime = tempTime
+        }).then(() => {
+            //更新视图
+            console.log("更新视图")
+            this.setData({
+                goodsData: this.data.goodsData,
+                userData: this.data.userData,
+                swiperList: this.data.swiperList,
+                processedLastLoginTime: this.data.processedLastLoginTime
+            })
+        })
 
-        //查询商品数据
-        console.log("页面加载，收到参数")
-        console.log("detail", option._id);
-        wx.cloud.callFunction({
-            name: 'getGoodsDataByDefaultId',
-            data: {
-                _id: option._id
-            }
-        }).then((res) => {
-            that.setData({
-                goodsData: res.result.data,
-                swiperList: res.result.data.picturesUrl
-            });
-            console.log("从数据库返回的结果设置变量goodsData", that.data.goodsData);
-            //如果没有图片，隐藏图片
-            if (!that.swiperList) {
-                that.hidePhotoDisplay();
-            }
-            //隐藏加载框
-            that.hideLoadingModal();
-        });
     },
     // 底部组件
     //父组件处理子组件按钮点击函数
@@ -128,15 +104,56 @@ Page({
     hideLoadingModal() {
         this.selectComponent("#modal-loading").hideLoadingModal();
     },
+    //初始化
+    async initEverThing(option) {
+        const that = this;
+        //等待首页加载完全局变量数据,并初始化数据
+        if (!app.globalData.userDataInitFinished) {
+            that.showLoadingModal();
+            setTimeout(() => {
+                if (!app.globalData.userDataInitFinished) {
+                    setTimeout(() => {
+                        if (!app.globalData.userDataInitFinished) {
+                            console.error("等待首页数据加载超时");
+                        } else {
+                            that.initDataOnLaunch();
+                        }
+                    }, 2000)
+                } else {
+                    that.initDataOnLaunch();
+                }
+            }, 1000)
+        } else {
+            that.initDataOnLaunch();
+        }
+
+
+        //查询商品数据
+        // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!const targetId = option._id;
+        const targetId = '65825b355f411d0b001af80136bec092'
+        console.log("页面加载，收到参数")
+        console.log("detail", option._id);
+        await wx.cloud.callFunction({
+            name: 'getGoodsDataByDefaultId',
+            data: {
+                _id: targetId
+            }
+        }).then((res) => {
+            console.log("设置数组")
+            that.data.goodsData = res.result.data;
+            that.data.swiperList = res.result.data.picturesUrl
+            //隐藏加载框
+            that.hideLoadingModal();
+        }).then(() => {
+            //如果没有图片，隐藏图片
+            if (that.data.swiperList.length === 0) {
+                that.hidePhotoDisplay();
+            }
+        });
+    },
     //initDataOnLaunch
-    initDataOnLaunch() {
-        var tempTime = app.globalData.userData.lastLoginTime;
-        tempTime = tempTime.substring(0, app.globalData.userData.lastLoginTime.length - 8);
-        console.log("处理的时候后为", tempTime);
-        this.setData({
-            userData: app.globalData.userData,
-            processedLastLoginTime: tempTime
-        })
+    async initDataOnLaunch() {
+        this.data.userData = app.globalData.userData.data
     },
     //隐藏图片展示
     hidePhotoDisplay() {
