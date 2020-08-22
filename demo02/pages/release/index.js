@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-20 22:43:32
+ * @LastEditTime: 2020-08-22 11:03:46
  */
 const app = getApp();
 Page({
@@ -14,6 +14,7 @@ Page({
     index: null,
     imgList: [],
     picker: ['手机', '衣服鞋包', '票券','电器','外设'],
+    myInfo:{},
 
     //商品对象
     goods:{
@@ -33,6 +34,12 @@ Page({
     }
   },
 
+//   onReady() {
+//     this.setData({
+//         myInfo: app.globalData.userData
+//     })
+
+// },
 
   //处理图片
   ChooseImage() {
@@ -143,38 +150,42 @@ Page({
   //点击发布
   async release(){
      console.log(this.data.goods);
+     var randomName = require("../../moudles/randomName.js")
+     //console.log(randomName.wxuuid()+".png");
 
     //上传图片，返回文件id，存储文件id
-    // var tmp;
-    // for(let i=0;i<this.data.imgList.length;i++)
-    // {
-    //   //压缩图片
-    //     tmp=await wx.compressImage({
-    //     src: this.data.imgList[i], // 图片路径
-    //     quality: 80 // 压缩质量
-    //   })
-    //   // 上传到云端
-    //     var tmp1= await wx.cloud.uploadFile({
-    //     cloudPath: 'example.png', // 上传至云端的路径
-    //     filePath: tmp.tempFilePath, // 小程序临时文件路径
-    //     })
-    //     this.data.goods.picturesUrl.push(tmp1.fileID);
-    // }
-    // console.log(this.data.goods.picturesUrl);
+    var tmp;
+    for(let i=0;i<this.data.imgList.length;i++)
+    {
+      //压缩图片
+        tmp=await wx.compressImage({
+        src: this.data.imgList[i], // 图片路径
+        quality: 80 // 压缩质量
+      })
+      //随机路径
+      var tmpUrl=randomName.wxuuid()+".png";
+      // 上传到云端
+        var tmp1= await wx.cloud.uploadFile({
+        cloudPath: tmpUrl, // 上传至云端的路径
+        filePath: tmp.tempFilePath, // 小程序临时文件路径
+        })
+        this.data.goods.picturesUrl.push(tmp1.fileID);
+    }
+    console.log(this.data.goods.picturesUrl);
 
 
-    // wx.cloud.callFunction({
-    //   // 云函数名称
-    //   name: 'release',
-    //   // 传给云函数的参数
-    //   data: {
-    //    goods:this.data.goods
-    //   },
-    //   success: function(res) {
-    //     console.log(res) // 3
-    //   },
-    //   fail: console.error
-    // })
+    wx.cloud.callFunction({
+      // 云函数名称
+      name: 'release',
+      // 传给云函数的参数
+      data: {
+       goods:this.data.goods
+      },
+      success: function(res) {
+        console.log(res) // 3
+      },
+      fail: console.error
+    })
 
   }
 
