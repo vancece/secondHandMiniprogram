@@ -1,0 +1,31 @@
+{
+  "comment": [
+    {
+      "CommenterOpenid": "AOpenid",
+      "message": "这是第一条留言",
+      "time": "2020年8月17日14点52分",
+      "response": [
+        {
+          "responderOpenid": "BOpenid",
+          "toOpenid": "AOpenid",
+          "message": "对A留言的回复",
+          "time": "2020年8月17日14点52分"
+        }
+      ]
+    },
+
+
+    {
+      "CommenterOpenid": "EOpenid",
+      "message": "这是第二条留言",
+      "time": "2020年8月17日14点52分",
+      "response": [
+        {
+          "responderOpenid": "BOpenid",
+          "message": "对A留言的回复",
+          "time": "2020年8月17日14点52分"
+        }
+      ]
+    }
+  ]
+}
