@@ -36,7 +36,7 @@ exports.main = async (event, context) => {
     event.goods.beOverdueTime=Date.now()+31536000000*3;//3年过期
 
     return await db.collection('goods').add({
-    data: {
+    data: { 
         ownerWxid:wxContext.OPENID,
         title:event.goods.title,
         describe:event.goods.describe,

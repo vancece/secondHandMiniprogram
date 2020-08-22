@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-22 12:04:54
+ * @LastEditTime: 2020-08-22 11:03:46
  */
 const app = getApp();
 Page({
@@ -182,7 +182,20 @@ Page({
        goods:this.data.goods
       },
       success: function(res) {
-        console.log(res) // 3
+        // <!--
+        // * @FileName: index
+        // * @FilePath: I:\WeiXin\ershougou\demo02\pages\release\index.js
+        // * @Author: vancece
+        // * @Email: vancece@outlook.com
+        // * @CreatedTime: 2020/8/22 15:14
+        // * @LastChangeTime: 15:14
+        // * @Declaration: 如果发布成功传参数并跳转到detail页面
+        // -->
+        //重定向页面
+        const redirectUrl = "/pages/detail/detail" +"?" + res.result._id;
+        wx.redirectTo({
+          url: redirectUrl
+        })
       },
       fail: console.error
     })
