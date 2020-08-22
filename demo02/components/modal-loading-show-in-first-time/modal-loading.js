@@ -4,7 +4,7 @@ Component({
     },
     properties: {},
     data: {
-        loadModal: false
+        loadModal: true
     },
     methods: {
         //loading模态框

@@ -2,7 +2,7 @@
 ```json
 {
   "usingComponents": {
-    "modal-loading": "/components/modal-loading/modal-loading"
+    "modal-loading": "/components/modal-loading-show-in-first-time/modal-loading"
   }
 }
 

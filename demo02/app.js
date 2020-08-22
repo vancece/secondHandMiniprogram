@@ -147,6 +147,9 @@ App({
                                                         key: 'userData',
                                                         data: that.globalData.userData
                                                     })
+                                                },
+                                                fail: function () {
+                                                    console.log("getUserInfo失败")
                                                 }
                                             });
                                         } else {
