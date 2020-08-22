@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 12:57:59
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-22 15:47:04
+ * @LastEditTime: 2020-08-22 21:39:03
  */
 // pages/user-information/index.js
 const app = getApp();
@@ -15,33 +15,36 @@ Page({
    * 页面的初始数据
    */
   data: {
-    myInfo: {}
+    myInfo: {},
+    picker: ['未知','男', '女'],
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-    console.log("触发onload");
+    //console.log("触发onload");
+    //var obj2 = JSON.parse(JSON.stringify(obj1))
     this.setData({
-      myInfo:app.globalData.userData
+      myInfo:JSON.parse(JSON.stringify(app.globalData.userData))
   })
   console.log(this.data.myInfo);
   },
 
-  // onUnload(){
-  // //   this.setData({
-  // //     myInfo: app.globalData.userData
-  // // })
-  // console.log("触发unload");
-  // console.log(this.data.myInfo);
-  // console.log(app.globalData.userData);
-  // },
+
+  //性别
+  PickerChange(e) {
+     //console.log(e);
+      let gender="myInfo.gender";
+      this.setData({
+        [gender]:Number(e.detail.value)
+      })
+    },
 
   nickName(e){
-    let nickNmae ="myInfo.nickName";
+    let username ="myInfo.username";
     this.setData({
-      [nickNmae]: e.detail.value
+      [username]: e.detail.value
   })
   },
   country(e){
@@ -92,9 +95,27 @@ Page({
       [telephone]: e.detail.value
   })
   },
-  save(){
-    console.log(this.data.myInfo);
-    //app.updateUserData(this.data.myInfo);
-    console.log(app.globalData.userData);
+  async save(){
+    // console.log(this.data.myInfo);
+    app.updateUserData(this.data.myInfo);
+    await wx.cloud.callFunction({
+      // 云函数名称
+      name: 'resetUserData',
+      // 传给云函数的参数
+      data: {
+        userData:this.data.myInfo
+      },
+      success: function(res) {
+        console.log(res) // 3
+      },
+      fail: console.error
+    })
+    // console.log(app.globalData.userData);
+    //console.log(getApp().globalData.userData);
+    wx.showToast({
+      title: '保存信息成功',
+      icon: 'success',
+      duration: 2000
+    }) 
   }
 })

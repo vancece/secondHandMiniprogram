@@ -2,10 +2,10 @@ const app = getApp();
 Page({
     data: {
         iconList: [{
-            icon: 'people',
-            color: 'red',
+            icon: 'post',
+            color: 'green',
             badge: 0,
-            name: '个人资料'
+            name: '我的发布'
         }, {
             icon: 'likefill',
             color: 'orange',
@@ -28,8 +28,10 @@ Page({
     },
     //页面加载
     onLoad() {
-        const that = this;
+      
         const app = getApp();
+        const that = this;
+     
         //等待直到userData初始化完成
         if (!app.globalData.userDataInitFinished) {
             this.showLoadingModal();
@@ -81,10 +83,14 @@ Page({
     },
     //页面渲染完成后
     onReady() {
-        this.setData({
-            myInfo: app.globalData.userData
-        })
+     
+    },
 
+    onShow(){
+        const app = getApp();
+        this.setData({
+            myInfo:JSON.parse(JSON.stringify(app.globalData.userData))
+        })
     },
 
     tauch() {
@@ -223,7 +229,7 @@ Page({
         switch (e.currentTarget.dataset.id) {
             case 0: {
                 wx.navigateTo({
-                    url: '../../pages/user-information/index'
+                    url: '../../pages/mypost/index'
                 });
                 break;
             }
@@ -252,6 +258,13 @@ Page({
     toIdentification(){
         wx.navigateTo({
             url: '../../pages/identification/index'
+        });
+    },
+
+    //点击导航到个人资料页面
+    toUserInfo(){
+        wx.navigateTo({
+            url: '../../pages/user-information/index'
         });
     }
 })
