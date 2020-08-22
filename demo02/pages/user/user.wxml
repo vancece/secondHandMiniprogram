@@ -48,6 +48,21 @@
     </view>
     <!--列表模块-->
     <view class="cu-list menu">
+
+        <!-- 个人资料 -->
+        <view class="cu-item {{menuArrow?'arrow':''}} border-buttom" bindtap="toUserInfo">
+            <view class="content">
+                <text class="cuIcon-people text-red"></text>
+                <text class="text-grey">个人资料</text>
+            </view>
+
+            <view class="action">
+                <view class="cu-avatar-group">
+                   <text>《</text>
+                </view>
+            </view>
+        </view>
+
         <!-- 认证状态 cuIcon-myfill text-yellow-->
                 <view class="cu-item {{menuArrow?'arrow':''}}">
             <view class="content">
@@ -60,21 +75,6 @@
             </view>
         </view>
    
-
-        <!-- 性别 -->
-        <view class="cu-item {{menuArrow?'arrow':''}} border-buttom">
-            <view class="content">
-                <text class="cuIcon-expressman text-orange"></text>
-                <text class="text-grey">性别</text>
-            </view>
-
-            <view class="action">
-                <view class="cu-avatar-group">
-                   <text wx:if="{{myInfo.gender==1}}">男</text>
-                   <text wx:if="{{myInfo.gender==0}}">女</text>
-                </view>
-            </view>
-        </view>
 
         <!-- 所在地 -->
         <view class="cu-item {{menuArrow?'arrow':''}} border-buttom">

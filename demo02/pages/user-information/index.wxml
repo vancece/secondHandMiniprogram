@@ -19,6 +19,15 @@
 			<image class="" src="{{myInfo.imageUrl}}" mode="widthFix" lazy-load="false"  />
 		</view>
 	</view>
+	<!-- 性别 -->
+		<view class="cu-form-group ">
+		<view class="title">性别：</view>
+		<picker mode="selector" bindchange="PickerChange" value="{{myInfo.gender}}" range="{{picker}}">
+			<view class="picker">
+				{{myInfo.gender?picker[myInfo.gender]:'未知'}}
+			</view>
+		</picker>
+	</view>
 	<!-- 国家 -->
 	<view class="cu-form-group">
 		<view class="title">国家：</view>
