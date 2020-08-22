@@ -1,10 +1,5 @@
 const app = getApp();
 Page({
-    tapName: function (event) {
-        console.log(event);
-        that.setData({commentBarShow: true});
-        console.log(this.data.commentBarShow);
-    },
     data: {
         cfBg: false,
         //商品数据
@@ -17,20 +12,19 @@ Page({
         animation: '',
         //控制图片展示栏是否显示
         photoDisplayExit: true,
+        //留言/回复的对象openId
+        responseTarget: '',
     },
     onLoad(option) {
         this.initEverThing(option).then(() => {
-            console.log("修改时间")
-            console.log(app.globalData.userData)
-            console.log(app.globalData.userData.lastLoginTime)
             let tempTime = app.globalData.userData.lastLoginTime;
-            console.log(tempTime)
-            console.log(app.globalData.userData.lastLoginTime)
             tempTime = tempTime.substring(0, app.globalData.userData.lastLoginTime.length - 8);
             this.data.processedLastLoginTime = tempTime
         }).then(() => {
             //更新视图
             console.log("更新视图")
+            //更新留言板
+            this.initLeaveMessage();
             this.setData({
                 goodsData: this.data.goodsData,
                 userData: this.data.userData,
@@ -47,7 +41,33 @@ Page({
         //如果消息为空，设置聚焦
         if (!e.detail.message) {
             this.parentFocusInput();
+            return
         }
+        //发送到数据库
+
+        //每次push之后记得将responseTarget改为空
+        //1.如果目标是空的，代表不回复任何人，直接留言
+        const that = this;
+        if (!this.data.responseTarget) {
+            // 获取时间
+            wx.cloud.callFunction({
+                name: 'getTime',
+                data: {}
+            }).then((res) => {
+                //包装数据
+                const data = {
+                    "commenterOpenid": "AOpenid",
+                    "message": e.detail.message,
+                    "time": res.result.time,
+                    "username": app.globalData.userData.username,
+                    "identified": app.globalData.userData.identified,
+                    "imageUrl": app.globalData.userData.imageUrl,
+                    "response": []
+                };
+                this.pushOneMessageToLeaveMessage(data);
+            })
+        }
+
     },
     //父组件处理子组件要求改变遮罩状态
     parentChangeBg: function (e) {
@@ -131,15 +151,13 @@ Page({
         //查询商品数据
         // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!const targetId = option._id;
         const targetId = '65825b355f411d0b001af80136bec092'
-        console.log("页面加载，收到参数")
-        console.log("detail", option._id);
+
         await wx.cloud.callFunction({
             name: 'getGoodsDataByDefaultId',
             data: {
                 _id: targetId
             }
         }).then((res) => {
-            console.log("设置数组")
             that.data.goodsData = res.result.data;
             that.data.swiperList = res.result.data.picturesUrl
             //隐藏加载框
@@ -153,11 +171,10 @@ Page({
     },
     //initDataOnLaunch
     async initDataOnLaunch() {
-        this.data.userData = app.globalData.userData.data
+        this.data.userData = app.globalData.userData
     },
     //隐藏图片展示
     hidePhotoDisplay() {
-        console.log("tap")
         this.setData({
             animation: 'scale-up'
         });
@@ -167,5 +184,81 @@ Page({
                 photoDisplayExit: false
             })
         }, 1000)
+    },
+    //留言板增加一条留言信息
+    pushOneMessageToLeaveMessage(data) {
+        this.selectComponent("#leave-message-box").childPushComment(data)
+    },
+    //滚动到底部
+    scrollToBottom() {
+        //滚动到底部
+        let query = wx.createSelectorQuery();
+        query.select('#bottom').boundingClientRect();
+        // 执行查询
+        query.exec(ele => {
+            let e = ele[0];
+            wx.pageScrollTo({
+                scrollTop: e.top,
+            });
+        })
+    },
+    //初始化留言板数据
+    initLeaveMessage() {
+        var data = [
+            {
+                "commenterOpenid": "o78Ah5db2_rU17LsTYArtsmMocf8",
+                "message": "大爷在这儿",
+                "time": "2020年8月17日14点52分",
+                "username": "大爷",
+                "identified": true,
+                "imageUrl": "https://thirdwx.qlogo.cn/mmopen/vi_32/VCibicCsgOTabsCvClDsvkvhqpl9Cgt8aic2xYJxZEibSUmID8WzMEXAucReRddgBon7LCp2eiaf6iad8NMt6XRBM5oA/132",
+                "response": [
+                    {
+                        "responderOpenid": "o78Ah5ev393S0TztSYjY11HUYVpM",
+                        "imageUrl": "https://thirdwx.qlogo.cn/mmopen/vi_32/DYAIOgq83epw08kkxQNnbELpp2PySBIplwt2hiaYSBQLZ7BmfApPVteUQsCpYsQsf8K1lSPiaH7Ew8qaicibgiaicp0g/132",
+                        "message": "爸爸好",
+                        "time": "2020年8月17日14点52分",
+                        "username": "儿子",
+                        "identified": true,
+                        "secondResponse": [
+                            {
+                                "responderOpenid": "o78Ah5db2_rU17LsTYArtsmMocf8",
+                                "toOpenid": "o78Ah5ev393S0TztSYjY11HUYVpM",
+                                "message": "不 我是你大爷",
+                                "username": "大爷"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "commenterOpenid": "o78Ah5db2_rU17LsTYArtsmMocf8",
+                "message": "hello",
+                "time": "2020年8月17日14点52分",
+                "username": "大爷",
+                "identified": true,
+                "imageUrl": "https://thirdwx.qlogo.cn/mmopen/vi_32/VCibicCsgOTabsCvClDsvkvhqpl9Cgt8aic2xYJxZEibSUmID8WzMEXAucReRddgBon7LCp2eiaf6iad8NMt6XRBM5oA/132",
+                "response": [
+                    {
+                        "responderOpenid": "o78Ah5ev393S0TztSYjY11HUYVpM",
+                        "imageUrl": "https://thirdwx.qlogo.cn/mmopen/vi_32/DYAIOgq83epw08kkxQNnbELpp2PySBIplwt2hiaYSBQLZ7BmfApPVteUQsCpYsQsf8K1lSPiaH7Ew8qaicibgiaicp0g/132",
+                        "message": "hello 爸爸",
+                        "time": "2020年8月17日14点52分",
+                        "username": "儿子",
+                        "identified": true,
+                        "secondResponse": [
+                            {
+                                "responderOpenid": "o78Ah5db2_rU17LsTYArtsmMocf8",
+                                "toOpenid": "o78Ah5ev393S0TztSYjY11HUYVpM",
+                                "message": "儿子好啊",
+                                "username": "大爷"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+        //进行初始化
+        this.selectComponent("#leave-message-box").childInitComment(data)
     }
 })

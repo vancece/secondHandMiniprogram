@@ -30,8 +30,7 @@
         <!--标题-->
 <title-bar color="orange">留言板块</title-bar>
         <!--留言板块-->
-<leave-message></leave-message>
-
+<leave-message id="leave-message-box"></leave-message>
         <!--        底部评论组件-->
         <!--遮罩，点击的时候让子组件收起emoji菜单-->
 <view class="cf-bg" catchtap="tapBg" style="display:{{cfBg ? 'block' : 'none'}}"></view>
@@ -42,3 +41,4 @@
                              bind:parentLeftIconPassed="parentLeftIconPassed" left-icon-changed="favorfill"
                              left-icon-changed-color="orange"></send-message-bar-with-emoji>
 
+<view id="bottom"></view>
