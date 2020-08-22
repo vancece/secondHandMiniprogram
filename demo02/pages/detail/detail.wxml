@@ -4,20 +4,33 @@
 * @Author: vancece
 * @Email: vancece@outlook.com
 * @CreatedTime: 2020/8/14 20:23
-* @LastChangeTime: 20:23
+* @LastChangeTime: 2020年8月22日17:16:30
 * @Declaration: 商品详情页面
+* @Par: 传入参数_id=发布商品的_id
 -->
+        <!--等待加载框-->
+<modal-loading id="modal-loading"></modal-loading>
+
         <!--用户顶部信息栏-->
-<user-top-message-bar user-name="vance" student-identifying="{{true}}" bottom-message="于一小时之前发布"
-                      user-head-image-url="https://ossweb-img.qq.com/images/lol/web201310/skin/big10004.jpg"></user-top-message-bar>
-        <!--        标题-->
-<title-bar color="orange">图片展示</title-bar>
-        <!--图片展示块-->
-<photo-display-normal-swiper class="box"></photo-display-normal-swiper>
+<user-top-message-bar user-name="vance" student-identifying="{{userData.identified}}"
+                      bottom-message="最后登录时间 {{processedLastLoginTime}}"
+                      user-head-image-url="{{userData.imageUrl}}"></user-top-message-bar>
+
+        <!--标题-->
+<title-bar color="blue">售主留言</title-bar>
+<view class="saler-message">你妈的圣诞节覅偶爱神的箭佛大赛积分时代加工徐是啊当否哦啊大哥自己嘎达</view>
+        <!--图片展示-->
+<view wx:if="{{photoDisplayExit}}" bindtap="hidePhotoDisplay" class="animation-{{animation}} animation-reverse">
+    <!--        标题-->
+    <title-bar color="orange">图片展示</title-bar>
+    <!--图片展示块-->
+    <photo-display-normal-swiper class="box" swiperList="{{swiperList}}"></photo-display-normal-swiper>
+</view>
+
         <!--标题-->
 <title-bar color="orange">留言板块</title-bar>
         <!--留言板块-->
-        <leave-message></leave-message>
+<leave-message></leave-message>
 
         <!--        底部评论组件-->
         <!--遮罩，点击的时候让子组件收起emoji菜单-->

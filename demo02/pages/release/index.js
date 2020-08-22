@@ -8,31 +8,31 @@
  */
 const app = getApp();
 Page({
-  data: {
-    StatusBar: app.globalData.StatusBar,
-    CustomBar: app.globalData.CustomBar,
-    index: null,
-    imgList: [],
-    picker: ['手机', '衣服鞋包', '票券','电器','外设'],
-    myInfo:{},
+    data: {
+        StatusBar: app.globalData.StatusBar,
+        CustomBar: app.globalData.CustomBar,
+        index: null,
+        imgList: [],
+        picker: ['手机', '衣服鞋包', '票券', '电器', '外设'],
+        myInfo: {},
 
-    //商品对象
-    goods:{
-      title:"",
-      describe:"",
-      sort:"",
-      hot:0,
-      new:false,
-      bargain:true,
-      purchasePrice:0,
-      sellingPrice:0,
-      picturesUrl:[],
-      status:1,
-      publishTime:"",
-      beOverdueTime:"",
-      view:0
-    }
-  },
+        //商品对象
+        goods: {
+            title: "",
+            describe: "",
+            sort: "",
+            hot: 0,
+            new: false,
+            bargain: true,
+            purchasePrice: 0,
+            sellingPrice: 0,
+            picturesUrl: [],
+            status: 1,
+            publishTime: "",
+            beOverdueTime: "",
+            view: 0
+        }
+    },
 
 //   onReady() {
 //     this.setData({
@@ -41,165 +41,165 @@ Page({
 
 // },
 
-  //处理图片
-  ChooseImage() {
-    wx.chooseImage({
-      count: 8, //默认9
-      sizeType: ['original', 'compressed'], //可以指定是原图还是压缩图，默认二者都有
-      sourceType: ['album'], //从相册选择
-      success: (res) => {
-        if (this.data.imgList.length != 0) {
-          this.setData({
-            imgList: this.data.imgList.concat(res.tempFilePaths)
-          })
-        } else {
-          this.setData({
-            imgList: res.tempFilePaths
-          })
-        }
-      }
-    });
-  },
-  ViewImage(e) {
-    wx.previewImage({
-      urls: this.data.imgList,
-      current: e.currentTarget.dataset.url
-    });
-  },
-  DelImg(e) {
-    wx.showModal({
-      title: '亲爱的同学',
-      content: '确定要删除这段回忆吗？',
-      cancelText: '再看看',
-      confirmText: '再见',
-      success: res => {
-        if (res.confirm) {
-          this.data.imgList.splice(e.currentTarget.dataset.index, 1);
-          this.setData({
-            imgList: this.data.imgList
-          })
-        }
-      }
-    })
-  },
-
-  // 商品标题
-  title(e){
-    let title="goods.title";
-    this.setData({
-      [title]:e.detail.value
-    })
-  },
-  //商品详情的输入框
-  goodsDetail(e){
-   // console.log(e);
-   let describe="goods.describe";
-    this.setData({
-      [describe]:e.detail.value
-    })
-  },
-
-  //商品分类
-  PickerChange(e) {
-   // console.log(e);
-    this.setData({
-      index: e.detail.value
-    })
-    let sort="goods.sort";
-    this.setData({
-      [sort]:this.data.picker[e.detail.value]
-    })
-  },
-
-  // 是否全新
-  isNew(e){
-    //console.log(e);
-    let isnew ="goods.new";
-    this.setData({
-      [isnew]:e.detail.value
-    })
-  },
-
-  // 不接受还价
-  isBargain(e){
-    console.log(e);
-    let isBargain ="goods.bargain";
-    this.setData({
-      [isBargain]:e.detail.value
-    })
-  },
-
-  // 购入价
-  purchasePrice(e){
-    //console.log(e);
-    let purchasePrice ="goods.purchasePrice";
-    this.setData({
-      [purchasePrice]:e.detail.value
-    })
-  },
-
-  //现卖价
-  sellingPrice(e){
-    //console.log(e);
-    let sellingPrice ="goods.sellingPrice";
-    this.setData({
-      [sellingPrice]:e.detail.value
-    })
-  },
-
-  //点击发布
-  async release(){
-     console.log(this.data.goods);
-     var randomName = require("../../moudles/randomName.js")
-     //console.log(randomName.wxuuid()+".png");
-
-    //上传图片，返回文件id，存储文件id
-    var tmp;
-    for(let i=0;i<this.data.imgList.length;i++)
-    {
-      //压缩图片
-        tmp=await wx.compressImage({
-        src: this.data.imgList[i], // 图片路径
-        quality: 80 // 压缩质量
-      })
-      //随机路径
-      var tmpUrl=randomName.wxuuid()+".png";
-      // 上传到云端
-        var tmp1= await wx.cloud.uploadFile({
-        cloudPath: tmpUrl, // 上传至云端的路径
-        filePath: tmp.tempFilePath, // 小程序临时文件路径
+    //处理图片
+    ChooseImage() {
+        wx.chooseImage({
+            count: 8, //默认9
+            sizeType: ['original', 'compressed'], //可以指定是原图还是压缩图，默认二者都有
+            sourceType: ['album'], //从相册选择
+            success: (res) => {
+                if (this.data.imgList.length != 0) {
+                    this.setData({
+                        imgList: this.data.imgList.concat(res.tempFilePaths)
+                    })
+                } else {
+                    this.setData({
+                        imgList: res.tempFilePaths
+                    })
+                }
+            }
+        });
+    },
+    ViewImage(e) {
+        wx.previewImage({
+            urls: this.data.imgList,
+            current: e.currentTarget.dataset.url
+        });
+    },
+    DelImg(e) {
+        wx.showModal({
+            title: '亲爱的同学',
+            content: '确定要删除这段回忆吗？',
+            cancelText: '再看看',
+            confirmText: '再见',
+            success: res => {
+                if (res.confirm) {
+                    this.data.imgList.splice(e.currentTarget.dataset.index, 1);
+                    this.setData({
+                        imgList: this.data.imgList
+                    })
+                }
+            }
         })
-        this.data.goods.picturesUrl.push(tmp1.fileID);
+    },
+
+    // 商品标题
+    title(e) {
+        let title = "goods.title";
+        this.setData({
+            [title]: e.detail.value
+        })
+    },
+    //商品详情的输入框
+    goodsDetail(e) {
+        // console.log(e);
+        let describe = "goods.describe";
+        this.setData({
+            [describe]: e.detail.value
+        })
+    },
+
+    //商品分类
+    PickerChange(e) {
+        // console.log(e);
+        this.setData({
+            index: e.detail.value
+        })
+        let sort = "goods.sort";
+        this.setData({
+            [sort]: this.data.picker[e.detail.value]
+        })
+    },
+
+    // 是否全新
+    isNew(e) {
+        //console.log(e);
+        let isnew = "goods.new";
+        this.setData({
+            [isnew]: e.detail.value
+        })
+    },
+
+    // 不接受还价
+    isBargain(e) {
+        console.log(e);
+        let isBargain = "goods.bargain";
+        this.setData({
+            [isBargain]: e.detail.value
+        })
+    },
+
+    // 购入价
+    purchasePrice(e) {
+        //console.log(e);
+        let purchasePrice = "goods.purchasePrice";
+        this.setData({
+            [purchasePrice]: e.detail.value
+        })
+    },
+
+    //现卖价
+    sellingPrice(e) {
+        //console.log(e);
+        let sellingPrice = "goods.sellingPrice";
+        this.setData({
+            [sellingPrice]: e.detail.value
+        })
+    },
+
+    //点击发布
+    async release() {
+        console.log(this.data.goods);
+        var randomName = require("../../moudles/randomName.js")
+        //console.log(randomName.wxuuid()+".png");
+
+        //上传图片，返回文件id，存储文件id
+        var tmp;
+        for (let i = 0; i < this.data.imgList.length; i++) {
+            //压缩图片
+            tmp = await wx.compressImage({
+                src: this.data.imgList[i], // 图片路径
+                quality: 80 // 压缩质量
+            })
+            //随机路径
+            var tmpUrl = randomName.wxuuid() + ".png";
+            // 上传到云端
+            var tmp1 = await wx.cloud.uploadFile({
+                cloudPath: tmpUrl, // 上传至云端的路径
+                filePath: tmp.tempFilePath, // 小程序临时文件路径
+            })
+            this.data.goods.picturesUrl.push(tmp1.fileID);
+        }
+        console.log(this.data.goods.picturesUrl);
+
+
+        wx.cloud.callFunction({
+            // 云函数名称
+            name: 'release',
+            // 传给云函数的参数
+            data: {
+                goods: this.data.goods
+            },
+            success: function (res) {
+                // <!--
+                // * @FileName: index
+                // * @FilePath: I:\WeiXin\ershougou\demo02\pages\release\index.js
+                // * @Author: vancece
+                // * @Email: vancece@outlook.com
+                // * @CreatedTime: 2020/8/22 15:14
+                // * @LastChangeTime: 15:14
+                // * @Declaration: 如果发布成功传参数并跳转到detail页面
+                // -->
+                //重定向页面
+                console.log("即将跳转")
+                const redirectUrl = "/pages/detail/detail" + "?" + "_id=" + res.result._id;
+                wx.redirectTo({
+                  url: redirectUrl
+                })
+            },
+            fail: console.error
+        })
+
     }
-    console.log(this.data.goods.picturesUrl);
-
-
-    wx.cloud.callFunction({
-      // 云函数名称
-      name: 'release',
-      // 传给云函数的参数
-      data: {
-       goods:this.data.goods
-      },
-      success: function(res) {
-        // <!--
-        // * @FileName: index
-        // * @FilePath: I:\WeiXin\ershougou\demo02\pages\release\index.js
-        // * @Author: vancece
-        // * @Email: vancece@outlook.com
-        // * @CreatedTime: 2020/8/22 15:14
-        // * @LastChangeTime: 15:14
-        // * @Declaration: 如果发布成功传参数并跳转到detail页面
-        // -->
-        //重定向页面
-        const redirectUrl = "/pages/detail/detail" +"?" + res.result._id;
-        wx.redirectTo({
-          url: redirectUrl
-        })
-      },
-      fail: console.error
-    })
-
-  }
 
 })

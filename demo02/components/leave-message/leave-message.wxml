@@ -10,7 +10,7 @@
 
 <view class="message-box">
     <!--    块一-->
-    <view class="cu-card dynamic {{isCard?'no-card':''}}">
+    <view class="cu-card dynamic no-card">
         <view class="cu-item shadow">
             <view class="cu-list menu-avatar">
                 <view class="cu-item">

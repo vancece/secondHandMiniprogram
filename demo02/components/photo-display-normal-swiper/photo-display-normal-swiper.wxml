@@ -1,10 +1,18 @@
+<!--
+* @FileName: photo-display-normal-swiper
+* @FilePath: I:\WeiXin\ershougou\demo02\components\photo-display-normal-swiper\photo-display-normal-swiper.wxml
+* @Author: vancece
+* @Email: vancece@outlook.com
+* @CreatedTime: 2020/8/12 18:02
+* @LastChangeTime: 2020年8月22日18:02:55
+* @Declaration: 图片展示块
+-->
+
 <!--图片展示块-->
 <view class="display-box">
     <swiper class="screen-swiper square-dot" indicator-dots="true" circular="true" interval="5000" duration="500">
         <swiper-item wx:for="{{swiperList}}" wx:key>
-            <image src="{{item.url}}" mode="aspectFill" wx:if="{{item.type=='image'}}"></image>
-            <video src="{{item.url}}" autoplay loop muted show-play-btn="{{false}}" controls="{{false}}"
-                   objectFit="cover" wx:if="{{item.type=='video'}}"></video>
+            <image src="{{item}}" mode="aspectFill"></image>
         </swiper-item>
     </swiper>
 </view>

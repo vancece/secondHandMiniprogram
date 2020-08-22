@@ -5,6 +5,7 @@
     "user-top-message-bar": "/components/user-top-message-bar/user-top-message-bar",
     "leave-message": "/components/leave-message/leave-message",
     "leave-message-bottom-menu": "/components/leave-message-bottom-menu/leave-message-bottom-menu",
-    "send-message-bar-with-emoji": "/components/send-message-bottom-bar-with-emoji/send-message-bottom-bar-with-emoji"
+    "send-message-bar-with-emoji": "/components/send-message-bottom-bar-with-emoji/send-message-bottom-bar-with-emoji",
+    "modal-loading": "/components/modal-loading-show-in-first-time/modal-loading"
   }
 }
