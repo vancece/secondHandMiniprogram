@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-22 11:03:46
+ * @LastEditTime: 2020-08-22 12:04:54
  */
 const app = getApp();
 Page({
@@ -28,8 +28,8 @@ Page({
       sellingPrice:0,
       picturesUrl:[],
       status:1,
-      publishTime:new Date(),
-      beOverdueTime:new Date(),
+      publishTime:"",
+      beOverdueTime:"",
       view:0
     }
   },

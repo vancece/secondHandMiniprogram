@@ -27,4 +27,5 @@ Page({
   })
   console.log(this.data.myInfo);
   },
+  
 })
