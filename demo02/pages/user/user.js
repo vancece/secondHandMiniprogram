@@ -18,7 +18,7 @@ Page({
             name: '我的足迹'
         }, {
             icon: 'noticefill',
-            color: 'olive',
+            color: 'cyan',
             badge: 22,
             name: '新留言'
         }],

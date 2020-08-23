@@ -48,9 +48,10 @@
     </view>
     <!--列表模块-->
     <view class="cu-list menu">
+    
 
         <!-- 个人资料 -->
-        <view class="cu-item {{menuArrow?'arrow':''}} border-buttom" bindtap="toUserInfo">
+        <view class="cu-item arrow border-buttom" bindtap="toUserInfo">
             <view class="content">
                 <text class="cuIcon-people text-red"></text>
                 <text class="text-grey">个人资料</text>
@@ -58,7 +59,7 @@
 
             <view class="action">
                 <view class="cu-avatar-group">
-                   <text>《</text>
+                   <text></text>
                 </view>
             </view>
         </view>
@@ -106,15 +107,15 @@
         </view>
 
         <!-- 申请学生认证 -->
-        <view class="cu-item {{menuArrow?'arrow':''}}">
+        <view class="cu-item arrow">
             <button class="cu-btn content" bindtap="toIdentification">
-                <text class="cuIcon-roundcheck text-red"></text>
+                <text class="cuIcon-roundcheck text-blue"></text>
                 <text class="text-grey">申请学生认证</text>
             </button>
         </view>
 
         <!-- 联系客服 -->
-        <view class="cu-item {{menuArrow?'arrow':''}}">
+        <view class="cu-item arrow">
             <button class="cu-btn content" open-type="contact">
                 <text class="cuIcon-btn text-olive"></text>
                 <text class="text-grey">联系客服</text>
