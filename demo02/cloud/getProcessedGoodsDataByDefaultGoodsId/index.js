@@ -55,6 +55,13 @@ exports.main = async (event, context) => new Promise(async (resolve, reject) => 
 		// {
 		//     "openid": {}
 		// }
+		console.log("未处理数据");
+		console.log(rawData)
+		//如果为空，到这里直接放回
+		if(rawData.comment.length === 0) {
+			console.log("检测到comment为空，直接返回")
+			resolve(rawData);
+		}
 		for (let i = 0; i < rawData.comment.length; i++) {
 			let commentObj = rawData.comment[i];
 			//如果openid不在involvedUserDataBox中
@@ -94,13 +101,7 @@ exports.main = async (event, context) => new Promise(async (resolve, reject) => 
 		console.log("初始化完成")
 		console.log(involvedUserDataBox);
 		console.log(involvedOpenidBox);
-		//如果为空，到这里直接放回
-		if(involvedOpenidBox.length === 0) {
-			console.log("检测到comment为空，直接返回")
-			// return {
-			// 	data: rawData
-			// }
-		}
+
 		//二，进行数据的获取
 		await cloud.callFunction({
 			name: 'getUserDataByArray',

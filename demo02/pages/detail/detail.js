@@ -150,8 +150,8 @@ Page({
 
         //一。查询商品数据
         // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!const targetId = option._id;
-        const targetId = '65825b355f411d0b001af80136bec092'
-
+        // const targetId = '65825b355f411d0b001af80136bec092'
+        const targetId = option._id;
         await wx.cloud.callFunction({
             name: 'getProcessedGoodsDataByDefaultGoodsId',
             data: {
