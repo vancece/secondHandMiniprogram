@@ -148,18 +148,19 @@ Page({
         }
 
 
-        //查询商品数据
+        //一。查询商品数据
         // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!const targetId = option._id;
         const targetId = '65825b355f411d0b001af80136bec092'
 
         await wx.cloud.callFunction({
-            name: 'getGoodsDataByDefaultId',
+            name: 'getProcessedGoodsDataByDefaultGoodsId',
             data: {
                 _id: targetId
             }
         }).then((res) => {
-            that.data.goodsData = res.result.data;
-            that.data.swiperList = res.result.data.picturesUrl
+            console.log("getProcessedGoodsDataByDefaultGoodsId获取到数据",res)
+            that.data.goodsData = res.result;
+            that.data.swiperList = res.result.picturesUrl
             //隐藏加载框
             that.hideLoadingModal();
         }).then(() => {
@@ -168,6 +169,9 @@ Page({
                 that.hidePhotoDisplay();
             }
         });
+
+        //一。查询商品留言被加工后的数据
+
     },
     //initDataOnLaunch
     async initDataOnLaunch() {

@@ -217,6 +217,13 @@
                     "pathName": "pages/detail/detail",
                     "query": "_id= 65825b355f411d0b001af80136bec092",
                     "scene": null
+                },
+                {
+                    "id": -1,
+                    "name": "promiseTest",
+                    "pathName": "pages/test/promise-test/promise-test",
+                    "query": "_id= 65825b355f411d0b001af80136bec092",
+                    "scene": null
                 }
             ]
         }

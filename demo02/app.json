@@ -24,7 +24,8 @@
     "pages/rank/rank",
     "pages/cheap/cheap",
     "pages/footprint/footprint",
-    "pages/test/snow-flake-test/snow-flake-test"
+    "pages/test/snow-flake-test/snow-flake-test",
+    "pages/test/promise-test/promise-test"
   ],
   "window": {
     "backgroundTextStyle": "light",
