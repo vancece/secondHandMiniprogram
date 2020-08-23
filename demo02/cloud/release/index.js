@@ -51,7 +51,7 @@ exports.main = async (event, context) => {
         publishTime:event.goods.publishTime,
         beOverdueTime:event.goods.beOverdueTime,
         view:event.goods.view,
-        comments: []
+        comment: []
     }
    })
 
