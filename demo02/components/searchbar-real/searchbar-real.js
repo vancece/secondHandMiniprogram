@@ -132,7 +132,8 @@ Component({
         }
     },
     data: {
-        result: []
+        result: [],
+        input:""
     },
     lastSearch: Date.now(),
     lifetimes: {
@@ -171,36 +172,61 @@ Component({
                 searchState: false
             });
         },
-        inputChange: function inputChange(e) {
-            var _this = this;
 
-            this.setData({
-                value: e.detail.value
-            });
-            this.triggerEvent('input', e.detail);
-            if (Date.now() - this.lastSearch < this.data.throttle) {
-                return;
-            }
-            if (typeof this.data.search !== 'function') {
-                return;
-            }
-            this.lastSearch = Date.now();
-            this.timerId = setTimeout(function () {
-                _this.data.search(e.detail.value).then(function (json) {
-                    _this.setData({
-                        result: json
-                    });
-                }).catch(function (err) {
-                    console.log('search error', err);
-                });
-            }, this.data.throttle);
-        },
+        // inputChange: function inputChange(e) {
+        //     var _this = this;
+
+        //     this.setData({
+        //         value: e.detail.value
+        //     });
+        //     this.triggerEvent('input', e.detail);
+        //     if (Date.now() - this.lastSearch < this.data.throttle) {
+        //         return;
+        //     }
+        //     if (typeof this.data.search !== 'function') {
+        //         return;
+        //     }
+        //     this.lastSearch = Date.now();
+        //     this.timerId = setTimeout(function () {
+        //         _this.data.search(e.detail.value).then(function (json) {
+        //             _this.setData({
+        //                 result: json
+        //             });
+        //         }).catch(function (err) {
+        //             console.log('search error', err);
+        //         });
+        //     }, this.data.throttle);
+        // },
+        
         selectResult: function selectResult(e) {
             var index = e.currentTarget.dataset.index;
 
             var item = this.data.result[index];
             this.triggerEvent('selectresult', { index: index, item: item });
+        },
+
+        //获取输入框的值
+        inputChange(e){
+            this.setData({
+                input:e.detail.value
+            })
+            console.log(this.data.input);
+        },
+
+        search(){
+            const db = wx.cloud.database()
+            db.collection('user').where({
+                username: db.RegExp({
+                  regexp: 'va',
+                  options: 'i',
+                })
+              }).get({
+                  success(res){
+                      console.log(res);
+                  }
+              })
         }
+
     }
 });
 
