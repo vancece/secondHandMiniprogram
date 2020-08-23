@@ -1,7 +1,7 @@
 {
   "pages": [
-    "pages/home/index",
     "pages/detail/detail",
+    "pages/home/index",
     "pages/sort/sort",
     "pages/user/user",
     "pages/release/index",
@@ -39,13 +39,13 @@
     "color": "#cdcdcd",
     "list": [
       {
-        "pagePath": "pages/home/index",
+        "pagePath": "pages/detail/detail",
         "text": "首页",
         "iconPath": "static/icon32/tarBar/home1.png",
         "selectedIconPath": "static/icon32/tarBar/home1Selected.png"
       },
       {
-        "pagePath": "pages/test/send-message-bar/send-message-bar",
+        "pagePath": "pages/home/index",
         "text": "sendBar测试",
         "iconPath": "static/icon32/tarBar/sort1.png",
         "selectedIconPath": "static/icon32/tarBar/sort1Selected.png"
