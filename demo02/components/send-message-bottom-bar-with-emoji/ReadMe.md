@@ -99,6 +99,14 @@
            console.log("父：调用子组件函数设置聚焦");
            this.selectComponent("#send-message-bar").setFocus();
        }
+      //子组件的隐藏左边提示被触发
+          parentHideLeftTips: function(){
+              console.log("父：子组件左边提示被隐藏");
+          },
+        //显示子组件左边提示
+            parentShowLeftTips: function(tips) {
+                this.selectComponent("#send-message-bar").childShowLeftTips(tips);
+            },
   ```
 
 
@@ -110,9 +118,10 @@
 **参数left-icon-changed-color="orange"图标颜色 调用子组件函数后改变的图标颜色**
 
 ```html
-<send-message-bar-with-emoji bind:cemojiCfBg="cemojiCfBg"
-                             bind:parentButtonTap="parentButtonTap" id="send-message-bar"
-                             bind:parentChangeBg="parentChangeBg" left-icon="favor"
-                             bind:parentLeftIconPassed="parentLeftIconPassed" left-icon-changed="favorfill"
-                             left-icon-changed-color="orange"></send-message-bar-with-emoji>
+   <send-message-bar-with-emoji bind:cemojiCfBg="cemojiCfBg"
+                                bind:parentButtonTap="parentButtonTap" id="send-message-bar"
+                                bind:parentChangeBg="parentChangeBg" left-icon="favor"
+                                bind:parentLeftIconPassed="parentLeftIconPassed" left-icon-changed="favorfill"
+                                bind:parentHideLeftTips="parentHideLeftTips"
+                                left-icon-changed-color="orange"></send-message-bar-with-emoji>                         
 ```

@@ -58,6 +58,9 @@ Component({
         // !!!emoji部分结束!!!
         emojis: [],//qq、微信原始表情
         alipayEmoji: [],//支付宝表情
+        //左边栏切换到不同的样式，显示评论、回复的信息主体
+        leftTips: "",
+        showLeftTips: false,
     },
     // 生命周期
     lifetimes: {
@@ -180,6 +183,22 @@ Component({
             this.setData({
                 focus: true
             });
+        },
+        //显示左边提示
+        childShowLeftTips(tips) {
+            this.setData({
+                leftTips: tips,
+                showLeftTips: true
+            });
+            this.setFocus();
+        },
+        //隐藏左边提示
+        hideLeftTips() {
+            this.setData({
+                leftTips: '',
+                showLeftTips: false
+            });
+            this.triggerEvent('parentHideLeftTips', {});
         }
     }
 });

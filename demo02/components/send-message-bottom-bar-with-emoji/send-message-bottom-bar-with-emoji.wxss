@@ -274,3 +274,11 @@ image{
 .cf-content {
     box-sizing: content-box;
 }
+
+
+
+.left-tips {
+    font-size: .95rem!important;
+    color: #565656;
+    letter-spacing: 1rpx;
+}

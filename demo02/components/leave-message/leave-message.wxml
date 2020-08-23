@@ -10,7 +10,7 @@
 
 <view class="message-box">
     <!-- 留言块-->
-    <view class="cu-card dynamic no-card" wx:for="{{commentData}}" wx:key="{{one}}">
+    <view class="cu-card dynamic no-card" wx:for="{{commentData}}" wx:key="{{one}}" wx:for-index="oneIndex">
         <!--留言根-->
         <view class="cu-item shadow">
             <!--包含用户信息，头像，日期盒子-->
@@ -38,20 +38,22 @@
             </view>
             <!--点赞评论栏-->
             <view class="text-gray text-sm text-right" style="padding: 15rpx 30rpx">
-                <text class="cuIcon-messagefill margin-lr-xs"></text>
+                <text class="cuIcon-messagefill margin-lr-xs" bindtap="oneComment" data-indexs="{{oneIndex}}"></text>
                 <!--                评论数量被我删除了，写在这里-->
             </view>
             <!--评论块-->
-            <view class="cu-list menu-avatar comment" wx:for="{{item.response}}" wx:for-item="secondItem" wx:key="two">
+            <view class="cu-list menu-avatar comment" wx:for="{{item.response}}" wx:for-item="secondItem"
+                  wx:for-index="secondIndex" wx:key="two">
                 <!--第一级评论项-->
                 <view class="cu-item">
                     <!--第一级评论左栏-->
                     <view class="cu-avatar round"
                           style="background-image:url({{secondItem.imageUrl}});"></view>
                     <!--第一级评论右栏-->
-                    <view class="content">
+                    <view class="content" bindtap="startSecondComment" data-index="{{oneIndex}}" data-second-index="{{secondIndex}}">
                         <!--第一级评论名字-->
-                        <view class="text-grey" style="display: inline; margin-right: 10rpx">{{secondItem.username}}</view>
+                        <view class="text-grey" style="display: inline; margin-right: 10rpx">{{secondItem.username}}
+                        </view>
                         <!--第一级评论标签-->
                         <view class="cu-tag round bg-blue light" wx:if="{{secondItem.identified}}">认证学生用户
                             <image class="image-v" src="/static/icon/v.png"></image>
@@ -64,9 +66,11 @@
                             {{secondItem.message}}
                         </view>
                         <!--回复块-->
-                        <view class="bg-grey padding-sm radius margin-top-sm  text-sm" wx:key="three" wx:for="{{secondItem.secondResponse}}" wx:for-item="thirdItem">
+                        <view class="bg-grey padding-sm radius margin-top-sm  text-sm" wx:key="three"
+                              data-first-index="{{oneIndex}}" data-second-index="{{secondIndex}}"
+                              wx:for="{{secondItem.secondResponse}}" bindtap="secondComment" data-third-index="{{thirdIndex}}" wx:for-item="thirdItem" wx:for-index="thirdIndex">
                             <view class="flex">
-                                <view>{{thirdItem.username}}：</view>
+                                <view>{{thirdItem.username}} 回复 {{thirdItem.toUsername}}：</view>
                                 <view class="flex-sub">{{thirdItem.message}}</view>
                             </view>
                         </view>
@@ -74,7 +78,6 @@
                         <view class="margin-top-sm flex justify-between">
                             <view class="text-gray text-df">{{secondItem.time}}</view>
                             <view>
-                                <text class="cuIcon-messagefill text-gray margin-left-sm"></text>
                             </view>
                         </view>
                     </view>

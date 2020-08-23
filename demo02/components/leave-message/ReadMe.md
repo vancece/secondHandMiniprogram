@@ -33,9 +33,9 @@ data是这样的格式
     }
 ```
 
-### 1.初始化留言信息
+### 1.设置留言信息
 ```javascript
-        childInitComment(data)
+        childSetComment(newCommentData)
 ```
 data是这样的
 ```javascript
@@ -93,4 +93,12 @@ data是这样的
       ]
     }
   ]
+```
+### 如果留言板的一级评论按钮被按下（一级评论，即直接评论最原始留言板的内容）
+```javascript
+        oneComment(event) 
+```
+这将触发父函数，注意进行绑定
+```javascript
+            this.triggerEvent('parentOneComment', {index: event.currentTarget.dataset.index})
 ```

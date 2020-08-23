@@ -12,9 +12,13 @@
         <!--评论盒子-->
 <view class="comment-fixed">
     <view class="cf-box cu-bar input {{InputBottom!=0?'cur':''}}" style="bottom:{{InputBottom}}px">
-        <view class="action">
+        <view class="action" wx:if="{{!showLeftTips}}">
             <text class="cuIcon-{{leftIcon}} text-grey" bindtap="leftIconPassed" wx:if="{{showDefaultLeftIcon}}"></text>
             <text class=" cuIcon-{{leftIconChanged}} text-{{leftIconChangedColor}}" bindtap="leftIconPassed" wx:if="{{!showDefaultLeftIcon}}"></text>
+        </view>
+        <view class="cu-tag round bg-orange light" wx:if="{{showLeftTips}}">
+            <text style="display: inline-block;overflow: hidden;max-width: 250rpx;">{{leftTips}}</text>
+            <text class="cuIcon-close text-blue" bindtap="hideLeftTips"></text>
         </view>
         <input class="solid-bottom" bindfocus="InputFocus" bindblur="InputBlur" adjust-position="{{true}}"
                focus="{{focus}}" maxlength="255" cursor-spacing="10" value="{{inputData}}" bindinput="getinput"

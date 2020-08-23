@@ -12,8 +12,20 @@ Page({
         animation: '',
         //控制图片展示栏是否显示
         photoDisplayExit: true,
-        //留言/回复的对象openId
-        responseTarget: '',
+        //留言数据
+        commentData: [],
+        //记录留言、回复的对象
+        //  1.记录是否是普通的留言，不带有任何恢复
+        isDefaultComment: true,
+        //  2.记录是否是一级评论,和对应的是那一条留言（记录在commentData中）
+        isOneComment: false,
+        oneCommentIndex: -1,
+        //  3.记录是否是二级恢复
+        isSecondComment: false,
+        secondCommentIndex: -1,
+        thirdCommentIndex: -1,
+        //是否开启一个新的回复
+        startSecondComment: false
     },
     onLoad(option) {
         this.initEverThing(option).then(() => {
@@ -46,9 +58,21 @@ Page({
         //发送到数据库
 
         //每次push之后记得将responseTarget改为空
-        //1.如果目标是空的，代表不回复任何人，直接留言
+        //1.如果是留言
         const that = this;
-        if (!this.data.responseTarget) {
+        if (this.data.isDefaultComment) {
+            //包装传送数据
+
+            wx.cloud.callFunction({
+                name: 'leaveMessageToNobodyInGoodsDisplay',
+                data: {
+                    message: e.detail.message,
+                    goods_id: this.data.goodsData._id
+                }
+            }).then((res) => {
+                console.log('leaveMessageToNobodyInGoodsDisplay返回');
+                console.log(res);
+            })
             // 获取时间
             wx.cloud.callFunction({
                 name: 'getTime',
@@ -56,7 +80,7 @@ Page({
             }).then((res) => {
                 //包装数据
                 const data = {
-                    "commenterOpenid": "AOpenid",
+                    "commenterOpenid": app.globalData.userData.openid,
                     "message": e.detail.message,
                     "time": res.result.time,
                     "username": app.globalData.userData.username,
@@ -64,10 +88,89 @@ Page({
                     "imageUrl": app.globalData.userData.imageUrl,
                     "response": []
                 };
-                this.pushOneMessageToLeaveMessage(data);
+                this.commentData.push(data);
+                this.setLeaveMessage(this.commentData);
             })
-        }
+        } else if (this.data.isOneComment) {
+            //2.如果是一级评论
+            // 包装数据
+            // 获取时间
+            wx.cloud.callFunction({
+                name: 'commentByGoodsDefaultIdAndCommentIndex',
+                data: {
+                    message: e.detail.message,
+                    goods_id: this.data.goodsData._id,
+                    index: this.data.oneCommentIndex
+                }
+            })
+            wx.cloud.callFunction({
+                name: 'getTime',
+                data: {}
+            }).then((res) => {
+                //包装数据
+                const data = {
+                    "responderOpenid": app.globalData.userData.openid,
+                    "message": e.detail.message,
+                    "time": res.result.time,
+                    "username": app.globalData.userData.username,
+                    "identified": app.globalData.userData.identified,
+                    "imageUrl": app.globalData.userData.imageUrl,
+                    "secondResponse": []
+                };
+                this.commentData[this.data.oneCommentIndex].response.push(data);
+                this.setLeaveMessage(this.commentData);
+            })
+        } else if (this.data.isSecondComment) {
+            //3.如果是二级回复
+            wx.cloud.callFunction({
+                name: 'responseByGoodsDefaultIdAndCommentIndexResponseIndex',
+                data: {
+                    message: e.detail.message,
+                    goods_id: this.data.goodsData._id,
+                    index: this.data.oneCommentIndex,
+                    secondIndex: this.data.secondCommentIndex,
+                    toOpenid: this.data.goodsData.comment[this.data.oneCommentIndex].response[this.data.secondCommentIndex].secondResponse[this.data.thirdCommentIndex].responderOpenid
+                }
+            })
 
+            //包装数据
+            const data = {
+                "responderOpenid": app.globalData.userData.openid,
+                "toOpenid": this.data.goodsData.comment[this.data.oneCommentIndex].response[this.data.secondCommentIndex].secondResponse[this.data.thirdCommentIndex].responderOpenid,
+                "message": e.detail.message,
+                "username": app.globalData.userData.username,
+                "identified": app.globalData.userData.identified,
+                "toUsername": this.data.goodsData.comment[this.data.oneCommentIndex].response[this.data.secondCommentIndex].secondResponse[this.data.thirdCommentIndex].toUsername,
+                "imageUrl": this.data.goodsData.comment[this.data.oneCommentIndex].response[this.data.secondCommentIndex].secondResponse[this.data.thirdCommentIndex].imageUrl,
+            };
+            this.commentData[this.data.oneCommentIndex].response[this.data.secondCommentIndex].secondResponse.push(data);
+            this.setLeaveMessage(this.commentData);
+        } else if (this.data.startSecondComment) {
+            //4.如果是开启回复
+            wx.cloud.callFunction({
+                name: 'responseByGoodsDefaultIdAndCommentIndexResponseIndex',
+                data: {
+                    message: e.detail.message,
+                    goods_id: this.data.goodsData._id,
+                    index: this.data.oneCommentIndex,
+                    secondIndex: this.data.secondCommentIndex,
+                    toOpenid: this.data.goodsData.comment[this.data.oneCommentIndex].response[this.data.secondCommentIndex].responderOpenid
+                }
+            })
+
+            //包装数据
+            const data = {
+                "responderOpenid": app.globalData.userData.openid,
+                "toOpenid": this.data.goodsData.comment[this.data.oneCommentIndex].response[this.data.secondCommentIndex].responderOpenid,
+                "message": e.detail.message,
+                "username": app.globalData.userData.username,
+                "identified": app.globalData.userData.identified,
+                "toUsername": this.data.goodsData.comment[this.data.oneCommentIndex].response[this.data.secondCommentIndex].username,
+                "imageUrl": this.data.goodsData.comment[this.data.oneCommentIndex].response[this.data.secondCommentIndex].imageUrl,
+            };
+            this.commentData[this.data.oneCommentIndex].response[this.data.secondCommentIndex].secondResponse.push(data);
+            this.setLeaveMessage(this.commentData);
+        }
     },
     //父组件处理子组件要求改变遮罩状态
     parentChangeBg: function (e) {
@@ -115,6 +218,15 @@ Page({
         console.log("父：调用子组件函数设置聚焦");
         this.selectComponent("#send-message-bar").setFocus();
     },
+    //子组件的隐藏左边提示被触发
+    parentHideLeftTips: function () {
+        console.log("父：子组件左边提示被隐藏");
+        this.clearLeaveMessageStatus();
+    },
+    //显示子组件左边提示
+    parentShowLeftTips: function (tips) {
+        this.selectComponent("#send-message-bar").childShowLeftTips(tips);
+    },
     //等待加载框
     //显示loading-modal
     showLoadingModal() {
@@ -144,23 +256,26 @@ Page({
                 }
             }, 1000)
         } else {
-            that.initDataOnLaunch();
+            await that.initDataOnLaunch();
         }
 
 
         //一。查询商品数据
         // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!const targetId = option._id;
-        // const targetId = '65825b355f411d0b001af80136bec092'
-        const targetId = option._id;
+        const targetId = '65825b355f411d0b001af80136bec092'
+        // const targetId = option._id;
         await wx.cloud.callFunction({
             name: 'getProcessedGoodsDataByDefaultGoodsId',
             data: {
                 _id: targetId
             }
         }).then((res) => {
-            console.log("getProcessedGoodsDataByDefaultGoodsId获取到数据",res)
+            console.log("getProcessedGoodsDataByDefaultGoodsId获取到数据", res)
             that.data.goodsData = res.result;
             that.data.swiperList = res.result.picturesUrl
+            //二。查询商品留言被加工后的数据
+            that.commentData = res.result.comment;
+            that.initLeaveMessage(that.commentData)
             //隐藏加载框
             that.hideLoadingModal();
         }).then(() => {
@@ -170,7 +285,6 @@ Page({
             }
         });
 
-        //一。查询商品留言被加工后的数据
 
     },
     //initDataOnLaunch
@@ -190,8 +304,8 @@ Page({
         }, 1000)
     },
     //留言板增加一条留言信息
-    pushOneMessageToLeaveMessage(data) {
-        this.selectComponent("#leave-message-box").childPushComment(data)
+    setLeaveMessage(data) {
+        this.selectComponent("#leave-message-box").childSetComment(data)
     },
     //滚动到底部
     scrollToBottom() {
@@ -207,62 +321,70 @@ Page({
         })
     },
     //初始化留言板数据
-    initLeaveMessage() {
-        var data = [
-            {
-                "commenterOpenid": "o78Ah5db2_rU17LsTYArtsmMocf8",
-                "message": "大爷在这儿",
-                "time": "2020年8月17日14点52分",
-                "username": "大爷",
-                "identified": true,
-                "imageUrl": "https://thirdwx.qlogo.cn/mmopen/vi_32/VCibicCsgOTabsCvClDsvkvhqpl9Cgt8aic2xYJxZEibSUmID8WzMEXAucReRddgBon7LCp2eiaf6iad8NMt6XRBM5oA/132",
-                "response": [
-                    {
-                        "responderOpenid": "o78Ah5ev393S0TztSYjY11HUYVpM",
-                        "imageUrl": "https://thirdwx.qlogo.cn/mmopen/vi_32/DYAIOgq83epw08kkxQNnbELpp2PySBIplwt2hiaYSBQLZ7BmfApPVteUQsCpYsQsf8K1lSPiaH7Ew8qaicibgiaicp0g/132",
-                        "message": "爸爸好",
-                        "time": "2020年8月17日14点52分",
-                        "username": "儿子",
-                        "identified": true,
-                        "secondResponse": [
-                            {
-                                "responderOpenid": "o78Ah5db2_rU17LsTYArtsmMocf8",
-                                "toOpenid": "o78Ah5ev393S0TztSYjY11HUYVpM",
-                                "message": "不 我是你大爷",
-                                "username": "大爷"
-                            }
-                        ]
-                    }
-                ]
-            },
-            {
-                "commenterOpenid": "o78Ah5db2_rU17LsTYArtsmMocf8",
-                "message": "hello",
-                "time": "2020年8月17日14点52分",
-                "username": "大爷",
-                "identified": true,
-                "imageUrl": "https://thirdwx.qlogo.cn/mmopen/vi_32/VCibicCsgOTabsCvClDsvkvhqpl9Cgt8aic2xYJxZEibSUmID8WzMEXAucReRddgBon7LCp2eiaf6iad8NMt6XRBM5oA/132",
-                "response": [
-                    {
-                        "responderOpenid": "o78Ah5ev393S0TztSYjY11HUYVpM",
-                        "imageUrl": "https://thirdwx.qlogo.cn/mmopen/vi_32/DYAIOgq83epw08kkxQNnbELpp2PySBIplwt2hiaYSBQLZ7BmfApPVteUQsCpYsQsf8K1lSPiaH7Ew8qaicibgiaicp0g/132",
-                        "message": "hello 爸爸",
-                        "time": "2020年8月17日14点52分",
-                        "username": "儿子",
-                        "identified": true,
-                        "secondResponse": [
-                            {
-                                "responderOpenid": "o78Ah5db2_rU17LsTYArtsmMocf8",
-                                "toOpenid": "o78Ah5ev393S0TztSYjY11HUYVpM",
-                                "message": "儿子好啊",
-                                "username": "大爷"
-                            }
-                        ]
-                    }
-                ]
-            }
-        ];
+    initLeaveMessage(data) {
         //进行初始化
         this.selectComponent("#leave-message-box").childInitComment(data)
+    },
+    //清除留言状态,即将留言记录对象的数据全部恢复默认,一般在留言、回复之后调用
+    clearLeaveMessageStatus() {
+        //     //  1.记录是否是普通的留言，不带有任何恢复
+        //     isDefaultComment: true,
+        //     //  2.记录是否是一级评论,和对应的是那一条留言（记录在commentData中）
+        //     isOneComment: false,
+        //     oneCommentIndex: -1,
+        //     //  3.记录是否是二级恢复
+        //     isSecondComment: false,
+        //     secondCommentIndex: -1,
+        this.data.isDefaultComment = true;
+        this.data.isOneComment = false;
+        this.data.oneCommentIndex = -1;
+        this.data.isSecondComment = false;
+        this.data.secondCommentIndex = -1;
+        this.data.thirdCommentIndex = -1;
+        this.data.startSecondComment = false;
+    },
+    //按到第一层留言，触发父函数处理
+    parentOneComment(data) {
+        console.log("父一级评论处理函数", data.detail.index);
+        //设置当前留言状态即可
+        this.data.isDefaultComment = false;
+        this.data.isOneComment = true;
+        this.data.oneCommentIndex = data.detail.index;
+        this.data.isSecondComment = false;
+        this.data.secondCommentIndex = -1;
+        this.data.thirdCommentIndex = -1;
+        this.data.startSecondComment = false;
+        let name = this.data.goodsData.comment[data.detail.index].username;
+        this.parentShowLeftTips("评论" + name);
+    },
+    //按到第二层回复，触发父函数处理
+    parentSecondComment(data) {
+        console.log("父二级评论处理函数", data.detail);
+        //设置当前留言状态即可
+        this.data.isDefaultComment = false;
+        this.data.isOneComment = false;
+        this.data.oneCommentIndex = data.detail.index;
+        this.data.isSecondComment = true;
+        this.data.secondCommentIndex = data.detail.secondIndex;
+        this.data.thirdCommentIndex = data.detail.thirdIndex;
+        this.data.startSecondComment = false;
+        let name = this.data.goodsData.comment[data.detail.index].response[data.detail.secondIndex].secondResponse[data.detail.thirdIndex].username;
+        this.parentShowLeftTips("回复" + name);
+    },
+    // 开启一个回复
+    parentStartSecondComment(data) {
+        //设置当前留言状态即可
+        this.data.isDefaultComment = false;
+        this.data.isOneComment = false;
+        this.data.oneCommentIndex = data.detail.index;
+        this.data.isSecondComment = false;
+        this.data.secondCommentIndex = data.detail.secondIndex;
+        this.data.thirdCommentIndex = -1;
+        this.data.startSecondComment = true;
+        console.log(data);
+        console.log(data.detail.index);
+        console.log(data.detail.secondIndex);
+        let name = this.data.goodsData.comment[data.detail.index].response[data.detail.secondIndex].username;
+        this.parentShowLeftTips("回复" + name);
     }
 })

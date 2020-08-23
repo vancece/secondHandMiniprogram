@@ -18,11 +18,11 @@
 
         <!--标题-->
 <title-bar color="blue">售主留言</title-bar>
-<view class="saler-message">你妈的圣诞节覅偶爱神的箭佛大赛积分时代加工徐是啊当否哦啊大哥自己嘎达</view>
+<view class="saler-message">{{goodsData.describe}}</view>
         <!--图片展示-->
 <view wx:if="{{photoDisplayExit}}" bindtap="hidePhotoDisplay" class="animation-{{animation}} animation-reverse">
     <!--        标题-->
-    <title-bar color="orange">图片展示</title-bar>
+    <title-bar color="orange">{{goodsData.title}}</title-bar>
     <!--图片展示块-->
     <photo-display-normal-swiper class="box" swiperList="{{swiperList}}"></photo-display-normal-swiper>
 </view>
@@ -30,7 +30,10 @@
         <!--标题-->
 <title-bar color="orange">留言板块</title-bar>
         <!--留言板块-->
-<leave-message id="leave-message-box"></leave-message>
+<leave-message id="leave-message-box" bind:parentOneComment="parentOneComment"
+               bind:parentSecondComment="parentSecondComment"
+               bind:parentStartSecondComment="parentStartSecondComment"
+></leave-message>
         <!--        底部评论组件-->
         <!--遮罩，点击的时候让子组件收起emoji菜单-->
 <view class="cf-bg" catchtap="tapBg" style="display:{{cfBg ? 'block' : 'none'}}"></view>
@@ -39,6 +42,7 @@
                              bind:parentButtonTap="parentButtonTap" id="send-message-bar"
                              bind:parentChangeBg="parentChangeBg" left-icon="favor"
                              bind:parentLeftIconPassed="parentLeftIconPassed" left-icon-changed="favorfill"
+                             bind:parentHideLeftTips="parentHideLeftTips"
                              left-icon-changed-color="orange"></send-message-bar-with-emoji>
 
 <view id="bottom"></view>

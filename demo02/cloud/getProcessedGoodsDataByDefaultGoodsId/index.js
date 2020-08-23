@@ -4,7 +4,7 @@
 // * @Author: vancece
 // * @Email: vancece@outlook.com
 // * @CreatedTime: 2020/8/23 16:05
-// * @LastChangeTime: 16:05
+// * @LastChangeTime: 2020年8月24日03:05:30
 // * @Declaration: 获取加工后的数据，返回对象包含data
 // -->
 
@@ -94,6 +94,12 @@ exports.main = async (event, context) => new Promise(async (resolve, reject) => 
 						involvedUserDataBox[secondResponseObj.responderOpenid] = {};
 						involvedOpenidBox.push(secondResponseObj.responderOpenid)
 					}
+					if (!involvedUserDataBox.hasOwnProperty(secondResponseObj.toOpenid)) {
+						console.log("不在数据中，加入")
+						//就放进去
+						involvedUserDataBox[secondResponseObj.toOpenid] = {};
+						involvedOpenidBox.push(secondResponseObj.toOpenid)
+					}
 				}
 			}
 		}
@@ -138,6 +144,7 @@ exports.main = async (event, context) => new Promise(async (resolve, reject) => 
 						cookedData.comment[i].response[j].secondResponse[k]['username'] = targetUserDataObj[cookedData.comment[i].response[j].secondResponse[k].responderOpenid].username;
 						cookedData.comment[i].response[j].secondResponse[k]['identified'] = targetUserDataObj[cookedData.comment[i].response[j].secondResponse[k].responderOpenid].identified;
 						cookedData.comment[i].response[j].secondResponse[k]['imageUrl'] = targetUserDataObj[cookedData.comment[i].response[j].secondResponse[k].responderOpenid].imageUrl;
+						cookedData.comment[i].response[j].secondResponse[k]['toUsername'] = targetUserDataObj[cookedData.comment[i].response[j].secondResponse[k].toOpenid].username;
 					}
 				}
 			}

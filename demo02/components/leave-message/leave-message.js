@@ -7,23 +7,42 @@ Component({
         isCard: true,
         //评论数据
         commentData: [],
-        //评论者数据
-        commenterData: {}
     },
     methods: {
         //1.初始化留言信息
         childInitComment(data) {
-            this.commentData = data;
+            this.data.commentData = data;
             this.setData({
-                commentData: this.commentData
+                commentData: this.data.commentData
             })
         },
-        //1.增加一条留言,由于留言的一定是自己，所以所有的头像，昵称由globalData获得即可
-        childPushComment(data) {
-            this.data.commentData.push(data)
+        //2.改变commentData,改变留言信息
+        childSetComment(newCommentData) {
+            console.log(this.data);
+            this.data.commentData = newCommentData;
             console.log(this.data.commentData);
             this.setData({
                 commentData: this.data.commentData
+            })
+        },
+        //3.如果留言板的一级评论按钮被按下
+        oneComment(event) {
+            console.log("一级评论被按下");
+            this.triggerEvent('parentOneComment', {index: event.currentTarget.dataset.index})
+        },
+        //4.如果留言板的二级评论按钮被按下
+        secondComment(event) {
+            this.triggerEvent('parentSecondComment', {
+                index: event.currentTarget.dataset.firstIndex,
+                secondIndex: event.currentTarget.dataset.secondIndex,
+                thirdIndex: event.currentTarget.dataset.thirdIndex
+            })
+        },
+        //5.开始一个回复
+        startSecondComment(event) {
+            this.triggerEvent('parentStartSecondComment', {
+                index: event.currentTarget.dataset.index,
+                secondIndex: event.currentTarget.dataset.secondIndex
             })
         }
     },
