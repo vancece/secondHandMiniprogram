@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-22 11:03:46
+ * @LastEditTime: 2020-08-23 16:22:15
  */
 const app = getApp();
 Page({
@@ -150,6 +150,56 @@ Page({
     //点击发布
     async release() {
         console.log(this.data.goods);
+        //判断有没有输入
+        if(this.data.goods.title==""){
+            wx.showToast({
+                title: '标题无效',
+                icon: 'none',
+                duration: 2000
+              })
+              return;
+        }
+        if(this.data.goods.describe==""){
+            wx.showToast({
+                title: '描述无效',
+                icon: 'none',
+                duration: 2000
+              })
+              return;
+        }
+        if(this.data.imgList.length==0){
+            wx.showToast({
+                title: '图片无效',
+                icon: 'none',
+                duration: 2000
+              })
+              return;
+        }
+        if(this.data.goods.sort==""){
+            wx.showToast({
+                title: '分类无效',
+                icon: 'none',
+                duration: 2000
+              })
+              return;
+        }
+        if(this.data.goods.purchasePrice==0){
+            wx.showToast({
+                title: '购入价无效',
+                icon: 'none',
+                duration: 2000
+              })
+              return;
+        }
+        if(this.data.goods.sellingPrice==0){
+            wx.showToast({
+                title: '现卖价无效',
+                icon: 'none',
+                duration: 2000
+              })
+              return;
+        }
+
         var randomName = require("../../moudles/randomName.js")
         //console.log(randomName.wxuuid()+".png");
 

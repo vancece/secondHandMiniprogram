@@ -2,7 +2,7 @@
     <view class="weui-search-bar__form">
         <view class="weui-search-bar__box">
             <icon class="weui-icon-search_in-box" type="search" size="18"></icon>
-            <input type="text" class="weui-search-bar__input" placeholder="{{placeholder}}" value="{{value}}" focus="{{focus}}" bindblur="inputBlur" bindfocus="inputFocus" bindinput="inputChange" />
+            <input type="text" confirm-type="search" class="weui-search-bar__input" placeholder="{{placeholder}}" value="{{value}}" focus="{{focus}}" bindblur="inputBlur" bindfocus="inputFocus" bindinput="inputChange" bindconfirm="search"/>
             <view class="weui-icon-clear" wx:if="{{value.length > 0}}" bindtap="clearInput">
                 <icon type="clear" size="18"></icon>
             </view>
@@ -19,6 +19,7 @@
         <view>{{item.text}}</view>
     </mp-cell>
 </mp-cells>
+<button bindtap="search">hello</button>
 <view class="search-tips-box">
     <text class="search-tips">二手书</text>
     <text class="search-tips">数码产品</text>
