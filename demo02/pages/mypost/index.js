@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 13:13:02
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-16 16:28:24
+ * @LastEditTime: 2020-08-23 15:05:16
  */
 // pages/mypost/index.js
 Page({
@@ -31,7 +31,28 @@ Page({
         value: '已超时'
       }
       
-    ]
+    ],
+    ColorList: [{
+      title: '嫣红',
+      name: 'red',
+      color: '#e54d42'
+    },
+    {
+      title: '桔橙',
+      name: 'orange',
+      color: '#f37b1d'
+    },
+    {
+      title: '明黄',
+      name: 'yellow',
+      color: '#fbbd08'
+    },
+    {
+      title: '橄榄',
+      name: 'olive',
+      color: '#8dc63f'
+    }
+  ]
   },
 
   /**

@@ -7,6 +7,10 @@
  * @LastEditTime: 2020-08-16 11:37:10
  */ -->
 
+  <!-- <view class="margin-tb-sm text-center" wx:for="{{ColorList}}" wx:key wx:if="{{item.name!='white'}}">
+    <button class="cu-btn round line{{bordersize?bordersize:''}}-{{item.name}} {{shadow?'shadow':''}}">{{item.title}}</button>
+  </view> -->
+
 <nav-bar class="component" menus="{{menus}}">我的发布</nav-bar>
 <view class="mypost">
     <view class="cu-card article no-card">
@@ -24,17 +28,37 @@
                 </view>
             </view>
             </view>
-            <view class="btn">
+            <!-- <view class="btn">
                 <view class="margin-tb-sm text-center btn-content">
-                    <button class="cu-btn round bg-olive" role="button" aria-disabled="false" size="mini">下架</button>
+                    <button class="cu-btn round line-mauve"  aria-disabled="false" size="mini"><text class="title-content">下架</text></button>
                 </view>
                 <view class="margin-tb-sm text-center btn-content">
-                    <button class="cu-btn round bg-olive" role="button" aria-disabled="false" size="mini">修改价格</button>
+                    <button class="cu-btn round line-mauve" role="button" aria-disabled="false" size="mini">修改价格</button>
                 </view>
                 <view class="margin-tb-sm text-center btn-content">
-                    <button class="cu-btn round bg-olive" role="button" aria-disabled="false" size="mini">编辑</button>
+                    <button class="cu-btn round line-mauve" role="button" aria-disabled="false" size="mini">编辑</button>
                 </view>
-            </view>
+            </view> -->
+            <!-- <view class="grid col-5 padding-sm">
+                <view class="margin-tb-sm text-center"  >
+                    <button class="cu-btn round line-mauve" role="button" size="mini">下架</button>
+                </view>
+            </view> -->
+
+            <!-- <view class="btn">
+                <view class="btn-content">
+                    <button class="mini-btn" plain="{{true}}" type="primary" size="mini">下架</button>
+                </view>
+                 <view class="btn-content">
+                    <button class="mini-btn" plain="{{true}}" type="primary" size="mini">编辑</button>
+                </view>
+                 <view class="btn-content">
+                    <button class="mini-btn" plain="{{true}}" type="primary" size="mini">已售出</button>
+                </view>
+            </view> -->
+
+
+          
         </view>
     </view>
 </view>
