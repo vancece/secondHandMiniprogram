@@ -19,7 +19,7 @@
         <view>{{item.text}}</view>
     </mp-cell>
 </mp-cells>
-<button bindtap="search">hello</button>
+<button bindtap="search">搜索</button>
 <view class="search-tips-box">
     <text class="search-tips">二手书</text>
     <text class="search-tips">数码产品</text>

@@ -210,21 +210,36 @@ Component({
             this.setData({
                 input:e.detail.value
             })
-            console.log(this.data.input);
+            //console.log(this.data.input);
         },
 
-        search(){
-            const db = wx.cloud.database()
-            db.collection('user').where({
-                username: db.RegExp({
-                  regexp: 'va',
-                  options: 'i',
-                })
-              }).get({
-                  success(res){
-                      console.log(res);
-                  }
+     async search(){
+            // const db = wx.cloud.database()
+            // db.collection('user').where({
+            //     username: db.RegExp({
+            //       regexp: 'va',
+            //       options: 'i',
+            //     })
+            //   }).get({
+            //       success(res){
+            //           console.log(res);
+            //       }
+            //   })
+
+            var data=await wx.cloud.callFunction({
+                // 云函数名称
+                name: 'search',
+                // 传给云函数的参数
+                data: {
+                  search:this.data.input
+                },
+                // success: function(res) {
+                //   console.log(res)
+                // },
+                // fail: console.error
               })
+              this.triggerEvent('receive',{data: data},{})
+
         }
 
     }

@@ -7,5 +7,37 @@
  * @LastEditTime: 2020-08-16 11:37:47
  */ -->
 
-<searchbar-real></searchbar-real>
-<goods></goods>
+<searchbar-real bindreceive="receive"></searchbar-real>
+<!-- <goods></goods> -->
+<!-- <view class="goods-box">
+	<view class="good" wx:for="{{goods}}">
+		<image src="{{item.img}}"></image>
+		<text class="good-title">{{item.title}}</text>
+		<view class="information-box">
+			<text class="good-prize">{{item.prize}}￥</text>
+			<text class="good-tag good-tag-hot" wx:if="{{100 < item.hot}}">热销</text>
+			<text class="good-tag good-tag-new" wx:if="{{item.isnew}}">新品</text>
+			  <text class="good-hot" wx:if="{{0 < item.hot && item.hot < 999}}">热度：{{item.hot}}</text>
+			<text class="good-hot" wx:else>热度：999+</text>
+		</view>
+	</view> -->
+	<!--占位，如果有奇数个商品的话，再生成一个空白的商品来进行占位，以此来统一布局-->
+	<!-- <view class="good" wx:if="{{goods.length %2 !== 0}}" style="background: none"></view>
+</view> -->
+
+<view class="goods-box">
+	<view class="good" wx:for="{{good}}">
+		<image wx:if='{{item.picturesUrl[0]}}' src="{{item.picturesUrl[0]}}"></image>
+		<text class="good-title">{{item.title}}</text>
+		<view class="information-box">
+			<text class="good-prize">￥{{item.sellingPrice}}</text>
+			<text class="good-tag good-tag-hot" wx:if="{{100 < item.hot}}">热销</text>
+			<text class="good-tag good-tag-new" wx:if="{{item.new}}">新品</text>
+			  <text class="good-hot" wx:if="{{0 <= item.hot && item.hot <= 999}}">热度：{{item.hot}}</text>
+			<text class="good-hot" wx:else>热度：999+</text>
+		</view>
+	</view>
+	<!--占位，如果有奇数个商品的话，再生成一个空白的商品来进行占位，以此来统一布局-->
+	<view class="good" wx:if="{{goods.length %2 !== 0}}" style="background: none"></view>
+</view>
+
