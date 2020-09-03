@@ -28,7 +28,7 @@ Component({
         //3.如果留言板的一级评论按钮被按下
         oneComment(event) {
             console.log("一级评论被按下");
-            this.triggerEvent('parentOneComment', {index: event.currentTarget.dataset.index})
+            this.triggerEvent('parentOneComment', {index: event.currentTarget.dataset.index});
         },
         //4.如果留言板的二级评论按钮被按下
         secondComment(event) {

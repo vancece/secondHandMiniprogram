@@ -38,7 +38,7 @@
             </view>
             <!--点赞评论栏-->
             <view class="text-gray text-sm text-right" style="padding: 15rpx 30rpx">
-                <text class="cuIcon-messagefill margin-lr-xs" bindtap="oneComment" data-indexs="{{oneIndex}}"></text>
+                <text class="cuIcon-messagefill margin-lr-xs" bindtap="oneComment" data-index="{{oneIndex}}"></text>
                 <!--                评论数量被我删除了，写在这里-->
             </view>
             <!--评论块-->

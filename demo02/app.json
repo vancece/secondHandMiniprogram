@@ -1,7 +1,7 @@
 {
   "pages": [
-    "pages/detail/detail",
     "pages/home/index",
+    "pages/detail/detail",
     "pages/sort/sort",
     "pages/user/user",
     "pages/release/index",

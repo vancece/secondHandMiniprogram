@@ -20,7 +20,7 @@
 <title-bar color="blue">售主留言</title-bar>
 <view class="saler-message">{{goodsData.describe}}</view>
         <!--图片展示-->
-<view wx:if="{{photoDisplayExit}}" bindtap="hidePhotoDisplay" class="animation-{{animation}} animation-reverse">
+<view wx:if="{{photoDisplayExit}}" class="animation-{{animation}} animation-reverse">
     <!--        标题-->
     <title-bar color="orange">{{goodsData.title}}</title-bar>
     <!--图片展示块-->

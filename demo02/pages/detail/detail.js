@@ -72,7 +72,7 @@ Page({
             }).then((res) => {
                 console.log('leaveMessageToNobodyInGoodsDisplay返回');
                 console.log(res);
-            })
+            });
             // 获取时间
             wx.cloud.callFunction({
                 name: 'getTime',
@@ -102,7 +102,7 @@ Page({
                     goods_id: this.data.goodsData._id,
                     index: this.data.oneCommentIndex
                 }
-            })
+            });
             wx.cloud.callFunction({
                 name: 'getTime',
                 data: {}
@@ -177,7 +177,7 @@ Page({
         console.log("父：收到改变遮罩信息", e.detail.value);
         this.setData({
             cfBg: e.detail.value
-        })
+        });
         if (this.data.cfBg) {
             console.log("父：遮罩开启")
         } else {
@@ -345,7 +345,6 @@ Page({
     },
     //按到第一层留言，触发父函数处理
     parentOneComment(data) {
-        console.log("父一级评论处理函数", data.detail.index);
         //设置当前留言状态即可
         this.data.isDefaultComment = false;
         this.data.isOneComment = true;
@@ -354,6 +353,7 @@ Page({
         this.data.secondCommentIndex = -1;
         this.data.thirdCommentIndex = -1;
         this.data.startSecondComment = false;
+        console.log("第一层留言测试");
         let name = this.data.goodsData.comment[data.detail.index].username;
         this.parentShowLeftTips("评论" + name);
     },
