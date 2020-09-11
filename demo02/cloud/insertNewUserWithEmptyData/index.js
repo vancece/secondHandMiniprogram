@@ -89,7 +89,7 @@ exports.main = async (event, context) => {
                 isAuthorize: false,
                 country: "",
                 province: "",
-                city: ""
+                city: "",
             }
         });
             return {

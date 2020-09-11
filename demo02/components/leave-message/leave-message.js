@@ -28,7 +28,7 @@ Component({
         //3.如果留言板的一级评论按钮被按下
         oneComment(event) {
             console.log("一级评论被按下");
-            this.triggerEvent('parentOneComment', {index: event.currentTarget.dataset.index})
+            this.triggerEvent('parentOneComment', {index: event.currentTarget.dataset.index});
         },
         //4.如果留言板的二级评论按钮被按下
         secondComment(event) {
@@ -53,7 +53,7 @@ Component({
         attached() {
             //记录用户的OpenId,用来比对雇主
             this.data.openId = app.globalData.userData.openid;
-            console.log("子组件记录id", this.data.openId);
+            // console.log("子组件记录id", this.data.openId);
         }
     }
 });

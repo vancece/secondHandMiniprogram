@@ -31,7 +31,13 @@ Page({
             publishTime: "",
             beOverdueTime: "",
             view: 0
-        }
+        },
+
+        // @Author: vancece
+        // @Time: 2020/9/11 21:06
+        // @ChangeTime: 2020/9/11 21:06
+        // @Declaration: 增加记录按钮是否失效的变量
+        buttonActive: true,
     },
 
 //   onReady() {
@@ -149,55 +155,62 @@ Page({
 
     //点击发布
     async release() {
+        this.changeButtonActive(false);
         console.log(this.data.goods);
         //判断有没有输入
-        if(this.data.goods.title==""){
+        if (this.data.goods.title == "") {
             wx.showToast({
                 title: '标题无效',
                 icon: 'none',
                 duration: 2000
-              })
-              return;
+            });
+            this.changeButtonActive(true);
+            return;
         }
-        if(this.data.goods.describe==""){
+        if (this.data.goods.describe == "") {
             wx.showToast({
                 title: '描述无效',
                 icon: 'none',
                 duration: 2000
-              })
-              return;
+            });
+            this.changeButtonActive(true);
+            return;
         }
-        if(this.data.imgList.length==0){
+        if (this.data.imgList.length == 0) {
             wx.showToast({
                 title: '图片无效',
                 icon: 'none',
                 duration: 2000
-              })
-              return;
+            });
+            this.changeButtonActive(true);
+            return;
         }
-        if(this.data.goods.sort==""){
+        if (this.data.goods.sort == "") {
             wx.showToast({
                 title: '分类无效',
                 icon: 'none',
                 duration: 2000
-              })
-              return;
+            });
+            this.changeButtonActive(true);
+            return;
         }
-        if(this.data.goods.purchasePrice==0){
+        if (this.data.goods.purchasePrice == 0) {
             wx.showToast({
                 title: '购入价无效',
                 icon: 'none',
                 duration: 2000
-              })
-              return;
+            });
+            this.changeButtonActive(true);
+            return;
         }
-        if(this.data.goods.sellingPrice==0){
+        if (this.data.goods.sellingPrice == 0) {
             wx.showToast({
                 title: '现卖价无效',
                 icon: 'none',
                 duration: 2000
-              })
-              return;
+            });
+            this.changeButtonActive(true);
+            return;
         }
 
         var randomName = require("../../moudles/randomName.js")
@@ -222,7 +235,8 @@ Page({
         }
         console.log(this.data.goods.picturesUrl);
 
-
+        this.showLoadingModal();
+        this.changeButtonActive(false);
         wx.cloud.callFunction({
             // 云函数名称
             name: 'release',
@@ -237,19 +251,47 @@ Page({
                 // * @Author: vancece
                 // * @Email: vancece@outlook.com
                 // * @CreatedTime: 2020/8/22 15:14
-                // * @LastChangeTime: 15:14
+                // * @LastChangeTime: 2020年9月11日21:14:09
                 // * @Declaration: 如果发布成功传参数并跳转到detail页面
                 // -->
                 //重定向页面
                 console.log("即将跳转")
                 const redirectUrl = "/pages/detail/detail" + "?" + "_id=" + res.result._id;
                 wx.redirectTo({
-                  url: redirectUrl
+                    url: redirectUrl
+                }).success(()=>{
+                    this.hideLoadingModal();
                 })
             },
-            fail: console.error
+            fail: function (res) {
+                console.log(res);
+                this.hideLoadingModal();
+                this.changeButtonActive(true);
+                wx.showToast({
+                    title: '上传失败',
+                    icon: 'fail',
+                    duration: 1000
+                });
+            }
         })
 
+    },
+    // @Author: vancece
+    // @Time: 2020/9/11 21:18
+    // @ChangeTime: 2020/9/11 21:18
+    // @Declaration:
+    //修改button有效性
+    changeButtonActive(isActive) {
+        this.setData({
+            buttonActive: isActive
+        });
+    },
+    //显示loading-modal
+    showLoadingModal() {
+        this.selectComponent("#modal-loading").showLoadingModal();
+    },
+    //隐藏loading-modal
+    hideLoadingModal() {
+        this.selectComponent("#modal-loading").hideLoadingModal();
     }
-
 })

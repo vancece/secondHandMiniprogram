@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-11 21:50:05
+ * @LastEditTime: 2020-09-11 21:59:06
  */
 // pages/home/index.js
 Page({
@@ -119,4 +119,5 @@ Page({
 
       }
   }
+
 })

@@ -8,6 +8,7 @@
 * @Declaration: 发送信息模块，包含emoji组件，请查看ReadMe.md
 -->
         <!--很好的思路，当点击空白部分的时候，隐藏掉emoji-->
+<script src="send-message-bottom-bar-with-emoji.js"></script>
 <view class="cf-bg" catchtap="tapBg" style="display:{{cfBg ? 'block' : 'none'}}"></view>
         <!--评论盒子-->
 <view class="comment-fixed">

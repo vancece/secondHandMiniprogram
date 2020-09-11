@@ -25,16 +25,17 @@ Page({
         secondCommentIndex: -1,
         thirdCommentIndex: -1,
         //是否开启一个新的回复
-        startSecondComment: false
+        startSecondComment: false,
+        //记录窗口的高度
+        windowHeight: 0,
     },
-    onLoad(option) {
+    onLoad(option)  {
         this.initEverThing(option).then(() => {
             let tempTime = app.globalData.userData.lastLoginTime;
             tempTime = tempTime.substring(0, app.globalData.userData.lastLoginTime.length - 8);
             this.data.processedLastLoginTime = tempTime
         }).then(() => {
             //更新视图
-            console.log("更新视图")
             //更新留言板
             this.initLeaveMessage();
             this.setData({
@@ -42,14 +43,20 @@ Page({
                 userData: this.data.userData,
                 swiperList: this.data.swiperList,
                 processedLastLoginTime: this.data.processedLastLoginTime
-            })
+            });
         })
 
+    },
+    onReady() {
+        // var height = wx.getSystemInfoSync().windowHeight;
+        // this.setData({
+        //     windowHeight: height
+        // })
+        // this.pageScrollToBottom();
     },
     // 底部组件
     //父组件处理子组件按钮点击函数
     parentButtonTap: function (e) {
-        console.log("父：组件收到按下按钮信息" + e.detail.message);
         //如果消息为空，设置聚焦
         if (!e.detail.message) {
             this.parentFocusInput();
@@ -70,9 +77,8 @@ Page({
                     goods_id: this.data.goodsData._id
                 }
             }).then((res) => {
-                console.log('leaveMessageToNobodyInGoodsDisplay返回');
-                console.log(res);
-            })
+
+            });
             // 获取时间
             wx.cloud.callFunction({
                 name: 'getTime',
@@ -90,6 +96,14 @@ Page({
                 };
                 this.commentData.push(data);
                 this.setLeaveMessage(this.commentData);
+                //留言成功了，清除所有状态信息
+                this.clearLeaveMessageStatus();
+                this.cancelFocus();
+                this.clearInputData();
+
+                this.cancelShowTips();
+                //滑动页面到底部
+                // this.pageScrollToBottom();
             })
         } else if (this.data.isOneComment) {
             //2.如果是一级评论
@@ -102,7 +116,7 @@ Page({
                     goods_id: this.data.goodsData._id,
                     index: this.data.oneCommentIndex
                 }
-            })
+            });
             wx.cloud.callFunction({
                 name: 'getTime',
                 data: {}
@@ -119,7 +133,14 @@ Page({
                 };
                 this.commentData[this.data.oneCommentIndex].response.push(data);
                 this.setLeaveMessage(this.commentData);
-            })
+                //留言成功了，清除所有状态信息
+                this.clearLeaveMessageStatus();
+                this.cancelFocus();
+                this.clearInputData();
+
+                this.cancelShowTips();
+
+            });
         } else if (this.data.isSecondComment) {
             //3.如果是二级回复
             wx.cloud.callFunction({
@@ -131,7 +152,7 @@ Page({
                     secondIndex: this.data.secondCommentIndex,
                     toOpenid: this.data.goodsData.comment[this.data.oneCommentIndex].response[this.data.secondCommentIndex].secondResponse[this.data.thirdCommentIndex].responderOpenid
                 }
-            })
+            });
 
             //包装数据
             const data = {
@@ -145,6 +166,13 @@ Page({
             };
             this.commentData[this.data.oneCommentIndex].response[this.data.secondCommentIndex].secondResponse.push(data);
             this.setLeaveMessage(this.commentData);
+            //留言成功了，清除所有状态信息
+            this.clearLeaveMessageStatus();
+            this.cancelFocus();
+            this.clearInputData();
+
+            this.cancelShowTips();
+
         } else if (this.data.startSecondComment) {
             //4.如果是开启回复
             wx.cloud.callFunction({
@@ -156,7 +184,7 @@ Page({
                     secondIndex: this.data.secondCommentIndex,
                     toOpenid: this.data.goodsData.comment[this.data.oneCommentIndex].response[this.data.secondCommentIndex].responderOpenid
                 }
-            })
+            });
 
             //包装数据
             const data = {
@@ -170,18 +198,21 @@ Page({
             };
             this.commentData[this.data.oneCommentIndex].response[this.data.secondCommentIndex].secondResponse.push(data);
             this.setLeaveMessage(this.commentData);
+            //留言成功了，清除所有状态信息
+            this.clearLeaveMessageStatus();
+            this.cancelFocus();
+            this.clearInputData();
+
+            this.cancelShowTips();
         }
     },
     //父组件处理子组件要求改变遮罩状态
     parentChangeBg: function (e) {
-        console.log("父：收到改变遮罩信息", e.detail.value);
         this.setData({
             cfBg: e.detail.value
-        })
+        });
         if (this.data.cfBg) {
-            console.log("父：遮罩开启")
         } else {
-            console.log("父: 遮罩关闭");
         }
     },
     //父组件调用id为send-message-bar的清除input方法
@@ -191,7 +222,6 @@ Page({
     },
     //当遮罩被触碰到时
     tapBg: function () {
-        console.log("父，遮罩被触碰");
         this.setData({
             cfBg: false
         });
@@ -199,14 +229,38 @@ Page({
     },
     //子组件最左边的按钮按下时触发的事件
     parentLeftIconPassed: function (e) {
-        console.log("父：输入框最左边的按钮被按下");
         if (e.detail.isDefault) {
-            console.log("    是默认按钮");
+            // console.log("    是默认按钮");
+            // console.log("添加收藏");
+            //添加收藏
+            wx.cloud.callFunction({
+                name: 'addGoodsToFavorite',
+                data: {
+                    gid: this.data.goodsData._id
+                }
+            }).then((res)=> {
+                // console.log(res);
+                wx.showToast({
+                    title: '收藏成功',
+                    icon: 'success',
+                    duration: 1000
+                });
+            });
+
         } else {
-            console.log("    不是默认按钮");
+            // console.log("    不是默认按钮");
+            // console.log("取消收藏");
+            wx.cloud.callFunction({
+                name: 'removeGoodsFromFavorite',
+                data: {
+                    gid: this.data.goodsData._id
+                }
+            }).then((res)=> {
+                console.log(res)
+            });
         }
 
-        console.log("父：切换最左边按钮样式")
+        // console.log("父：切换最左边按钮样式")
         this.parentChangeLeftIcon();
     },
     //修改按钮状态
@@ -215,12 +269,12 @@ Page({
     },
     //聚焦于子组件上
     parentFocusInput: function () {
-        console.log("父：调用子组件函数设置聚焦");
+        // console.log("父：调用子组件函数设置聚焦");
         this.selectComponent("#send-message-bar").setFocus();
     },
     //子组件的隐藏左边提示被触发
     parentHideLeftTips: function () {
-        console.log("父：子组件左边提示被隐藏");
+        // console.log("父：子组件左边提示被隐藏");
         this.clearLeaveMessageStatus();
     },
     //显示子组件左边提示
@@ -262,20 +316,27 @@ Page({
 
         //一。查询商品数据
         // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!const targetId = option._id;
-        const targetId = '65825b355f411d0b001af80136bec092'
-        // const targetId = option._id;
+        //测试商品1
+        // const targetId = '7498b5fe5f5b4348015bf0a12953dcfc'
+        //测试商品二
+        // const targetId = '65825b355f5b4b0a0122df6d6ac2f4ac'
+        const targetId = option._id;
         await wx.cloud.callFunction({
             name: 'getProcessedGoodsDataByDefaultGoodsId',
             data: {
                 _id: targetId
             }
         }).then((res) => {
-            console.log("getProcessedGoodsDataByDefaultGoodsId获取到数据", res)
+            //商品数据查询完毕
+            // console.log("getProcessedGoodsDataByDefaultGoodsId获取到数据", res)
             that.data.goodsData = res.result;
             that.data.swiperList = res.result.picturesUrl
             //二。查询商品留言被加工后的数据
             that.commentData = res.result.comment;
-            that.initLeaveMessage(that.commentData)
+            that.initLeaveMessage(that.commentData);
+
+            //检测用户是否已经收藏
+            that.checkUserAddFavoriteAndChangeChildStatus();
             //隐藏加载框
             that.hideLoadingModal();
         }).then(() => {
@@ -289,7 +350,9 @@ Page({
     },
     //initDataOnLaunch
     async initDataOnLaunch() {
-        this.data.userData = app.globalData.userData
+        this.data.userData = app.globalData.userData;
+        //检查用户是否已经收藏了商品
+        this.checkUserAddFavoriteAndChangeChildStatus();
     },
     //隐藏图片展示
     hidePhotoDisplay() {
@@ -342,10 +405,18 @@ Page({
         this.data.secondCommentIndex = -1;
         this.data.thirdCommentIndex = -1;
         this.data.startSecondComment = false;
+        this.setData({
+            isDefaultComment: true,
+            isOneComment: false,
+            oneCommentIndex: -1,
+            isSecondComment: false,
+            secondCommentIndex: -1,
+            thirdCommentIndex: -1,
+            startSecondComment: false,
+        });
     },
     //按到第一层留言，触发父函数处理
     parentOneComment(data) {
-        console.log("父一级评论处理函数", data.detail.index);
         //设置当前留言状态即可
         this.data.isDefaultComment = false;
         this.data.isOneComment = true;
@@ -354,12 +425,13 @@ Page({
         this.data.secondCommentIndex = -1;
         this.data.thirdCommentIndex = -1;
         this.data.startSecondComment = false;
+        // console.log("第一层留言测试");
         let name = this.data.goodsData.comment[data.detail.index].username;
         this.parentShowLeftTips("评论" + name);
     },
     //按到第二层回复，触发父函数处理
     parentSecondComment(data) {
-        console.log("父二级评论处理函数", data.detail);
+        // console.log("父二级评论处理函数", data.detail);
         //设置当前留言状态即可
         this.data.isDefaultComment = false;
         this.data.isOneComment = false;
@@ -381,10 +453,49 @@ Page({
         this.data.secondCommentIndex = data.detail.secondIndex;
         this.data.thirdCommentIndex = -1;
         this.data.startSecondComment = true;
-        console.log(data);
-        console.log(data.detail.index);
-        console.log(data.detail.secondIndex);
         let name = this.data.goodsData.comment[data.detail.index].response[data.detail.secondIndex].username;
         this.parentShowLeftTips("回复" + name);
+    },
+    //清除子组件的输入数据
+    clearInputData() {
+        this.selectComponent("#send-message-bar").childClearInputData();
+    },
+    //取消子组件的聚焦状态
+    cancelFocus() {
+        this.selectComponent("#send-message-bar").cancelFocus();
+    },
+    //取消显示tips
+    cancelShowTips() {
+        this.selectComponent('#send-message-bar').hideLeftTips();
+    },
+    //检查用户是否已经收藏并改变子组件的收藏状态
+    checkUserAddFavoriteAndChangeChildStatus() {
+        // console.log("检查用户是否已经收藏");
+        // console.log("用户userData");
+        // console.log(this.data.userData);
+        // console.log("当前goodsData");
+        // console.log(this.data.goodsData);
+        const favorData = this.data.userData.favor;
+        for (let i = 0; i < favorData.length; i++) {
+            if(favorData[i] === this.data.goodsData._id) {
+                //改变子组件收藏图标的状态
+                // console.log("用户已经收藏，改变图标的状态");
+                this.selectComponent("#send-message-bar").childChangeLeftIconToNotDefault();
+                break;
+            }
+        }
     }
+    // // 获取容器高度，使页面滚动到容器底部
+    // pageScrollToBottom: function() {
+    //     var that = this;
+    //     var height = wx.getSystemInfoSync().windowHeight;
+    //     wx.createSelectorQuery().select('#page').boundingClientRect(function(rect) {
+    //         if (rect){
+    //             that.setData({
+    //                 windowHeight: height,
+    //                 scrollTop: rect.height
+    //             });
+    //         }
+    //     }).exec();
+    // },
 })
