@@ -4,15 +4,15 @@
 * @Author: vancece
 * @Email: vancece@outlook.com
 * @CreatedTime: 2020/8/12 18:02
-* @LastChangeTime: 2020年8月22日18:02:55
-* @Declaration: 图片展示块
+* @LastChangeTime: 2020年9月11日20:38:03
+* @Declaration: 图片展示块，点击图片可以进行预览
 -->
 
 <!--图片展示块-->
 <view class="display-box">
     <swiper class="screen-swiper square-dot" indicator-dots="true" circular="true" interval="5000" duration="500">
         <swiper-item wx:for="{{swiperList}}" wx:key>
-            <image src="{{item}}" mode="aspectFill"></image>
+            <image src="{{item}}" mode="aspectFill" bindtap="previewImage" data-src="{{item}}"></image>
         </swiper-item>
     </swiper>
 </view>

@@ -317,10 +317,10 @@ Page({
         //一。查询商品数据
         // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!const targetId = option._id;
         //测试商品1
-        const targetId = '7498b5fe5f5b4348015bf0a12953dcfc'
+        // const targetId = '7498b5fe5f5b4348015bf0a12953dcfc'
         //测试商品二
         // const targetId = '65825b355f5b4b0a0122df6d6ac2f4ac'
-        // const targetId = option._id;
+        const targetId = option._id;
         await wx.cloud.callFunction({
             name: 'getProcessedGoodsDataByDefaultGoodsId',
             data: {
