@@ -99,9 +99,10 @@ Page({
     tap: function (e) {
         var target = e.detail.target;
         if (!e.detail.target) {
+            console.log("und");
         } else {
+            console.log(target);
             //函数正文
-
         }
     }
 })
