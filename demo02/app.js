@@ -29,8 +29,8 @@ App({
             key: 'userData',
             success(res) {
                 //0.1将缓存的userData设为全局变量的userData
-                console.log("app.js")
-                console.log(res)
+                // console.log("app.js")
+                // console.log(res)
                 that.globalData.userData = res.data
                 that.globalData.userDataInitFinished = true;
                 //0.2调用云函数更新用户登录时间

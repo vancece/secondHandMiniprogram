@@ -102,7 +102,7 @@ Component({
             });
             // 改变遮罩
             this.triggerEvent('parentChangeBg', {value: this.data.isShow});
-            if(this.data.isShow) {
+            if (this.data.isShow) {
                 console.log("子：遮罩开启")
             } else {
                 console.log("子：遮罩关闭");
@@ -177,11 +177,30 @@ Component({
                 showDefaultLeftIcon: !this.data.showDefaultLeftIcon
             })
         },
+        //改变最左边的按钮，为默认状态
+        childChangeLeftIconToDefault(){
+            this.setData({
+                showDefaultLeftIcon: true,
+            });
+        },
+        //改变最左边的按钮，为非默认状态
+        childChangeLeftIconToNotDefault() {
+            this.setData({
+                showDefaultLeftIcon: false,
+            });
+        },
         // 调用此函数可以设置聚焦在input上
         setFocus: function () {
             console.log("子：设置聚焦");
             this.setData({
                 focus: true
+            });
+        },
+        //调用次函数取消显示聚焦
+        cancelFocus: function () {
+            console.log("子组件：取消聚焦");
+            this.setData({
+                focus: false
             });
         },
         //显示左边提示
@@ -199,6 +218,14 @@ Component({
                 showLeftTips: false
             });
             this.triggerEvent('parentHideLeftTips', {});
+        },
+        //清除inputData的内容
+        childClearInputData() {
+            console.log("子组件，清除input里面的内容")
+            this.data.inputData = "";
+            this.setData({
+                inputData: this.data.inputData
+            });
         }
     }
 });

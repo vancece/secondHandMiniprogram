@@ -53,7 +53,7 @@ Component({
         attached() {
             //记录用户的OpenId,用来比对雇主
             this.data.openId = app.globalData.userData.openid;
-            console.log("子组件记录id", this.data.openId);
+            // console.log("子组件记录id", this.data.openId);
         }
     }
 });
