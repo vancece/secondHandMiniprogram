@@ -19,6 +19,16 @@
 <list-menu class="component"></list-menu>
 <!--导航栏和分类-->
 <title-bar color="orange">推荐好物</title-bar>
-<nav-bar menus="{{menus}}" bind:tap ="tap"></nav-bar>
+<nav-bar menus="{{menus}}" bind:tap ="tap">
+<!-- 点击了第一个 -->
+  <block  wx:if="{{target==1}}">
+    111
+  </block>
+  <!-- 点击了第二个 -->
+    <block wx:if="{{target==2}}">
+    222
+  </block>
+    
+</nav-bar>
 <!--商品-->
 <goods></goods>

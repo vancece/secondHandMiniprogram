@@ -27,6 +27,9 @@
           data-target="{{item.id}}" data-id="{{index}}">
         {{item.value}}
     </view>
+    <view >
+      <slot ></slot>
+    </view>
 </scroll-view>
         <!-- <view wx:for="{{10}}" wx:key wx:if="{{index==TabCur}}" class="bg-grey padding margin text-center">
           Tab{{index}}
