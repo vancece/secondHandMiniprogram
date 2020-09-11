@@ -259,9 +259,7 @@ Page({
                 const redirectUrl = "/pages/detail/detail" + "?" + "_id=" + res.result._id;
                 wx.redirectTo({
                     url: redirectUrl
-                }).success(()=>{
-                    this.hideLoadingModal();
-                })
+                });
             },
             fail: function (res) {
                 console.log(res);
