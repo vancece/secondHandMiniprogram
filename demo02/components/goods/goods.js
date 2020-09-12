@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-12 20:19:40
+ * @LastEditTime: 2020-09-12 21:09:39
  */
 // components/goods/goods.js
 Component({
@@ -113,6 +113,7 @@ Component({
           }
       
           console.log(type);
+          console.log(showData.count);
 
           wx.cloud.callFunction({
             name: 'recommend',
@@ -122,7 +123,7 @@ Component({
             }
           })
           .then(res => {
-            console.log(res.result.data);
+            //console.log(res.result.data);
             let tmp= "goods"+showData.target
             let good = this.data[tmp];
             for(var i=0;i<res.result.data.length;i++)
@@ -133,6 +134,8 @@ Component({
               [tmp]:good
             })
             console.log(this.data.goods1);
+
+            console.log(this.data.goods2);
           })
         }
       },

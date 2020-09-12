@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-12 20:30:22
+ * @LastEditTime: 2020-09-12 20:54:51
  */
 // pages/home/index.js
 Page({
@@ -175,9 +175,10 @@ Page({
       {
         let count=this.data.menus[i].count;
         this.setData({
-          [count]:this.data.menus[i].count++,
+         
           ["showData.count"]:this.data.menus[i].count,
-          ["showData.search"]:true //触底就加载
+          ["showData.search"]:true, //触底就加载
+          [count]:this.data.menus[i].count++,
         })
         break;
       }

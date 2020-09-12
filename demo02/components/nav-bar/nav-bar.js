@@ -25,7 +25,7 @@ Component({
             // * @CreatedTime: 2020/8/16 16:37
             // * @LastChangeTime: 16:37
             // * @Declaration:调用父函数tap，传入参数：被点击的menus.id
-            this.triggerEvent('tap', {target:e.currentTarget.dataset.target})
+            this.triggerEvent('taped', {target:e.currentTarget.dataset.target})
         }
     }
 });
