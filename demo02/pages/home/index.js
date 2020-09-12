@@ -16,39 +16,39 @@ Page({
             {
                 id: 1,
                 value: '手机',
-                count:1//第几次触底
-            }, 
+                count: 1//第几次触底
+            },
             {
                 id: 2,
                 value: '衣服鞋包',
-                count:1
+                count: 1
             },
             {
                 id: 3,
                 value: '票券',
-                count:1
+                count: 1
             },
             {
                 id: 4,
                 value: '电器',
-                count:1
+                count: 1
             },
             {
                 id: 5,
                 value: '外设',
-                count:1
+                count: 1
             },
             {
                 id: 6,
                 value: '其他',
-                count:1
+                count: 1
             },
         ],
         //定义推荐好物点击了哪一个
-        showData:{
-          target:1,
-          count:1,
-          search:false//是否搜索
+        showData: {
+            target: 1,
+            count: 1,
+            search: false//是否搜索
         }
     },
 
@@ -127,63 +127,60 @@ Page({
     // * @LastChangeTime: 16:21
     // * @Declaration: 用户点击顶部导航分类栏的触发函数，由子组件nav-bar触发
     tap: function (e) {
-      console.log(e);
-      var target = e.detail.target;
-      // this.setData({
-      //   ["showData.target"]:target
-      // })
+        console.log(e);
+        var target = e.detail.target;
+        // this.setData({
+        //   ["showData.target"]:target
+        // })
 
-      var tmp = {
-        target:target,
-        count:1,
-        search:false
-      };
-      //获取当前的次数
-      for(var i=0;i<this.data.menus.length;i++)
-      {
-        if(target==this.data.menus[i].id)
-        {
+        var tmp = {
+            target: target,
+            count: 1,
+            search: false
+        };
+        //获取当前的次数
+        for (var i = 0; i < this.data.menus.length; i++) {
+            if (target == this.data.menus[i].id) {
 
-          tmp.count=this.data.menus[i].count;
-          if(tmp.count==1) {tmp.search=true;}//第一次点击的时候就加载
-          else tmp.search=false;//不是第一次点击的时候就不加载
-          this.setData({
-            showData:tmp
-          })
-          if(this.data.menus[i].count==1) this.data.menus[i].count++;
-          break;
+                tmp.count = this.data.menus[i].count;
+                if (tmp.count == 1) {
+                    tmp.search = true;
+                }//第一次点击的时候就加载
+                else tmp.search = false;//不是第一次点击的时候就不加载
+                this.setData({
+                    showData: tmp
+                })
+                if (this.data.menus[i].count == 1) this.data.menus[i].count++;
+                break;
+            }
         }
-      }
 
-      console.log(this.data.showData);
-      if (!e.detail.target) {
-          //console.log("und");
-      } else {
-          //console.log(target);
-          //函数正文
+        console.log(this.data.showData);
+        if (!e.detail.target) {
+            //console.log("und");
+        } else {
+            //console.log(target);
+            //函数正文
 
-      }
-  },
+        }
+    },
 
-  onReachBottom(){
-    console.log("触底了");
-    //修改当前的次数
-    var target =this.data.showData.target;
-    for(var i=0;i<this.data.menus.length;i++)
-    {
-      if(target==this.data.menus[i].id)
-      {
-        let count=this.data.menus[i].count;
-        this.setData({
-         
-          ["showData.count"]:this.data.menus[i].count,
-          ["showData.search"]:true, //触底就加载
-          [count]:this.data.menus[i].count++,
-        })
-        break;
-      }
+    onReachBottom() {
+        console.log("触底了");
+        //修改当前的次数
+        var target = this.data.showData.target;
+        for (var i = 0; i < this.data.menus.length; i++) {
+            if (target == this.data.menus[i].id) {
+                let count = this.data.menus[i].count;
+                this.setData({
+                    ["showData.count"]: this.data.menus[i].count,
+                    ["showData.search"]: true, //触底就加载
+                    [count]: this.data.menus[i].count++,
+                })
+                break;
+            }
+        }
+
     }
-
-  }
 
 })

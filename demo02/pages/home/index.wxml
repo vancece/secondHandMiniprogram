@@ -8,53 +8,53 @@
 * @Declaration: 主页
 -->
 
-<!--
-<view class="tarbar">
-	<image src="/static/tarbar.jpg" class="tarbar-image"></image>
-  <text class="tarbar-text">校园二手购</text>
-</view> -->
+        <!--
+        <view class="tarbar">
+            <image src="/static/tarbar.jpg" class="tarbar-image"></image>
+          <text class="tarbar-text">校园二手购</text>
+        </view> -->
 
 <searchbar></searchbar>
 <card-swiper></card-swiper>
 <list-menu class="component"></list-menu>
-<!--导航栏和分类-->
+        <!--导航栏和分类-->
 <title-bar color="orange">推荐好物</title-bar>
-<nav-bar menus="{{menus}}"  bind:taped ="tap">
-<!-- 点击了第一个 -->
-  <block  wx:if="{{showData.target==1}}">
-    111
-    <!--商品-->
-    <goods showData="{{showData}}"></goods>
-  </block>
-  <!-- 点击了第二个 -->
-  <block wx:if="{{showData.target==2}}">
-    222
-    <!--商品-->
-    <goods showData="{{showData}}"></goods>
-  </block>
+<nav-bar menus="{{menus}}" bind:taped="tap">
+    <!-- 点击了第一个 -->
+    <block wx:if="{{showData.target==1}}">
+        111
+        <!--商品-->
+        <goods showData="{{showData}}"></goods>
+    </block>
+    <!-- 点击了第二个 -->
+    <block wx:if="{{showData.target==2}}">
+        222
+        <!--商品-->
+        <goods showData="{{showData}}"></goods>
+    </block>
     <!-- 点击了第三个 -->
-  <block wx:if="{{showData.target==3}}">
-    444
-    <!--商品-->
-    <goods showData="{{showData}}"></goods>
-  </block>
-      <!-- 点击了第四个 -->
-  <block wx:if="{{showData.target==4}}">
-    555
-    <!--商品-->
-    <goods showData="{{showData}}"></goods>
-  </block>
-      <!-- 点击了第五个 -->
-  <block wx:if="{{showData.target==5}}">
-    666
-    <!--商品-->
-    <goods showData="{{showData}}"></goods>
-  </block>
-      <!-- 点击了第六个 -->
-  <block wx:if="{{showData.target==6}}">
-    777
-    <!--商品-->
-    <goods showData="{{showData}}"></goods>
-  </block>
-    
+    <block wx:if="{{showData.target==3}}">
+        444
+        <!--商品-->
+        <goods showData="{{showData}}"></goods>
+    </block>
+    <!-- 点击了第四个 -->
+    <block wx:if="{{showData.target==4}}">
+        555
+        <!--商品-->
+        <goods showData="{{showData}}"></goods>
+    </block>
+    <!-- 点击了第五个 -->
+    <block wx:if="{{showData.target==5}}">
+        666
+        <!--商品-->
+        <goods showData="{{showData}}"></goods>
+    </block>
+    <!-- 点击了第六个 -->
+    <block wx:if="{{showData.target==6}}">
+        777
+        <!--商品-->
+        <goods showData="{{showData}}"></goods>
+    </block>
+
 </nav-bar>

@@ -4,6 +4,8 @@
         <!--* @ChangeTime: 2020/9/12 10:43-->
         <!--* @Declaration: 用户首页已经发布商品的页面-->
         <!--*/-->
+<!--当数据为空时，显示图片-->
+<image src="/static/img/empty.jpg" style="display: block;margin: 200rpx auto 0 auto;" wx:if="{{goodsData.length === 0}}"></image>
         <!--加载框-->
 <modal-loading id="modal-loading"></modal-loading>
         <!--商品模块-->
