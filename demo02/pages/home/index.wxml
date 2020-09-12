@@ -19,16 +19,42 @@
 <list-menu class="component"></list-menu>
 <!--导航栏和分类-->
 <title-bar color="orange">推荐好物</title-bar>
-<nav-bar menus="{{menus}}" bind:tap ="tap">
+<nav-bar menus="{{menus}}"  bind:taped ="tap">
 <!-- 点击了第一个 -->
   <block  wx:if="{{target==1}}">
     111
+    <!--商品-->
+    <goods target="{{target}}"></goods>
   </block>
   <!-- 点击了第二个 -->
-    <block wx:if="{{target==2}}">
+  <block wx:if="{{target==2}}">
     222
+    <!--商品-->
+    <goods target="{{target}}"></goods>
+  </block>
+    <!-- 点击了第三个 -->
+  <block wx:if="{{target==3}}">
+    333
+    <!--商品-->
+    <goods target="{{target}}"></goods>
+  </block>
+      <!-- 点击了第四个 -->
+  <block wx:if="{{target==4}}">
+    333
+    <!--商品-->
+    <goods target="{{target}}"></goods>
+  </block>
+      <!-- 点击了第五个 -->
+  <block wx:if="{{target==5}}">
+    333
+    <!--商品-->
+    <goods target="{{target}}"></goods>
+  </block>
+      <!-- 点击了第六个 -->
+  <block wx:if="{{target==6}}">
+    333
+    <!--商品-->
+    <goods target="{{target}}"></goods>
   </block>
     
 </nav-bar>
-<!--商品-->
-<goods></goods>

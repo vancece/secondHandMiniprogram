@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-23 16:22:15
+ * @LastEditTime: 2020-09-12 10:31:21
  */
 const app = getApp();
 Page({
@@ -13,7 +13,7 @@ Page({
         CustomBar: app.globalData.CustomBar,
         index: null,
         imgList: [],
-        picker: ['手机', '衣服鞋包', '票券', '电器', '外设'],
+        picker: ['手机', '衣服鞋包', '票券', '电器', '外设','其他'],
         myInfo: {},
 
         //商品对象
