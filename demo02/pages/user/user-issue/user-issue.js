@@ -4,6 +4,8 @@ Page({
         ListTouchDirection: null,
         //商品数据
         goodsData: [],
+        currentGid: '',
+        currentIndex: -1,
     },
     onLoad: function (options) {
         this.showLoadingModal()
@@ -89,12 +91,95 @@ Page({
     },
 
     //更新特定goods的status为2
-    updateGoodsStatusTo2ByGid(gid){
+    updateGoodsStatusTo2ByGid() {
+        this.hideModal();
         wx.cloud.callFunction({
             name: 'updateGoodsStatusTo2ByGid',
-            data:{
-                gid: gid
+            data: {
+                gid: this.data.currentGid
             }
-        }).then(console.log);
-    }
+        }).then((res)=>{
+            console.log(res);
+            wx.showToast({
+                title: '成功',
+                icon: 'success',
+                duration: 1000
+            });
+            this.data.goodsData[this.data.currentIndex].status = 2;
+            this.setData({
+                goodsData: this.data.goodsData
+            });
+            this.clearCurrentGid();
+        });
+    },
+    //删除用户所属的发布gid
+    deleteIssueAndGoods() {
+        this.toggle();
+        this.hideModal();
+        wx.cloud.callFunction({
+            name: 'userDeleteGoodsByGid',
+            data: {
+                gid: this.data.currentGid
+            }
+        }).then((res)=>{
+            console.log(res);
+            wx.showToast({
+                title: '删除成功',
+                icon: 'success',
+                duration: 1000
+            });
+
+            //删除某一个数组
+            let newGoodsData = [];
+            for (let i = 0; i < this.data.goodsData.length; i++) {
+                if(i !== this.data.currentIndex){
+                    newGoodsData.push(this.data.goodsData[i]);
+                }
+            }
+
+            this.setData({
+                goodsData: newGoodsData
+            });
+            this.clearCurrentGid();
+        });
+    },
+    //确认已经售出
+    confirmAlreadyBeSold(e) {
+        this.data.currentGid = e.currentTarget.dataset.gid;
+        this.data.currentIndex = e.currentTarget.dataset.index;
+        this.setData({
+            modalName: 'DialogModal1'
+        })
+    },
+    //确认删除
+    confirmDeleteIssue(e){
+        this.data.currentGid = e.currentTarget.dataset.gid;
+        this.data.currentIndex = e.currentTarget.dataset.index;
+        this.setData({
+            modalName: 'DialogModal2'
+        })
+    },
+    //清除currentGid
+    clearCurrentGid(){
+        this.data.currentGid = '';
+        this.data.currentIndex = -1;
+    },
+    hideModal() {
+        this.setData({
+            modalName: null
+        });
+    },
+    //动画
+    toggle() {
+        let that = this;
+        that.setData({
+            currentIndex: that.data.currentIndex,
+            animation: 'slide-left'
+        });
+        setTimeout(function() {
+            that.setData({
+                animation: ''
+            })
+        }, 1000)
+    },
 });

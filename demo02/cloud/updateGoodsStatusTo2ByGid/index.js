@@ -14,9 +14,25 @@ exports.main = async (event, context) => {
     console.log("参数gid" + event.gid);
     try {
         //1.进行检查否是是属于该用户的商品，才有权限更改商品的状态
-        let targetResult = await db.collection('goods').doc(event.gid).get();
+        let target = await db.collection('goods').doc(event.gid);
+        let targetResult = await target.get();
         targetResult = targetResult.data;
-        console.log("从数据库获取的数据是"+targetResult);
+        // console.log("从数据库获取的数据是");
+        // console.log(targetResult);
+        if (targetResult.ownerWxid !== wxContext.OPENID) {
+            console.warn("用户试图更新不属于他的数据");
+            return 'no';
+        }
+
+        //2.进行数据的更新
+        target.update({
+            data: {
+                status: 2
+            }
+        });
+        console.log("数据更新成功");
+        return 'ok';
+
 
     } catch (err) {
         console.error(err);

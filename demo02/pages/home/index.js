@@ -37,9 +37,9 @@ Page({
                 id: 6,
                 value: '其他'
             },
-          ],
+        ],
         //定义推荐好物点击了哪一个
-        target:1
+        target: 1
     },
 
     /**
@@ -47,17 +47,17 @@ Page({
      */
     onLoad: function (options) {
         wx.getSetting({
-            success (res){
-              if (res.authSetting['scope.userInfo']) {
-                // 已经授权，可以直接调用 getUserInfo 获取头像昵称
-                wx.getUserInfo({
-                  success: function(res) {
-                    //console.log(res.userInfo)
-                  }
-                })
-              }
+            success(res) {
+                if (res.authSetting['scope.userInfo']) {
+                    // 已经授权，可以直接调用 getUserInfo 获取头像昵称
+                    wx.getUserInfo({
+                        success: function (res) {
+                            //console.log(res.userInfo)
+                        }
+                    })
+                }
             }
-          })
+        })
 
     },
 
@@ -117,17 +117,17 @@ Page({
     // * @LastChangeTime: 16:21
     // * @Declaration: 用户点击顶部导航分类栏的触发函数，由子组件nav-bar触发
     tap: function (e) {
-      var target = e.detail.target;
-      this.setData({
-        target:target
-      })
-      if (!e.detail.target) {
-          console.log("und");
-      } else {
-          console.log(target);
-          //函数正文
+        var target = e.detail.target;
+        this.setData({
+            target: target
+        })
+        if (!e.detail.target) {
+            console.log("und");
+        } else {
+            console.log(target);
+            //函数正文
 
-      }
-  }
+        }
+    }
 
 })
