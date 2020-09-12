@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-12 15:44:36
+ * @LastEditTime: 2020-09-12 15:47:40
  */
 // components/goods/goods.js
 Component({
@@ -132,7 +132,7 @@ Component({
             //     count:newcount
             // })
            
-            this.data.count=newcount
+          this.data.count=newcount
            console.log(index);
            console.log(this.data.count);
         }
