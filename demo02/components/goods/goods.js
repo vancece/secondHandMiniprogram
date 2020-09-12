@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-12 15:05:46
+ * @LastEditTime: 2020-09-12 15:17:26
  */
 // components/goods/goods.js
 Component({
@@ -128,11 +128,11 @@ Component({
         //   )
         var newcount = JSON.parse(JSON.stringify(this.data.count))
         newcount[type]++;
-            // this.setData({
-            //     count:newcount
-            // })
+            this.setData({
+                count:newcount
+            })
            
-            this.data.count=newcount
+            //this.data.count=newcount
            console.log(index);
            console.log(this.data.count);
         }
@@ -141,5 +141,7 @@ Component({
     /**
      * 组件的方法列表
      */
-    methods: {}
+    methods: {
+       
+    }
 })
