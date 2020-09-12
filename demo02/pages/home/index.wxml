@@ -24,37 +24,159 @@
   <block  wx:if="{{showData.target==1}}">
     111
     <!--商品-->
-    <goods showData="{{showData}}"></goods>
+  <view class="goods-box">
+	<view class="good" wx:for="{{goods}}">
+		<image src="{{item.img}}"></image>
+		<text class="good-title">{{item.title}}</text>
+		<view class="information-box">
+			<text class="good-prize">{{item.prize}}￥</text>
+			<text class="good-tag good-tag-hot" wx:if="{{100 < item.hot}}">热销</text>
+			<text class="good-tag good-tag-new" wx:if="{{item.isnew}}">新品</text>
+			  <text class="good-hot" wx:if="{{0 < item.hot && item.hot < 999}}">热度：{{item.hot}}</text>
+			<text class="good-hot" wx:else>热度：999+</text>
+		</view>
+	</view>
+	<!--占位，如果有奇数个商品的话，再生成一个空白的商品来进行占位，以此来统一布局-->
+	<view class="good" wx:if="{{goods.length %2 !== 0}}" style="background: none"></view>
+</view>
+
+<!-- 触底啦 -->
+  <view class="solids-bottom padding-xs flex align-center" wx:if="{{menus[0].bottom==true}}">
+    <view class="flex-sub text-center">
+      <view class="padding">到底啦~</view>
+    </view>
+  </view>
+
   </block>
   <!-- 点击了第二个 -->
   <block wx:if="{{showData.target==2}}">
     222
     <!--商品-->
-    <goods showData="{{showData}}"></goods>
-  </block>
+  <view class="goods-box">
+	<view class="good" wx:for="{{goods}}">
+		<image src="{{item.img}}"></image>
+		<text class="good-title">{{item.title}}</text>
+		<view class="information-box">
+			<text class="good-prize">{{item.prize}}￥</text>
+			<text class="good-tag good-tag-hot" wx:if="{{100 < item.hot}}">热销</text>
+			<text class="good-tag good-tag-new" wx:if="{{item.isnew}}">新品</text>
+			  <text class="good-hot" wx:if="{{0 < item.hot && item.hot < 999}}">热度：{{item.hot}}</text>
+			<text class="good-hot" wx:else>热度：999+</text>
+		</view>
+	</view>
+	<!--占位，如果有奇数个商品的话，再生成一个空白的商品来进行占位，以此来统一布局-->
+	<view class="good" wx:if="{{goods.length %2 !== 0}}" style="background: none"></view>
+</view> 
+<!-- 触底啦 -->
+  <view class="solids-bottom padding-xs flex align-center" wx:if="{{menus[1].bottom==true}}">
+    <view class="flex-sub text-center">
+      <view class="padding">到底啦~</view>
+    </view>
+  </view>
+ </block>
     <!-- 点击了第三个 -->
   <block wx:if="{{showData.target==3}}">
     444
     <!--商品-->
-    <goods showData="{{showData}}"></goods>
-  </block>
+  <view class="goods-box">
+	<view class="good" wx:for="{{goods}}">
+		<image src="{{item.img}}"></image>
+		<text class="good-title">{{item.title}}</text>
+		<view class="information-box">
+			<text class="good-prize">{{item.prize}}￥</text>
+			<text class="good-tag good-tag-hot" wx:if="{{100 < item.hot}}">热销</text>
+			<text class="good-tag good-tag-new" wx:if="{{item.isnew}}">新品</text>
+			  <text class="good-hot" wx:if="{{0 < item.hot && item.hot < 999}}">热度：{{item.hot}}</text>
+			<text class="good-hot" wx:else>热度：999+</text>
+		</view>
+	</view>
+	<!--占位，如果有奇数个商品的话，再生成一个空白的商品来进行占位，以此来统一布局-->
+	<view class="good" wx:if="{{goods.length %2 !== 0}}" style="background: none"></view>
+</view> 
+<!-- 触底啦 -->
+  <view class="solids-bottom padding-xs flex align-center" wx:if="{{menus[2].bottom==true}}">
+    <view class="flex-sub text-center">
+      <view class="padding">到底啦~</view>
+    </view>
+  </view>
+ </block>
       <!-- 点击了第四个 -->
   <block wx:if="{{showData.target==4}}">
     555
     <!--商品-->
-    <goods showData="{{showData}}"></goods>
+  <view class="goods-box">
+	<view class="good" wx:for="{{goods}}">
+		<image src="{{item.img}}"></image>
+		<text class="good-title">{{item.title}}</text>
+		<view class="information-box">
+			<text class="good-prize">{{item.prize}}￥</text>
+			<text class="good-tag good-tag-hot" wx:if="{{100 < item.hot}}">热销</text>
+			<text class="good-tag good-tag-new" wx:if="{{item.isnew}}">新品</text>
+			  <text class="good-hot" wx:if="{{0 < item.hot && item.hot < 999}}">热度：{{item.hot}}</text>
+			<text class="good-hot" wx:else>热度：999+</text>
+		</view>
+	</view>
+	<!--占位，如果有奇数个商品的话，再生成一个空白的商品来进行占位，以此来统一布局-->
+	<view class="good" wx:if="{{goods.length %2 !== 0}}" style="background: none"></view>
+</view>
+<!-- 触底啦 -->
+  <view class="solids-bottom padding-xs flex align-center" wx:if="{{menus[3].bottom==true}}">
+    <view class="flex-sub text-center">
+      <view class="padding">到底啦~</view>
+    </view>
+  </view>
   </block>
       <!-- 点击了第五个 -->
   <block wx:if="{{showData.target==5}}">
     666
     <!--商品-->
-    <goods showData="{{showData}}"></goods>
-  </block>
+  <view class="goods-box">
+	<view class="good" wx:for="{{goods}}">
+		<image src="{{item.img}}"></image>
+		<text class="good-title">{{item.title}}</text>
+		<view class="information-box">
+			<text class="good-prize">{{item.prize}}￥</text>
+			<text class="good-tag good-tag-hot" wx:if="{{100 < item.hot}}">热销</text>
+			<text class="good-tag good-tag-new" wx:if="{{item.isnew}}">新品</text>
+			  <text class="good-hot" wx:if="{{0 < item.hot && item.hot < 999}}">热度：{{item.hot}}</text>
+			<text class="good-hot" wx:else>热度：999+</text>
+		</view>
+	</view>
+	<!--占位，如果有奇数个商品的话，再生成一个空白的商品来进行占位，以此来统一布局-->
+	<view class="good" wx:if="{{goods.length %2 !== 0}}" style="background: none"></view>
+</view> 
+<!-- 触底啦 -->
+  <view class="solids-bottom padding-xs flex align-center" wx:if="{{menus[4].bottom==true}}">
+    <view class="flex-sub text-center">
+      <view class="padding">到底啦~</view>
+    </view>
+  </view>
+ </block>
       <!-- 点击了第六个 -->
   <block wx:if="{{showData.target==6}}">
-    777
+  777
     <!--商品-->
-    <goods showData="{{showData}}"></goods>
-  </block>
+  <view class="goods-box">
+	<view class="good" wx:for="{{goods}}">
+		<image src="{{item.img}}"></image>
+		<text class="good-title">{{item.title}}</text>
+		<view class="information-box">
+			<text class="good-prize">{{item.prize}}￥</text>
+			<text class="good-tag good-tag-hot" wx:if="{{100 < item.hot}}">热销</text>
+			<text class="good-tag good-tag-new" wx:if="{{item.isnew}}">新品</text>
+			  <text class="good-hot" wx:if="{{0 < item.hot && item.hot < 999}}">热度：{{item.hot}}</text>
+			<text class="good-hot" wx:else>热度：999+</text>
+		</view>
+	</view>
+	<!--占位，如果有奇数个商品的话，再生成一个空白的商品来进行占位，以此来统一布局-->
+	<view class="good" wx:if="{{goods.length %2 !== 0}}" style="background: none"></view>
+</view> 
+<!-- 触底啦 -->
+  <view class="solids-bottom padding-xs flex align-center" wx:if="{{menus[5].bottom==true}}">
+    <view class="flex-sub text-center">
+      <view class="padding">到底啦~</view>
+    </view>
+  </view>
+ </block>
     
 </nav-bar>
