@@ -229,7 +229,7 @@ Page({
         switch (e.currentTarget.dataset.id) {
             case 0: {
                 wx.navigateTo({
-                    url: '../../pages/mypost/index'
+                    url: '/pages/user/user-issue/user-issue'
                 });
                 break;
             }

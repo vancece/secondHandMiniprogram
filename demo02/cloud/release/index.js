@@ -13,52 +13,53 @@ cloud.init()
 
 // 云函数入口函数
 exports.main = async (event, context) => {
-  const wxContext = cloud.getWXContext()
-  const db = cloud.database();
+    const wxContext = cloud.getWXContext()
+    const db = cloud.database();
 
-  //获取时间
-    const n = Date.now() + 8 * 3600000;
-    const date = new Date(n);
-    // const Y = date.getFullYear() + '年';
-    // const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1) + '月';
-    // const D = date.getDate() < 10 ? '0' + date.getDate() : date.getDate() + '日';
-    const h = date.getHours() < 10 ? '0' + date.getHours() + ':' : date.getHours() + ':';
-    const m = date.getMinutes() < 10 ? '0' + date.getMinutes() + ':' : date.getMinutes() + ':';
-    const s = date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds();
-    const Y = date.getFullYear() + '年';
-    const M = (date.getMonth() + 1) + '月';
-    const D = date.getDate() + '日';
-    // const h = date.getHours() + ':';
-    // const m = date.getMinutes() + ':';
-    // const s = date.getSeconds();
-    console.log("当前时间", (Y + M + D + " " + h + m + s));
-    event.goods.publishTime=Y + M + D + " " + h + m + s;
-    event.goods.beOverdueTime=Date.now()+31536000000*3;//3年过期
+    //获取时间
+    const n = Date.now() + 8 * 3600000;
+    const date = new Date(n);
+    // const Y = date.getFullYear() + '年';
+    // const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1) + '月';
+    // const D = date.getDate() < 10 ? '0' + date.getDate() : date.getDate() + '日';
+    const h = date.getHours() < 10 ? '0' + date.getHours() + ':' : date.getHours() + ':';
+    const m = date.getMinutes() < 10 ? '0' + date.getMinutes() + ':' : date.getMinutes() + ':';
+    const s = date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds();
+    const Y = date.getFullYear() + '年';
+    const M = (date.getMonth() + 1) + '月';
+    const D = date.getDate() + '日';
+    // const h = date.getHours() + ':';
+    // const m = date.getMinutes() + ':';
+    // const s = date.getSeconds();
+    console.log("当前时间", (Y + M + D + " " + h + m + s));
+    event.goods.publishTime = Y + M + D + " " + h + m + s;
+    event.goods.beOverdueTime = Date.now() + 31536000000 * 3;//3年过期
 
     return await db.collection('goods').add({
-    data: { 
-        ownerWxid:wxContext.OPENID,
-        title:event.goods.title,
-        describe:event.goods.describe,
-        sort:event.goods.sort,
-        hot:event.goods.hot,
-        new:event.goods.new,
-        bargain:event.goods.bargain,
-        purchasePrice:event.goods.purchasePrice,
-        sellingPrice:event.goods.sellingPrice,
-        picturesUrl:event.goods.picturesUrl,
-        status:event.goods.status,
-        publishTime:event.goods.publishTime,
-        beOverdueTime:event.goods.beOverdueTime,
-        view:event.goods.view,
-        comment: []
-    }
-   })
+        data: {
+            ownerWxid: wxContext.OPENID,
+            title: event.goods.title,
+            describe: event.goods.describe,
+            sort: event.goods.sort,
+            hot: event.goods.hot,
+            new: event.goods.new,
+            bargain: event.goods.bargain,
+            purchasePrice: event.goods.purchasePrice,
+            sellingPrice: event.goods.sellingPrice,
+            picturesUrl: event.goods.picturesUrl,
+            status: 1,
+            publishTime: event.goods.publishTime,
+            beOverdueTime: event.goods.beOverdueTime,
+            view: 1,
+            comment: [],
+            timeStamp: Date.now(),
+        }
+    })
 
-  // return {
-  //   event,
-  //   openid: wxContext.OPENID,
-  //   appid: wxContext.APPID,
-  //   unionid: wxContext.UNIONID,
-  // }
+    // return {
+    //   event,
+    //   openid: wxContext.OPENID,
+    //   appid: wxContext.APPID,
+    //   unionid: wxContext.UNIONID,
+    // }
 }

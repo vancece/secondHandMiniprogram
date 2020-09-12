@@ -11,7 +11,6 @@
 //             data: {
 //                 arrayData: involvedUserDataBox
 //             }
-//         })
 //return {
 // 			targetUserData: targetUserData
 // 		}
@@ -28,7 +27,7 @@ exports.main = async (event, context) => {
 	try {
 		console.log("获取到数据",event.arrayData)
 		if(event.arrayData.length === 0) {
-			console.error("传入数组为空")
+			console.error("传入数组为空");
 			return;
 		}
 

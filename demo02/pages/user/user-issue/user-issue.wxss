@@ -1,0 +1,43 @@
+page {
+    background-color: var(--ghostWhite);
+}
+
+.cu-list.menu-avatar > .cu-item .content.flex-sub {
+    width: calc(100% - 20rpx - 20rpx) !important;
+}
+
+.cu-list.menu-avatar > .cu-item .content {
+    left: 20rpx !important;
+}
+
+.cu-card.case.no-card .image,
+.cu-card > .cu-item {
+    margin: 10rpx !important;
+}
+
+.cu-card {
+    width: 100%;
+}
+
+.overflow-hide {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: clip;
+    margin-bottom: 10rpx;
+}
+
+.list-item {
+    display: flex !important;
+    justify-content: space-between !important;
+}
+
+.my-list-item {
+    height: auto !important;
+    margin: 10rpx 0;
+    border-radius: 20rpx;
+}
+
+.cu-list.menu-avatar > .cu-item {
+    padding: 0 !important;
+}

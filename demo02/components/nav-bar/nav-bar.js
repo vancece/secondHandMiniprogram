@@ -1,11 +1,3 @@
-/*
- * @Descripttion: 
- * @version: 
- * @Author: Ghost
- * @Date: 2020-08-16 16:13:50
- * @LastEditors: Ghost
- * @LastEditTime: 2020-09-12 10:25:22
- */
 Component({
     options: {
         styleIsolation: "apply-shared"
@@ -33,7 +25,7 @@ Component({
             // * @CreatedTime: 2020/8/16 16:37
             // * @LastChangeTime: 16:37
             // * @Declaration:调用父函数tap，传入参数：被点击的menus.id
-            this.triggerEvent('taped', {target:e.currentTarget.dataset.target})
+            this.triggerEvent('tap', {target:e.currentTarget.dataset.target})
         }
     }
 });

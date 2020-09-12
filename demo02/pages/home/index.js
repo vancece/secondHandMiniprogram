@@ -16,7 +16,7 @@ Page({
             {
                 id: 1,
                 value: '手机'
-            }, 
+            },
             {
                 id: 2,
                 value: '衣服鞋包'
@@ -61,6 +61,54 @@ Page({
 
     },
 
+    /**
+     * 生命周期函数--监听页面初次渲染完成
+     */
+    onReady: function () {
+
+    },
+
+    /**
+     * 生命周期函数--监听页面显示
+     */
+    onShow: function () {
+
+    },
+
+    /**
+     * 生命周期函数--监听页面隐藏
+     */
+    onHide: function () {
+
+    },
+
+    /**
+     * 生命周期函数--监听页面卸载
+     */
+    onUnload: function () {
+
+    },
+
+    /**
+     * 页面相关事件处理函数--监听用户下拉动作
+     */
+    onPullDownRefresh: function () {
+
+    },
+
+    /**
+     * 页面上拉触底事件的处理函数
+     */
+    onReachBottom: function () {
+
+    },
+
+    /**
+     * 用户点击右上角分享
+     */
+    onShareAppMessage: function () {
+
+    },
     // * @FileName: index
     // * @FilePath: I:\WeiXin\ershougou\demo02\pages\home\index.js
     // * @Author: vancece
@@ -69,15 +117,14 @@ Page({
     // * @LastChangeTime: 16:21
     // * @Declaration: 用户点击顶部导航分类栏的触发函数，由子组件nav-bar触发
     tap: function (e) {
-      console.log(e);
       var target = e.detail.target;
       this.setData({
         target:target
       })
       if (!e.detail.target) {
-          //console.log("und");
+          console.log("und");
       } else {
-          //console.log(target);
+          console.log(target);
           //函数正文
 
       }
