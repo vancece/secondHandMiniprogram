@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-11 21:59:06
+ * @LastEditTime: 2020-09-12 14:12:26
  */
 // pages/home/index.js
 Page({
@@ -15,18 +15,28 @@ Page({
         menus: [
             {
                 id: 1,
-                value: '个人护理1'
-            }, {
-                id: 2,
-                value: '个人护理2'
+                value: '手机'
             },
             {
-              id: 3,
-              value: '个人护理3'
-          },{
-            id: 4,
-            value: '个人护理4'
-        },
+                id: 2,
+                value: '衣服鞋包'
+            },
+            {
+                id: 3,
+                value: '票券'
+            },
+            {
+                id: 4,
+                value: '电器'
+            },
+            {
+                id: 5,
+                value: '外设'
+            },
+            {
+                id: 6,
+                value: '其他'
+            },
           ],
         //定义推荐好物点击了哪一个
         target:1
@@ -107,7 +117,6 @@ Page({
     // * @LastChangeTime: 16:21
     // * @Declaration: 用户点击顶部导航分类栏的触发函数，由子组件nav-bar触发
     tap: function (e) {
-        console.log("click2222");
       var target = e.detail.target;
       this.setData({
         target:target
