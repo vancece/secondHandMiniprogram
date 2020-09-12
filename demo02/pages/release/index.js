@@ -48,16 +48,16 @@ Page({
 // },
 
     //处理图片
-    ChooseImage() {
+    ChooseImage(format, data) {
         wx.chooseImage({
             count: 8, //默认9
             sizeType: ['original', 'compressed'], //可以指定是原图还是压缩图，默认二者都有
             sourceType: ['album'], //从相册选择
             success: (res) => {
-                if (this.data.imgList.length != 0) {
+                if (this.data.imgList.length !== 0) {
                     this.setData({
                         imgList: this.data.imgList.concat(res.tempFilePaths)
-                    })
+                    }, data)
                 } else {
                     this.setData({
                         imgList: res.tempFilePaths
@@ -167,7 +167,7 @@ Page({
             this.changeButtonActive(true);
             return;
         }
-        if (this.data.goods.describe == "") {
+        if (this.data.goods.describe === "") {
             wx.showToast({
                 title: '描述无效',
                 icon: 'none',
@@ -291,5 +291,5 @@ Page({
     //隐藏loading-modal
     hideLoadingModal() {
         this.selectComponent("#modal-loading").hideLoadingModal();
-    }
-})
+    },
+});

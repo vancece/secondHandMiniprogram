@@ -107,6 +107,7 @@ Page({
     // * @LastChangeTime: 16:21
     // * @Declaration: 用户点击顶部导航分类栏的触发函数，由子组件nav-bar触发
     tap: function (e) {
+        console.log("click2222");
       var target = e.detail.target;
       this.setData({
         target:target

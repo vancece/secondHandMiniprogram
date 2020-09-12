@@ -25,7 +25,8 @@
     "pages/cheap/cheap",
     "pages/footprint/footprint",
     "pages/test/snow-flake-test/snow-flake-test",
-    "pages/test/promise-test/promise-test"
+    "pages/test/promise-test/promise-test",
+    "pages/user/user-issue/user-issue"
   ],
   "window": {
     "backgroundTextStyle": "light",
@@ -47,25 +48,13 @@
       },
       {
         "pagePath": "pages/sort/sort",
-        "text": "sendBar测试",
+        "text": "分类",
         "iconPath": "static/icon32/tarBar/sort1.png",
         "selectedIconPath": "static/icon32/tarBar/sort1Selected.png"
       },
       {
         "pagePath": "pages/user/user",
         "text": "我的",
-        "iconPath": "static/icon32/tarBar/user1.png",
-        "selectedIconPath": "static/icon32/tarBar/user1Selected.png"
-      },
-      {
-        "pagePath": "pages/test/emoji/emoji",
-        "text": "emoji测试",
-        "iconPath": "static/icon32/tarBar/user1.png",
-        "selectedIconPath": "static/icon32/tarBar/user1Selected.png"
-      },
-      {
-        "pagePath": "pages/test/check/check",
-        "text": "检查测",
         "iconPath": "static/icon32/tarBar/user1.png",
         "selectedIconPath": "static/icon32/tarBar/user1Selected.png"
       }
