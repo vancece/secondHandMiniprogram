@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-12 14:12:26
+ * @LastEditTime: 2020-09-12 20:22:13
  */
 // pages/home/index.js
 Page({
@@ -15,31 +15,41 @@ Page({
         menus: [
             {
                 id: 1,
-                value: '手机'
+                value: '手机',
+                count:1//第几次触底
             }, 
             {
                 id: 2,
-                value: '衣服鞋包'
+                value: '衣服鞋包',
+                count:1
             },
             {
                 id: 3,
-                value: '票券'
+                value: '票券',
+                count:1
             },
             {
                 id: 4,
-                value: '电器'
+                value: '电器',
+                count:1
             },
             {
                 id: 5,
-                value: '外设'
+                value: '外设',
+                count:1
             },
             {
                 id: 6,
-                value: '其他'
+                value: '其他',
+                count:1
             },
           ],
         //定义推荐好物点击了哪一个
-        target:1
+        showData:{
+          target:1,
+          count:1,
+          search:false//是否搜索
+        }
     },
 
     /**
@@ -71,9 +81,33 @@ Page({
     tap: function (e) {
       console.log(e);
       var target = e.detail.target;
-      this.setData({
-        target:target
-      })
+      // this.setData({
+      //   ["showData.target"]:target
+      // })
+
+      var tmp = {
+        target:target,
+        count:1,
+        search:false
+      };
+      //获取当前的次数
+      for(var i=0;i<this.data.menus.length;i++)
+      {
+        if(target==this.data.menus[i].id)
+        {
+
+          tmp.count=this.data.menus[i].count;
+          if(tmp.count==1) {tmp.search=true;}//第一次点击的时候就加载
+          else tmp.search=false;//不是第一次点击的时候就不加载
+          this.setData({
+            showData:tmp
+          })
+          if(this.data.menus[i].count==1) this.data.menus[i].count++;
+          break;
+        }
+      }
+
+      console.log(this.data.showData);
       if (!e.detail.target) {
           //console.log("und");
       } else {
@@ -81,6 +115,26 @@ Page({
           //函数正文
 
       }
+  },
+
+  onReachBottom(){
+    console.log("触底了");
+    //修改当前的次数
+    var target =this.data.showData.target;
+    for(var i=0;i<this.data.menus.length;i++)
+    {
+      if(target==this.data.menus[i].id)
+      {
+        let count=this.data.menus[i].count;
+        this.setData({
+          [count]:this.data.menus[i].count++,
+          ["showData.count"]:this.data.menus[i].count,
+          ["showData.search"]:true //触底就加载
+        })
+        break;
+      }
+    }
+
   }
 
 })

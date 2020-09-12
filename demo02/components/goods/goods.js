@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-12 15:47:40
+ * @LastEditTime: 2020-09-12 20:19:40
  */
 // components/goods/goods.js
 Component({
@@ -12,9 +12,9 @@ Component({
      * 组件的属性列表
      */
     properties: {
-        target: {
-            type: Number,
-            value: 1,
+      showData: {
+            type: Object,
+            value: {},
         }
     },
 
@@ -60,15 +60,12 @@ Component({
             "isnew": false
         }
         ],
-
-        count:{
-            手机:1,
-            衣服鞋包:1,
-            票券:1,
-            电器:1,
-            外设:1,
-            其他:1
-        }
+        goods1:[],
+        goods2:[],
+        goods3:[],
+        goods4:[],
+        goods5:[],
+        goods6:[],
     },
 
     // lifetimes: {
@@ -92,12 +89,14 @@ Component({
     //     }
     //   },
 
-    observers: {
-        'target': function (target) {
-          console.log("Component下的observers监听触发", target)
-          console.log(this.data.count);
+      observers: {
+         'showData': function (showData) {
+          console.log("Component下的observers监听触发", showData)
+
+          if(showData.search==false) return;//不执行搜索
+
           let type="";
-          switch (target) 
+          switch (showData.target) 
           { 
             case 1:type="手机"; 
             break; 
@@ -112,34 +111,36 @@ Component({
             case 6:type="其他"; 
             break; 
           }
-          let index=this.data.count[type];
-          let title = "count."+type;
+      
+          console.log(type);
 
-        //   wx.cloud.callFunction({
-        //     name: 'recommend',
-        //     data: {
-        //       type:type,
-        //       index:index
-        //     }
-        //   }).then(
-        //     this.setData({
-        //         [title]:title++
-        //     })
-        //   )
-        var newcount = JSON.parse(JSON.stringify(this.data.count))
-        newcount[type]++;
-            // this.setData({
-            //     count:newcount
-            // })
-           
-          this.data.count=newcount
-           console.log(index);
-           console.log(this.data.count);
+          wx.cloud.callFunction({
+            name: 'recommend',
+            data: {
+              type:type,
+              count:showData.count
+            }
+          })
+          .then(res => {
+            console.log(res.result.data);
+            let tmp= "goods"+showData.target
+            let good = this.data[tmp];
+            for(var i=0;i<res.result.data.length;i++)
+            {
+              good.push(res.result.data[i]);
+            }
+            this.setData({
+              [tmp]:good
+            })
+            console.log(this.data.goods1);
+          })
         }
       },
      
     /**
      * 组件的方法列表
      */
-    methods: {}
+    methods: {
+     
+    }
 })
