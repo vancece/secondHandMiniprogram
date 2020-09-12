@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-12 20:22:13
+ * @LastEditTime: 2020-09-12 20:30:22
  */
 // pages/home/index.js
 Page({
@@ -43,7 +43,7 @@ Page({
                 value: '其他',
                 count:1
             },
-          ],
+        ],
         //定义推荐好物点击了哪一个
         showData:{
           target:1,
@@ -57,20 +57,68 @@ Page({
      */
     onLoad: function (options) {
         wx.getSetting({
-            success (res){
-              if (res.authSetting['scope.userInfo']) {
-                // 已经授权，可以直接调用 getUserInfo 获取头像昵称
-                wx.getUserInfo({
-                  success: function(res) {
-                    //console.log(res.userInfo)
-                  }
-                })
-              }
+            success(res) {
+                if (res.authSetting['scope.userInfo']) {
+                    // 已经授权，可以直接调用 getUserInfo 获取头像昵称
+                    wx.getUserInfo({
+                        success: function (res) {
+                            //console.log(res.userInfo)
+                        }
+                    })
+                }
             }
-          })
+        })
 
     },
 
+    /**
+     * 生命周期函数--监听页面初次渲染完成
+     */
+    onReady: function () {
+
+    },
+
+    /**
+     * 生命周期函数--监听页面显示
+     */
+    onShow: function () {
+
+    },
+
+    /**
+     * 生命周期函数--监听页面隐藏
+     */
+    onHide: function () {
+
+    },
+
+    /**
+     * 生命周期函数--监听页面卸载
+     */
+    onUnload: function () {
+
+    },
+
+    /**
+     * 页面相关事件处理函数--监听用户下拉动作
+     */
+    onPullDownRefresh: function () {
+
+    },
+
+    /**
+     * 页面上拉触底事件的处理函数
+     */
+    onReachBottom: function () {
+
+    },
+
+    /**
+     * 用户点击右上角分享
+     */
+    onShareAppMessage: function () {
+
+    },
     // * @FileName: index
     // * @FilePath: I:\WeiXin\ershougou\demo02\pages\home\index.js
     // * @Author: vancece
