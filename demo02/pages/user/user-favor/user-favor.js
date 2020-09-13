@@ -57,8 +57,8 @@ Page({
             wx.cloud.callFunction({
                 name: 'getUserFavorGoodsData',
             }).then((res) => {
-                console.log("获取到云端函数返回的数据");
-                console.log(res.result);
+            //     console.log("获取到云端函数返回的数据");
+            //     console.log(res.result);
                 this.setData({
                     goodsData: res.result.goodsData,
                 });
@@ -209,6 +209,11 @@ Page({
             // console.log(e);
             wx.navigateTo({
                 url: '/pages/detail/detail?_id='+e.currentTarget.dataset.gid
+            }).then(()=>{
+                this.data.goodsData[e.currentTarget.dataset.target].view += 1;
+                this.setData({
+                    goodsData: this.data.goodsData
+                });
             });
         },
     },

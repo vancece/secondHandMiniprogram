@@ -23,23 +23,25 @@ cloud.init()
 const db = cloud.database()
 // 云函数入口函数
 exports.main = async (event, context) => {
-	const wxContext = cloud.getWXContext()
-	try {
-		console.log("获取到数据",event.arrayData)
-		if(event.arrayData.length === 0) {
-			console.error("传入数组为空");
-			return;
-		}
+    const wxContext = cloud.getWXContext()
+    try {
+        console.log("获取到数据", event.arrayData)
+        if (event.arrayData.length === 0) {
+            console.warn("传入数组为空");
+            return {
+                targetUserData: {data: []}
+            }
+        }
 
-		const _=db.command
-		let targetUserData = await db.collection('user').where({
-			openid: _.in(event.arrayData)
-		}).get();
-		return {
-			targetUserData: targetUserData
-		}
-	} catch (e) {
-		console.error(e)
-	}
-	return {};
+        const _ = db.command
+        let targetUserData = await db.collection('user').where({
+            openid: _.in(event.arrayData)
+        }).get();
+        return {
+            targetUserData: targetUserData
+        }
+    } catch (e) {
+        console.error(e)
+    }
+    return {};
 }

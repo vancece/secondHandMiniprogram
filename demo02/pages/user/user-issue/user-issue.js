@@ -179,8 +179,14 @@ Page({
             // console.log("准备进行条状");
             // console.log(e);
             wx.navigateTo({
-                url: '/pages/detail/detail?_id='+e.currentTarget.dataset.gid
+                url: '/pages/detail/detail?_id=' + e.currentTarget.dataset.gid
+            }).then(()=>{
+                this.data.goodsData[e.currentTarget.dataset.target].view += 1;
+                this.setData({
+                    goodsData: this.data.goodsData
+                });
             });
+            this.clearCurrentGid();
         },
     },
 );
