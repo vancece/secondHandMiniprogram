@@ -9,9 +9,13 @@ Page({
         },
         onLoad: function (options) {
             this.showLoadingModal()
-            this.initGoodsData();
         },
         onReady: function () {
+
+        },
+        onShow: function () {
+            //刷新数据
+            this.initGoodsData();
 
         },
         //!!!列表滑动部分
