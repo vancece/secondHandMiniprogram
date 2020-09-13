@@ -1,0 +1,103 @@
+<!--/*-->
+        <!--* @Author: vancece-->
+        <!--* @Time: 2020/9/12 10:43-->
+        <!--* @ChangeTime: 2020/9/12 10:43-->
+        <!--* @Declaration: 用户首页已经发布商品的页面-->
+        <!--*/-->
+        <!--当数据为空时，显示图片-->
+<image src="/static/img/empty.jpg" style="display: block;margin: 200rpx auto 0 auto;"
+       wx:if="{{goodsData.length === 0}}"></image>
+        <!--加载框-->
+<modal-loading id="modal-loading"></modal-loading>
+        <!--商品模块-->
+<!--        &lt;!&ndash;更新状态模态确认框&ndash;&gt;-->
+<!--<view class="cu-modal {{modalName=='DialogModal1'?'show':''}}">-->
+<!--    <view class="cu-dialog">-->
+<!--        <view class="cu-bar bg-white justify-end">-->
+<!--            <view class="content">确认已售出</view>-->
+<!--            <view class="action" bindtap="hideModal">-->
+<!--                <text class="cuIcon-close text-red"></text>-->
+<!--            </view>-->
+<!--        </view>-->
+<!--        <view class="padding-xl">-->
+<!--            确认已经售出了吗？售出之后将不会在首页中显示该商品。-->
+<!--        </view>-->
+<!--        <view class="cu-bar bg-white">-->
+<!--            <view class="action margin-0 flex-sub text-green solid-left" bindtap="hideModal">取消</view>-->
+<!--            <view class="action margin-0 flex-sub  solid-left" bindtap="updateGoodsStatusTo2ByGid">确定</view>-->
+<!--        </view>-->
+<!--    </view>-->
+<!--</view>-->
+
+<!--        &lt;!&ndash;删除模态确认框&ndash;&gt;-->
+<!--<view class="cu-modal {{modalName=='DialogModal2'?'show':''}}">-->
+<!--    <view class="cu-dialog">-->
+<!--        <view class="cu-bar bg-white justify-end">-->
+<!--            <view class="content">确认删除</view>-->
+<!--            <view class="action" bindtap="hideModal">-->
+<!--                <text class="cuIcon-close text-red"></text>-->
+<!--            </view>-->
+<!--        </view>-->
+<!--        <view class="padding-xl">-->
+<!--            确认删除吗？删除了以后就无法恢复了。-->
+<!--        </view>-->
+<!--        <view class="cu-bar bg-white">-->
+<!--            <view class="action margin-0 flex-sub text-green solid-left" bindtap="hideModal">取消</view>-->
+<!--            <view class="action margin-0 flex-sub  solid-left" bindtap="deleteIssueAndGoods">确定</view>-->
+<!--        </view>-->
+<!--    </view>-->
+<!--</view>-->
+
+        <!--内容主体-->
+<view class="cu-list menu-avatar">
+    <view
+            wx:for="{{goodsData}}"
+            wx:key="index"
+            bindtouchstart="ListTouchStart" bindtouchmove="ListTouchMove" bindtouchend="ListTouchEnd"
+            data-target="move-box-{{index}}"
+            class="cu-item list-item animation-reverse animation-{{currentIndex === index?animation:''}} shadow my-list-item {{modalName=='move-box-'+ index?'move-cur':''}}">
+
+        <view class="cu-card case no-card" data-gid="{{item._id}}" bindtap="redirectToDetail">
+            <view class="cu-item shadow">
+                <view class="image" wx:if="{{item.picturesUrl.length >= 1}}">
+                    <image src="{{item.picturesUrl[0]}}"
+                           mode="widthFix"></image>
+                    <view class="cu-tag bg-orange" wx:if="{{item.status === 1}}">未售出</view>
+                    <view class="cu-tag bg-cyan" wx:if="{{item.status !== 1}}">已售出</view>
+                    <view class="cu-bar bg-shadeBottom">
+                        <text class="text-cut">{{item.describe}}</text>
+                    </view>
+                </view>
+                <view class="cu-list menu-avatar">
+                    <view class="cu-item">
+                        <view class="content flex-sub">
+                            <view class="text-grey overflow-hide">{{item.title}}</view>
+                            <view class="text-gray text-sm flex justify-between">
+                                {{item.publishTime}}
+                                <view class="text-gray text-sm">
+                                    <text class="cuIcon-attentionfill margin-lr-xs"></text>
+                                    {{item.view}}
+                                    <text class="cuIcon-messagefill margin-lr-xs"></text>
+                                    {{item.comment.length}}
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+
+        <view class="move">
+<!--            <view class="text-blue" data-gid="{{item._id}}" data-index="{{index}}" bindtap="confirmAlreadyBeSold"-->
+<!--                  wx:if="{{item.status === 1}}">-->
+<!--                <text class="cuIcon-emoji margin-lr-xs"></text>-->
+<!--                已售-->
+<!--            </view>-->
+            <view class="text-red" data-gid="{{item._id}}" data-index="{{index}}" data-target="DialogModal2"
+                  bindtap="confirmDeleteFavor">
+                <text class="cuIcon-close margin-lr-xs"></text>
+                删除
+            </view>
+        </view>
+    </view>
+</view>

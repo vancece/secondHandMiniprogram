@@ -4,8 +4,9 @@
         <!--* @ChangeTime: 2020/9/12 10:43-->
         <!--* @Declaration: 用户首页已经发布商品的页面-->
         <!--*/-->
-<!--当数据为空时，显示图片-->
-<image src="/static/img/empty.jpg" style="display: block;margin: 200rpx auto 0 auto;" wx:if="{{goodsData.length === 0}}"></image>
+        <!--当数据为空时，显示图片-->
+<image src="/static/img/empty.jpg" style="display: block;margin: 200rpx auto 0 auto;"
+       wx:if="{{goodsData.length === 0}}"></image>
         <!--加载框-->
 <modal-loading id="modal-loading"></modal-loading>
         <!--商品模块-->
@@ -51,12 +52,12 @@
 <view class="cu-list menu-avatar">
     <view
             wx:for="{{goodsData}}"
-            wx:key="{{index}}"
+            wx:key="index"
             bindtouchstart="ListTouchStart" bindtouchmove="ListTouchMove" bindtouchend="ListTouchEnd"
             data-target="move-box-{{index}}"
             class="cu-item list-item animation-reverse animation-{{currentIndex === index?animation:''}} shadow my-list-item {{modalName=='move-box-'+ index?'move-cur':''}}">
 
-        <view class="cu-card case no-card">
+        <view class="cu-card case no-card" data-gid="{{item._id}}" bindtap="redirectToDetail">
             <view class="cu-item shadow">
                 <view class="image" wx:if="{{item.picturesUrl.length >= 1}}">
                     <image src="{{item.picturesUrl[0]}}"
@@ -87,7 +88,8 @@
         </view>
 
         <view class="move">
-            <view class="text-blue" data-gid="{{item._id}}" data-index="{{index}}" bindtap="confirmAlreadyBeSold" wx:if="{{item.status === 1}}">
+            <view class="text-blue" data-gid="{{item._id}}" data-index="{{index}}" bindtap="confirmAlreadyBeSold"
+                  wx:if="{{item.status === 1}}">
                 <text class="cuIcon-emoji margin-lr-xs"></text>
                 已售
             </view>

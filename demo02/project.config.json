@@ -229,6 +229,13 @@
 					"id": -1,
 					"name": "user-issue用户查看发布页面",
 					"pathName": "pages/user/user-issue/user-issue",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "pages/user/user-favor/user-favor",
+					"pathName": "pages/user/user-favor/user-favor",
 					"scene": null
 				}
 			]

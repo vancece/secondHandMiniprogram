@@ -12,7 +12,7 @@ Page({
         animation: '',
         //控制图片展示栏是否显示
         photoDisplayExit: true,
-        //留言数据
+        //留言数据!
         commentData: [],
         //记录留言、回复的对象
         //  1.记录是否是普通的留言，不带有任何恢复

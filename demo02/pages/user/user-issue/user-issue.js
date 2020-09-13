@@ -1,185 +1,186 @@
 Page({
-    data: {
-        //列表滑动方向
-        ListTouchDirection: null,
-        //商品数据
-        goodsData: [],
-        currentGid: '',
-        currentIndex: -1,
-    },
-    onLoad: function (options) {
-        this.showLoadingModal()
-        this.initGoodsData();
-    },
-    onReady: function () {
+        data: {
+            //列表滑动方向
+            ListTouchDirection: null,
+            //商品数据
+            goodsData: [],
+            currentGid: '',
+            currentIndex: -1,
+        },
+        onLoad: function (options) {
+            this.showLoadingModal()
+            this.initGoodsData();
+        },
+        onReady: function () {
 
-    },
-    //!!!列表滑动部分
-    // ListTouch触摸开始
-    ListTouchStart(e) {
-        this.setData({
-            ListTouchStart: e.touches[0].pageX
-        })
-    },
-
-    // ListTouch计算方向
-    ListTouchMove(e) {
-        //这里加上30是因为如果是0的话，很容易就能滑动，容易造成误滑动
-        if (e.touches[0].pageX - this.data.ListTouchStart > 60) {
+        },
+        //!!!列表滑动部分
+        // ListTouch触摸开始
+        ListTouchStart(e) {
             this.setData({
-                ListTouchDirection: 'right'
-            });
-        } else if (e.touches[0].pageX - this.data.ListTouchStart < -70) {
-            this.setData({
-                ListTouchDirection: 'left'
-            });
-        }
-    },
-
-    // ListTouch计算滚动
-    ListTouchEnd(e) {
-        if (this.data.ListTouchDirection === 'left') {
-            this.setData({
-                modalName: e.currentTarget.dataset.target
+                ListTouchStart: e.touches[0].pageX
             })
-        } else {
+        },
+
+        // ListTouch计算方向
+        ListTouchMove(e) {
+            //这里加上30是因为如果是0的话，很容易就能滑动，容易造成误滑动
+            if (e.touches[0].pageX - this.data.ListTouchStart > 60) {
+                this.setData({
+                    ListTouchDirection: 'right'
+                });
+            } else if (e.touches[0].pageX - this.data.ListTouchStart < -70) {
+                this.setData({
+                    ListTouchDirection: 'left'
+                });
+            }
+        },
+
+        // ListTouch计算滚动
+        ListTouchEnd(e) {
+            if (this.data.ListTouchDirection === 'left') {
+                this.setData({
+                    modalName: e.currentTarget.dataset.target
+                })
+            } else {
+                this.setData({
+                    modalName: null
+                })
+            }
             this.setData({
-                modalName: null
+                ListTouchDirection: null
             })
-        }
-        this.setData({
-            ListTouchDirection: null
-        })
-    },
+        },
 
 //初始化商品数据
-    initGoodsData() {
-        wx.cloud.callFunction({
-            name: 'userGetAllIssue',
-        }).then((res) => {
-            // console.log(res.result);
-            this.setData({
-                goodsData: res.result,
-            });
-            this.hideLoadingModal();
-            //教会用户滑动页面
-            setTimeout(() => {
-                if (this.data.goodsData.length > 0) {
-                    this.setData({
-                        modalName: 'move-box-0'
-                    })
-                    setTimeout(() => {
+        initGoodsData() {
+            wx.cloud.callFunction({
+                name: 'userGetAllIssue',
+            }).then((res) => {
+                // console.log(res.result);
+                this.setData({
+                    goodsData: res.result,
+                });
+                this.hideLoadingModal();
+                //教会用户滑动页面
+                setTimeout(() => {
+                    if (this.data.goodsData.length > 0) {
                         this.setData({
-                            modalName: null
+                            modalName: 'move-box-0'
                         })
-                    }, 1200)
-                }
-            }, 500)
+                        setTimeout(() => {
+                            this.setData({
+                                modalName: null
+                            })
+                        }, 1200)
+                    }
+                }, 500)
 
-        })
-    },
+            })
+        },
 
 //等待模态框
 //显示loading-modal
-    showLoadingModal() {
-        this.selectComponent("#modal-loading").showLoadingModal();
-    },
+        showLoadingModal() {
+            this.selectComponent("#modal-loading").showLoadingModal();
+        },
 
 //隐藏loading-modal
-    hideLoadingModal() {
-        this.selectComponent("#modal-loading").hideLoadingModal();
-    },
+        hideLoadingModal() {
+            this.selectComponent("#modal-loading").hideLoadingModal();
+        },
 
-    //更新特定goods的status为2
-    updateGoodsStatusTo2ByGid() {
-        this.hideModal();
-        wx.cloud.callFunction({
-            name: 'updateGoodsStatusTo2ByGid',
-            data: {
-                gid: this.data.currentGid
-            }
-        }).then((res)=>{
-            console.log(res);
-            wx.showToast({
-                title: '成功',
-                icon: 'success',
-                duration: 1000
-            });
-            this.data.goodsData[this.data.currentIndex].status = 2;
-            this.setData({
-                goodsData: this.data.goodsData
-            });
-            this.clearCurrentGid();
-        });
-    },
-    //删除用户所属的发布gid
-    deleteIssueAndGoods() {
-        this.toggle();
-        this.hideModal();
-        wx.cloud.callFunction({
-            name: 'userDeleteGoodsByGid',
-            data: {
-                gid: this.data.currentGid
-            }
-        }).then((res)=>{
-            console.log(res);
-            wx.showToast({
-                title: '删除成功',
-                icon: 'success',
-                duration: 1000
-            });
-
-            //删除某一个数组
-            let newGoodsData = [];
-            for (let i = 0; i < this.data.goodsData.length; i++) {
-                if(i !== this.data.currentIndex){
-                    newGoodsData.push(this.data.goodsData[i]);
+        //更新特定goods的status为2
+        updateGoodsStatusTo2ByGid() {
+            this.hideModal();
+            wx.cloud.callFunction({
+                name: 'updateGoodsStatusTo2ByGid',
+                data: {
+                    gid: this.data.currentGid
                 }
-            }
-
-            this.setData({
-                goodsData: newGoodsData
+            }).then((res) => {
+                console.log(res);
+                wx.showToast({
+                    title: '成功',
+                    icon: 'success',
+                    duration: 1000
+                });
+                this.data.goodsData[this.data.currentIndex].status = 2;
+                this.setData({
+                    goodsData: this.data.goodsData
+                });
+                this.clearCurrentGid();
             });
-            this.clearCurrentGid();
-        });
-    },
-    //确认已经售出
-    confirmAlreadyBeSold(e) {
-        this.data.currentGid = e.currentTarget.dataset.gid;
-        this.data.currentIndex = e.currentTarget.dataset.index;
-        this.setData({
-            modalName: 'DialogModal1'
-        })
-    },
-    //确认删除
-    confirmDeleteIssue(e){
-        this.data.currentGid = e.currentTarget.dataset.gid;
-        this.data.currentIndex = e.currentTarget.dataset.index;
-        this.setData({
-            modalName: 'DialogModal2'
-        })
-    },
-    //清除currentGid
-    clearCurrentGid(){
-        this.data.currentGid = '';
-        this.data.currentIndex = -1;
-    },
-    hideModal() {
-        this.setData({
-            modalName: null
-        });
-    },
-    //动画
-    toggle() {
-        let that = this;
-        that.setData({
-            currentIndex: that.data.currentIndex,
-            animation: 'slide-left'
-        });
-        setTimeout(function() {
+        },
+        //删除用户所属的发布gid
+        deleteIssueAndGoods() {
+            this.toggle();
+            this.hideModal();
+            wx.cloud.callFunction({
+                name: 'userDeleteGoodsByGid',
+                data: {
+                    gid: this.data.currentGid
+                }
+            }).then((res) => {
+                console.log(res);
+                wx.showToast({
+                    title: '删除成功',
+                    icon: 'success',
+                    duration: 1000
+                });
+
+                //删除某一个数组
+                let newGoodsData = [];
+                for (let i = 0; i < this.data.goodsData.length; i++) {
+                    if (i !== this.data.currentIndex) {
+                        newGoodsData.push(this.data.goodsData[i]);
+                    }
+                }
+
+                this.setData({
+                    goodsData: newGoodsData
+                });
+                this.clearCurrentGid();
+            });
+        },
+        //确认删除
+        confirmDeleteIssue(e) {
+            this.data.currentGid = e.currentTarget.dataset.gid;
+            this.data.currentIndex = e.currentTarget.dataset.index;
+            // this.setData({
+            //     modalName: 'DialogModal2'
+            // })
+        },
+        //清除currentGid
+        clearCurrentGid() {
+            this.data.currentGid = '';
+            this.data.currentIndex = -1;
+        },
+        hideModal() {
+            this.setData({
+                modalName: null
+            });
+        },
+        //动画
+        toggle() {
+            let that = this;
             that.setData({
-                animation: ''
-            })
-        }, 1000)
+                currentIndex: that.data.currentIndex,
+                animation: 'slide-left'
+            });
+            setTimeout(function () {
+                that.setData({
+                    animation: ''
+                })
+            }, 1000)
+        },
+        //进行跳转函数
+        redirectToDetail(e) {
+            // console.log("准备进行条状");
+            // console.log(e);
+            wx.navigateTo({
+                url: '/pages/detail/detail?_id='+e.currentTarget.dataset.gid
+            });
+        },
     },
-});
+);

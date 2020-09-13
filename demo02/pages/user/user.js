@@ -235,7 +235,7 @@ Page({
             }
             case 1: {
                 wx.navigateTo({
-                    url: '../../pages/collection/index'
+                    url: '/pages/user/user-favor/user-favor'
                 });
                 break;
             }
