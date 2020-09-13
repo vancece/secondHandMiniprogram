@@ -25,12 +25,15 @@ exports.main = async (event, context) => {
 
         let view = goodsData.view
         ++view
+
+        let hot = goodsData.hot + view;
         // console.log("当前访问量");
         // console.log(view);
         //2.更新数据
         goodsCursor.update({
             data: {
-                view: view
+                view: view,
+                hot: hot
             }
         });
 
