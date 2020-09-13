@@ -155,6 +155,14 @@ Page({
                 modalName: 'DialogModal2'
             })
         },
+        //确认已经被售出
+        confirmAlreadyBeSold(e){
+            this.data.currentGid = e.currentTarget.dataset.gid;
+            this.data.currentIndex = e.currentTarget.dataset.index;
+            this.setData({
+                modalName: 'DialogModal1'
+            });
+        },
         //清除currentGid
         clearCurrentGid() {
             this.data.currentGid = '';

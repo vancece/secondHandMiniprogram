@@ -198,7 +198,6 @@ Page({
                     }
                 }
 
-
                 this.setData({
                     goodsData: newGoodsData
                 });
