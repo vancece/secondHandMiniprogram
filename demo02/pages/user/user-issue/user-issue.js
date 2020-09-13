@@ -122,6 +122,10 @@ Page({
                     gid: this.data.currentGid
                 }
             }).then((res) => {
+                //为了避免删除了动画还在执行，所以添加此代码
+                this.setData({
+                    animation: ''
+                });
                 console.log(res);
                 wx.showToast({
                     title: '删除成功',
@@ -147,9 +151,9 @@ Page({
         confirmDeleteIssue(e) {
             this.data.currentGid = e.currentTarget.dataset.gid;
             this.data.currentIndex = e.currentTarget.dataset.index;
-            // this.setData({
-            //     modalName: 'DialogModal2'
-            // })
+            this.setData({
+                modalName: 'DialogModal2'
+            })
         },
         //清除currentGid
         clearCurrentGid() {

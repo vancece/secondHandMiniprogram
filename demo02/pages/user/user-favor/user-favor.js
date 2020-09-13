@@ -1,3 +1,4 @@
+const app = getApp();
 Page({
         data: {
             //列表滑动方向
@@ -14,6 +15,7 @@ Page({
 
         },
         onShow: function () {
+            // console.log("oh show")
             //刷新数据
             this.initGoodsData();
 
@@ -152,10 +154,10 @@ Page({
         confirmDeleteFavor(e) {
             this.data.currentGid = e.currentTarget.dataset.gid;
             this.data.currentIndex = e.currentTarget.dataset.index;
+            this.toggle();
             // this.setData({
             //     modalName: 'DialogModal2'
             // })
-            this.toggle();
             this.hideModal();
             wx.cloud.callFunction({
                 name: 'userDeleteFavorByGid',
@@ -163,12 +165,30 @@ Page({
                     gid: this.data.currentGid
                 }
             }).then((res) => {
+                //为了避免删除了动画还在执行，所以添加此代码
+                this.setData({
+                    animation: ''
+                });
+
+
                 console.log(res);
                 wx.showToast({
                     title: '删除成功',
                     icon: 'success',
                     duration: 1000
                 });
+
+                //更新全局变量
+                let newGlobalUserData = JSON.parse(JSON.stringify(app.globalData.userData));
+                let newFavorData = [];
+                for (let i = 0; i < newGlobalUserData.favor.length; i++) {
+                    // console.log("循环")
+                    if(newGlobalUserData.favor[i] !== this.data.goodsData[this.data.currentIndex]._id) {
+                        newFavorData.push(newGlobalUserData.favor[i]);
+                    }
+                }
+                newGlobalUserData.favor = newFavorData;
+                app.updateUserData(newGlobalUserData);
 
                 //删除某一个数组
                 let newGoodsData = [];
@@ -177,6 +197,7 @@ Page({
                         newGoodsData.push(this.data.goodsData[i]);
                     }
                 }
+
 
                 this.setData({
                     goodsData: newGoodsData
@@ -204,7 +225,7 @@ Page({
             setTimeout(function () {
                 that.setData({
                     animation: ''
-                })
+                });
             }, 1000)
         },
         //进行跳转函数

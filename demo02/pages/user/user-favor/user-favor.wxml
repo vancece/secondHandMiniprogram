@@ -52,7 +52,7 @@
 <view class="cu-list menu-avatar">
     <view
             wx:for="{{goodsData}}"
-            wx:key="index"
+            wx:key="helloWorld"
             bindtouchstart="ListTouchStart" bindtouchmove="ListTouchMove" bindtouchend="ListTouchEnd"
             data-target="move-box-{{index}}"
             class="cu-item list-item animation-reverse animation-{{currentIndex === index?animation:''}} shadow my-list-item {{modalName=='move-box-'+ index?'move-cur':''}}">
