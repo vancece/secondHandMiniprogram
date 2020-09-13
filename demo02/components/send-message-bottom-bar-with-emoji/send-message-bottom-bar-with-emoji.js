@@ -168,7 +168,7 @@ Component({
         },
         //当最左边的按钮被按下时
         leftIconPassed: function () {
-            console.log("子：最左边按钮被按下");
+            // console.log("子：最左边按钮被按下");
             this.triggerEvent('parentLeftIconPassed', {isDefault: this.data.showDefaultLeftIcon});
         },
         // 改变最左边的按钮，由父组件触发

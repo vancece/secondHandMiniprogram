@@ -33,7 +33,7 @@ Page({
     },
     //当遮罩被触碰到时
     tapBg: function () {
-        console.log("父，遮罩被触碰");
+        // console.log("父，遮罩被触碰");
         this.setData({
             cfBg: false
         });
@@ -41,14 +41,14 @@ Page({
     },
     //子组件最左边的按钮按下时触发的事件
     parentLeftIconPassed: function (e) {
-        console.log("父：输入框最左边的按钮被按下");
+        // console.log("父：输入框最左边的按钮被按下");
         if(e.detail.isDefault) {
-            console.log("    是默认按钮");
+            // console.log("    是默认按钮");
         } else {
-            console.log("    不是默认按钮");
+            // console.log("    不是默认按钮");
         }
 
-        console.log("父：切换最左边按钮样式")
+        // console.log("父：切换最左边按钮样式")
         this.parentChangeLeftIcon();
     },
     //修改按钮状态

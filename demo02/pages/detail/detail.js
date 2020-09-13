@@ -245,18 +245,47 @@ Page({
                     icon: 'success',
                     duration: 1000
                 });
+
+                //改变用户的收藏状态记录字段
+                //1.全局变量
+               let newGlobalUserData = JSON.parse(JSON.stringify(app.globalData.userData));
+                newGlobalUserData.favor.push(this.data.goodsData._id);
+                app.updateUserData(newGlobalUserData);
+
+                //2.本页面的变量
+                this.data.userData = JSON.parse(JSON.stringify(app.globalData.userData));
             });
 
         } else {
             // console.log("    不是默认按钮");
             // console.log("取消收藏");
+            //改变用户的收藏状态记录字段
+            //1.全局变量
+            let newGlobalUserData = JSON.parse(JSON.stringify(app.globalData.userData));
+            let newFavorData = [];
+            // console.log("本商品id");
+            // console.log(this.data.goodsData._id);
+            for (let i = 0; i < newGlobalUserData.favor.length; i++) {
+                // console.log("循环")
+                if(newGlobalUserData.favor[i] !== this.data.goodsData._id) {
+                    newFavorData.push(newGlobalUserData.favor[i]);
+                }
+            }
+            // console.log("全局变量为")
+            // console.log(app.globalData.userData);
+            newGlobalUserData.favor = newFavorData;
+            app.updateUserData(newGlobalUserData);
+            // console.log("修改全局变量为")
+            // console.log(app.globalData.userData);
+            //2.本页面的变量
+            this.data.userData = JSON.parse(JSON.stringify(app.globalData.userData));
             wx.cloud.callFunction({
                 name: 'removeGoodsFromFavorite',
                 data: {
                     gid: this.data.goodsData._id
                 }
             }).then((res)=> {
-                console.log(res)
+                console.log(res);
             });
         }
 

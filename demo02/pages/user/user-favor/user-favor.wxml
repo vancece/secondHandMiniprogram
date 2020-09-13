@@ -96,7 +96,7 @@
             <view class="text-red" data-gid="{{item._id}}" data-index="{{index}}" data-target="DialogModal2"
                   bindtap="confirmDeleteFavor">
                 <text class="cuIcon-close margin-lr-xs"></text>
-                删除
+                移除~
             </view>
         </view>
     </view>
