@@ -23,8 +23,8 @@ exports.main = async (event, context) => {
         // console.log("goodsData");
         // console.log(goodsData);
 
-        let view = goodsData.view
-        ++view
+        let view = goodsData.view;
+        ++view;
 
         let hot = goodsData.hot + view;
         // console.log("当前访问量");
