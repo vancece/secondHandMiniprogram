@@ -53,7 +53,7 @@
     222
     <!--商品-->
   <view class="goods-box">
-	<view class="good" wx:for="{{goods}}">
+	<view class="good" wx:for="{{goods}}" wx:key="hhh">
 		<image src="{{item.img}}"></image>
 		<text class="good-title">{{item.title}}</text>
 		<view class="information-box">
