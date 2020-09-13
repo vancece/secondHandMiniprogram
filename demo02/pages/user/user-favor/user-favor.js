@@ -222,15 +222,15 @@ Page({
                 animation: 'slide-left'
             });
             setTimeout(function () {
-                that.setData({
-                    animation: ''
-                });
-                if (this.data.animation !== '') {
+                if (that.data.animation !== '') {
                     wx.showToast({
                         title: '失败',
                         icon: 'fail',
                         image: '/static/img/fail.png',
                         duration: 1500
+                    });
+                    that.setData({
+                        animation: ''
                     });
                 }
             }, 5000)
