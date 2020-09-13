@@ -23,7 +23,7 @@
 <!--                }-->
 <!--                }-->
 <scroll-view scroll-x class="bg-white nav" scroll-with-animation scroll-left="{{scrollLeft}}">
-    <view class="cu-item {{index==TabCur?'text-select cur':''}}" wx:for="{{menus}}" wx:key bindtap="tabSelect"
+    <view class="cu-item {{index==TabCur?'text-select cur':''}}" wx:for="{{menus}}" wx:key="navBar" bindtap="tabSelect"
           data-target="{{item.id}}" data-id="{{index}}">
         {{item.value}}
     </view>
@@ -31,6 +31,3 @@
       <slot ></slot>
     </view>
 </scroll-view>
-        <!-- <view wx:for="{{10}}" wx:key wx:if="{{index==TabCur}}" class="bg-grey padding margin text-center">
-          Tab{{index}}
-        </view> -->
