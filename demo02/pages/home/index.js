@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-12 22:18:39
+ * @LastEditTime: 2020-09-14 00:28:53
  */
 // pages/home/index.js
 Page({
@@ -100,7 +100,8 @@ Page({
           target:1,
           count:1,
           search:false//是否搜索
-        }
+        },
+        show:false
     },
 
     /**
@@ -197,8 +198,9 @@ Page({
         {
 
           tmp.count=this.data.menus[i].count;
+          tmp.bottom=this.data.menus[i].bottom;
           if(tmp.count==1) {tmp.search=true;}//第一次点击的时候就加载
-          else tmp.search=false;//不是第一次点击的时候就不加载
+          else {tmp.search=false;}//不是第一次点击的时候就不加载
           this.setData({
             showData:tmp
           })
@@ -209,7 +211,43 @@ Page({
 
       console.log(this.data.showData);
 
+
+      
       this.search();
+
+       // 赋值渲染
+    switch (target) 
+    { 
+      case 1:{this.setData({
+        goods:this.data.goods1
+      })}; 
+      break; 
+      case 2:{this.setData({
+        goods:this.data.goods2
+      })}; 
+      break; 
+      case 3:{this.setData({
+        goods:this.data.goods3
+      })}; 
+      break; 
+      case 4:{this.setData({
+        goods:this.data.goods4
+      })}; 
+      break; 
+      case 5:{this.setData({
+        goods:this.data.goods5
+      })}; 
+      break; 
+      case 6:{this.setData({
+        goods:this.data.goods6
+      })}; 
+      break; 
+    }
+
+      let that = this;
+      this.setData({
+        show:that.data.menus[(target-1)].bottom
+      })
   },
 
   //触底加载下一页
@@ -234,6 +272,34 @@ Page({
 
     this.search();
 
+     // 赋值渲染
+     switch (target) 
+     { 
+       case 1:{this.setData({
+         goods:this.data.goods1
+       })}; 
+       break; 
+       case 2:{this.setData({
+         goods:this.data.goods2
+       })}; 
+       break; 
+       case 3:{this.setData({
+         goods:this.data.goods3
+       })}; 
+       break; 
+       case 4:{this.setData({
+         goods:this.data.goods4
+       })}; 
+       break; 
+       case 5:{this.setData({
+         goods:this.data.goods5
+       })}; 
+       break; 
+       case 6:{this.setData({
+         goods:this.data.goods6
+       })}; 
+       break; 
+     }
   },
 
   //执行查询
@@ -275,8 +341,11 @@ Page({
        let count="menus["+(this.data.showData.target-1) +"].count";
        let bottom="menus["+(this.data.showData.target-1) +"].bottom";
         this.setData({
-           [count]:this.data.menus[(this.data.showData.target-1)]--,
+           [count]:this.data.menus[(this.data.showData.target-1)].count-1,
            [bottom]:true
+        });
+        this.setData({
+          show:true
         })
       }
 
@@ -292,8 +361,39 @@ Page({
       })
       console.log(this.data.goods1);
       console.log(this.data.goods2);
-      console.log(this.data.menus);
-    })
+      //console.log(this.data.menus);
+       // 赋值渲染
+     var target =this.data.showData.target;
+
+     switch (target) 
+     { 
+       case 1:{this.setData({
+         goods:this.data.goods1
+       })}; 
+       break; 
+       case 2:{this.setData({
+         goods:this.data.goods2
+       })}; 
+       break; 
+       case 3:{this.setData({
+         goods:this.data.goods3
+       })}; 
+       break; 
+       case 4:{this.setData({
+         goods:this.data.goods4
+       })}; 
+       break; 
+       case 5:{this.setData({
+         goods:this.data.goods5
+       })}; 
+       break; 
+       case 6:{this.setData({
+         goods:this.data.goods6
+       })}; 
+       break; 
+     }
+    });
+    
   }
 
 })
