@@ -30,6 +30,7 @@ Component({
 
     },
     data: {
+        disableButton: false,//记录按钮是否禁用
         showDefaultLeftIcon: true,//最左边的按钮是否时默认的
         inputData: "",
         focus: false, //记录input focus状态
@@ -225,6 +226,18 @@ Component({
             this.data.inputData = "";
             this.setData({
                 inputData: this.data.inputData
+            });
+        },
+        //禁用发送按钮
+        childDisableButton(){
+            this.setData({
+                disableButton: true
+            });
+        },
+        //启用发送按钮
+        childAbleButton(){
+            this.setData({
+                disableButton: false
             });
         }
     }

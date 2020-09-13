@@ -107,6 +107,15 @@
             parentShowLeftTips: function(tips) {
                 this.selectComponent("#send-message-bar").childShowLeftTips(tips);
             },
+
+//禁用发送按钮
+    disableButton() {
+        this.selectComponent('#send-message-bar').childDisableButton();
+    },
+//启用发送按钮
+    ableButton(){
+        this.selectComponent('#send-message-bar').childAbleButton();
+    },
   ```
 
 

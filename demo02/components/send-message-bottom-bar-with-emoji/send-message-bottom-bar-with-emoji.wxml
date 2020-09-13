@@ -27,7 +27,7 @@
         <view class="action" catchtap="emojiShowHide">
             <text class="cuIcon-emojifill text-grey"></text>
         </view>
-        <button bindtap="buttonTap" class="cu-btn bg-green shadow" size="mini">发送</button>
+        <button bindtap="buttonTap" disabled="{{disableButton}}" class="cu-btn bg-green shadow" size="mini">发送</button>
 
     </view>
     <!--emoji表情盒子-->

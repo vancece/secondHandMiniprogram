@@ -57,11 +57,14 @@ Page({
     // 底部组件
     //父组件处理子组件按钮点击函数
     parentButtonTap: function (e) {
+        //禁用发送按钮
         //如果消息为空，设置聚焦
         if (!e.detail.message) {
             this.parentFocusInput();
             return
         }
+        this.disableButton();
+
         //发送到数据库
 
         //每次push之后记得将responseTarget改为空
@@ -100,7 +103,8 @@ Page({
                 this.clearLeaveMessageStatus();
                 this.cancelFocus();
                 this.clearInputData();
-
+                this.tapBg();
+                this.ableButton();
                 this.cancelShowTips();
                 //滑动页面到底部
                 // this.pageScrollToBottom();
@@ -136,7 +140,9 @@ Page({
                 //留言成功了，清除所有状态信息
                 this.clearLeaveMessageStatus();
                 this.cancelFocus();
+                this.ableButton();
                 this.clearInputData();
+                this.tapBg();
 
                 this.cancelShowTips();
 
@@ -169,8 +175,9 @@ Page({
             //留言成功了，清除所有状态信息
             this.clearLeaveMessageStatus();
             this.cancelFocus();
+            this.ableButton();
             this.clearInputData();
-
+            this.tapBg();
             this.cancelShowTips();
 
         } else if (this.data.startSecondComment) {
@@ -201,7 +208,9 @@ Page({
             //留言成功了，清除所有状态信息
             this.clearLeaveMessageStatus();
             this.cancelFocus();
+            this.ableButton();
             this.clearInputData();
+            this.tapBg();
 
             this.cancelShowTips();
         }
@@ -495,7 +504,16 @@ Page({
     },
     //取消显示tips
     cancelShowTips() {
-        this.selectComponent('#send-message-bar').hideLeftTips();
+        // this.selectComponent('#send-message-bar').hideLeftTips();
+    },
+    //禁用发送按钮
+    disableButton() {
+        console.log("disable");
+        this.selectComponent('#send-message-bar').childDisableButton();
+    },
+    //启用发送按钮
+    ableButton(){
+        this.selectComponent('#send-message-bar').childAbleButton();
     },
     //检查用户是否已经收藏并改变子组件的收藏状态
     checkUserAddFavoriteAndChangeChildStatus() {
