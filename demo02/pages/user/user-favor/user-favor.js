@@ -225,7 +225,15 @@ Page({
                 that.setData({
                     animation: ''
                 });
-            }, 1000)
+                if (this.data.animation !== '') {
+                    wx.showToast({
+                        title: '失败',
+                        icon: 'fail',
+                        image: '/static/img/fail.png',
+                        duration: 1500
+                    });
+                }
+            }, 5000)
         },
         //进行跳转函数
         redirectToDetail(e) {

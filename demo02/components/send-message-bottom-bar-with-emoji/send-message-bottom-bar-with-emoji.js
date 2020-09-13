@@ -152,7 +152,7 @@ Component({
         //接口
         //按钮点击事件
         buttonTap: function () {
-            console.log("button tap");
+            // console.log("button tap");
             //召唤父组件函数
             this.triggerEvent('parentButtonTap', {message: this.data.inputData});
         },
@@ -199,7 +199,7 @@ Component({
         },
         //调用次函数取消显示聚焦
         cancelFocus: function () {
-            console.log("子组件：取消聚焦");
+            // console.log("子组件：取消聚焦");
             this.setData({
                 focus: false
             });
