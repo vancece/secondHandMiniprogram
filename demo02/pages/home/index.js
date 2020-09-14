@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-14 00:28:53
+ * @LastEditTime: 2020-09-14 14:54:17
  */
 // pages/home/index.js
 Page({
@@ -99,7 +99,7 @@ Page({
         showData:{
           target:1,
           count:1,
-          search:false//是否搜索
+          search:true//是否搜索
         },
         show:false
     },
@@ -121,6 +121,8 @@ Page({
             }
         })
 
+        //推荐的物品每一分类都先筛选一次，那样第一次点击就不会跳到顶部
+        this.search()
     },
 
     /**
