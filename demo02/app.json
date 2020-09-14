@@ -20,13 +20,13 @@
     "pages/user-information-others/index",
     "pages/test/modal-dialog-to-get-user-information/modal-dialog-to-get-user-information",
     "pages/test/modal-loading/modal-loading",
-    "pages/hire/hire",
     "pages/rank/rank",
     "pages/cheap/cheap",
     "pages/footprint/footprint",
     "pages/test/snow-flake-test/snow-flake-test",
     "pages/test/promise-test/promise-test",
-    "pages/user/user-issue/user-issue"
+    "pages/user/user-issue/user-issue",
+    "pages/user/user-new-comment/user-new-comment"
   ],
   "window": {
     "backgroundTextStyle": "light",

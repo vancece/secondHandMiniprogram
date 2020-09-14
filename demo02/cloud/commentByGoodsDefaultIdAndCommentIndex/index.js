@@ -6,6 +6,13 @@
 // * @CreatedTime: 2020/8/24 2:46
 // * @LastChangeTime: 2:46
 // * @Declaration: 用户评论
+//传入
+//data: {
+//                     message: e.detail.message,
+//                     goods_id: this.data.goodsData._id,
+//                     index: this.data.oneCommentIndex,
+//                     toOpenid: this.data.goodsData.comment[this.data.oneCommentIndex].commenterOpenid
+//                 }
 // -->
 
 // 云函数入口文件
@@ -35,6 +42,26 @@ exports.main = async (event, context) => {
 		db.collection('goods').doc(event.goods_id).update({
 			data:{
 				comment: targetGoods.comment
+			}
+		});
+
+		//2.进行留言通知的发送
+		//  1.获取要跳转的url
+		const detailPageSrc = '/pages/detail/detail' + '?' + '_id=' + event.goods_id;
+		let messageTitle = "给你评论";
+		let messageBody = event.message;
+		console.log("插入通知");
+		// console.log(time);
+		let fromOpenid = wxContext.OPENID;
+		cloud.callFunction({
+			name: 'insertCommentNoticeByUserOpenid',
+			data: {
+				toOpenid: event.toOpenid,
+				jumpToScr: detailPageSrc,
+				messageTitle: messageTitle,
+				messageBody: messageBody,
+				time: now,
+				fromOpenid: fromOpenid
 			}
 		});
 	});

@@ -4,8 +4,8 @@
 // * @Author: vancece
 // * @Email: vancece@outlook.com
 // * @CreatedTime: 2020/8/23 22:54
-// * @LastChangeTime: 22:54
-// * @Declaration: 传入goods默认id
+// * @LastChangeTime: 2020年9月14日11:34:50
+// * @Declaration: 传入goods默认id，用于商品的留言,同时进行通知的发送处理
 // -->
 
 // 云函数入口文件
@@ -16,7 +16,7 @@ db = cloud.database();
 exports.main = async (event, context) => {
 // 云函数入口函数
     const wxContext = cloud.getWXContext();
-    try{
+    try {
         let targetGoods = await db.collection('goods').doc(event.goods_id).get();
         targetGoods = targetGoods.data;
         //进行数据加工
@@ -33,14 +33,34 @@ exports.main = async (event, context) => {
             };
             targetGoods.comment.push(processedCommentData);
             db.collection('goods').doc(event.goods_id).update({
-                data:{
+                data: {
                     comment: targetGoods.comment
+                }
+            });
+
+
+            //2.进行留言通知的发送
+            //  1.获取要跳转的url
+            const detailPageSrc = '/pages/detail/detail' + '?' + '_id=' + event.goods_id;
+            let messageTitle = "给你留言";
+            let messageBody = event.message;
+            console.log("插入通知");
+            // console.log(time);
+            let fromOpenid = wxContext.OPENID;
+            cloud.callFunction({
+                name: 'insertCommentNoticeByUserOpenid',
+                data: {
+                    toOpenid: event.toOpenid,
+                    jumpToScr: detailPageSrc,
+                    messageTitle: messageTitle,
+                    messageBody: messageBody,
+                    time: now,
+                    fromOpenid: fromOpenid
                 }
             });
         });
         return "ok"
-    }
-    catch (e) {
+    } catch (e) {
         console.error(e)
     }
 }

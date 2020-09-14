@@ -77,7 +77,8 @@ Page({
                 name: 'leaveMessageToNobodyInGoodsDisplay',
                 data: {
                     message: e.detail.message,
-                    goods_id: this.data.goodsData._id
+                    goods_id: this.data.goodsData._id,
+                    toOpenid: this.data.goodsData.ownerWxid
                 }
             }).then((res) => {
 
@@ -118,7 +119,8 @@ Page({
                 data: {
                     message: e.detail.message,
                     goods_id: this.data.goodsData._id,
-                    index: this.data.oneCommentIndex
+                    index: this.data.oneCommentIndex,
+                    toOpenid: this.data.goodsData.comment[this.data.oneCommentIndex].commenterOpenid
                 }
             });
             wx.cloud.callFunction({

@@ -1,4 +1,4 @@
-// pages/hire/hire.js
+// pages/user/user-new-comment/user-new-comment.js
 Page({
 
   /**

@@ -90,6 +90,8 @@ exports.main = async (event, context) => {
                 country: "",
                 province: "",
                 city: "",
+                zipCode: 0,
+                commentNotice: [],
             }
         });
             return {
