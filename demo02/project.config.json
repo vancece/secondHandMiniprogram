@@ -236,6 +236,13 @@
 					"id": -1,
 					"name": "pages/user/user-favor/user-favor",
 					"pathName": "pages/user/user-favor/user-favor",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "pages/user/user-new-comment/user-new-comment",
+					"pathName": "pages/user/user-new-comment/user-new-comment",
 					"scene": null
 				}
 			]
