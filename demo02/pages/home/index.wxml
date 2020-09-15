@@ -47,9 +47,11 @@
     
 </nav-bar>
 
+
 <!-- 触底啦 -->
   <view class="solids-bottom padding-xs flex align-center" wx:if="{{show}}">
     <view class="flex-sub text-center">
       <view class="padding">到底啦~</view>
     </view>
   </view>
+

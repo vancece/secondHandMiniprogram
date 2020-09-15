@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 12:43:55
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-17 14:19:14
+ * @LastEditTime: 2020-09-14 15:11:11
  */
 Page({
   data: {
@@ -22,6 +22,25 @@ Page({
   //   })
   // }
 
+  onLoad: function (options) {
+    const db = wx.cloud.database()
+    const watcher = db.collection('goods')
+  
+    // 筛选语句
+    // .where({
+    //     // 填入当前用户 openid，或如果使用了安全规则，则 {openid} 即代表当前用户 openid
+    //     _openid: '{openid}'
+    // })
+    // 发起监听
+    .watch({
+        onChange: function(snapshot) {
+        console.log('snapshot', snapshot)
+        },
+        onError: function(err) {
+        console.error('the watch closed because of error', err)
+        }
+    })
+},
 
    //父组件处理子组件按钮点击函数
    parentButtonTap: function (e) {
@@ -76,5 +95,8 @@ parentChangeLeftIcon :function () {
 parentFocusInput: function () {
     console.log("父：调用子组件函数设置聚焦");
     this.selectComponent("#send-message-bar").setFocus();
-}
+},
+
+
+
 })
