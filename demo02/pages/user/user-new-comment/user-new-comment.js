@@ -4,7 +4,9 @@ Page({
     /**
      * 页面的初始数据
      */
-    data: {},
+    data: {
+        newCommentNoticeData: [],
+    },
 
     /**
      * 生命周期函数--监听页面加载
@@ -105,12 +107,37 @@ Page({
 
     //初始化数据
     initCommentData() {
+        let that = this;
+        console.log("进行数据获取");
         wx.cloud.callFunction({
             name: 'userGetProcessedNewCommentNotice',
             data: {}
-        }).then((res)=>{
+        }).then((res) => {
             console.log("初始化数据访问的结果是");
-            console.log(res);
+            console.log(res.result.newCommentNoticeData);
+
+            //进行数组的倒置
+            let reserveArray = [];
+            let arrayLength = res.result.newCommentNoticeData.length;
+            let k = 0;
+            for (let i = arrayLength - 1; i >= 0; i--) {
+                console.log("循环")
+                reserveArray.push(res.result.newCommentNoticeData[i]);
+                //处理日期
+                reserveArray[k].time = reserveArray[k].time.slice(reserveArray[k].time.indexOf('年') + 1, reserveArray[k].time.indexOf('日') + 1);
+                ++k;
+            }
+            this.setData({
+                newCommentNoticeData: res.result.newCommentNoticeData
+            });
+            that.hideLoadingModal();
+        });
+    },
+
+    //跳转到
+    navigateTo(e) {
+        wx.navigateTo({
+            url: e.currentTarget.dataset.src
         });
     }
 })

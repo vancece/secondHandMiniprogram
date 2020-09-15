@@ -9,21 +9,23 @@
 <modal-loading id="modal-loading"></modal-loading>
 
 <view class="cu-list menu-avatar">
-    <view class="cu-item {{modalName=='move-box-'+ index?'move-cur':''}}" wx:for="{{4}}" wx:key
+    <view class="cu-item {{modalName=='move-box-'+ index?'move-cur':''}}" wx:for="{{newCommentNoticeData}}" wx:key="userNewComment"
           bindtouchstart="ListTouchStart" bindtouchmove="ListTouchMove" bindtouchend="ListTouchEnd"
-          data-target="move-box-{{index}}">
+          data-target="move-box-{{index}}" data-src="{{item.jumpToScr}}" bindtap="navigateTo">
         <view class="cu-avatar round lg"
-              style="background-image:url(https://ossweb-img.qq.com/images/lol/web201310/skin/big2100{{index+1}}.jpg);"></view>
+              style="background-image:url({{item.fromImageUrl}});"></view>
         <view class="content">
-            <view class="text-grey">文晓港</view>
-            <view class="text-gray text-sm">
-                <text class="cuIcon-infofill text-red"></text>
-                消息未送达
+            <view class="text-grey text-overflow">{{item.fromName}} {{item.messageTitle}}</view>
+            <view class="text-gray text-sm text-overflow">
+<!--                小红点-->
+<!--                <text class="cuIcon-infofill text-red"></text>-->
+                    {{item.messageBody}}
             </view>
         </view>
         <view class="action">
-            <view class="text-grey text-xs">22:20</view>
-            <view class="cu-tag round bg-grey sm">5</view>
+            <view class="text-grey text-xs">{{item.time}}</view>
+<!--            消息条数-->
+<!--            <view class="cu-tag round bg-grey sm">1</view>-->
         </view>
         <view class="move">
             <view class="bg-grey">置顶</view>

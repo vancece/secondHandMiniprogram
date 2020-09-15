@@ -361,6 +361,8 @@ Page({
         //测试商品二
         // const targetId = '65825b355f5b4b0a0122df6d6ac2f4ac'
         const targetId = option._id;
+        // console.log("targetId");
+        // console.log(targetId);
         await wx.cloud.callFunction({
             name: 'getProcessedGoodsDataByDefaultGoodsId',
             data: {

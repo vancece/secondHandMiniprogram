@@ -1,1 +1,6 @@
 /* pages/user/user-new-comment/user-new-comment.wxss */
+.text-overflow{
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
