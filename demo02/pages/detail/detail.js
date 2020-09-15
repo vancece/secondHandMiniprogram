@@ -46,11 +46,12 @@ Page({
                 processedLastLoginTime: this.data.processedLastLoginTime
             });
 
+            //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
             //查看当前用户是否是售主，如果是的话，隐藏掉聊天信息按钮\
-            if(app.globalData.userData.openid === this.data.goodsData.ownerWxid) {
-                console.log("是售主，隐藏掉聊天按钮");
-                that.hideChatButton();
-            }
+            // if(app.globalData.userData.openid === this.data.goodsData.ownerWxid) {
+            //     console.log("是售主，隐藏掉聊天按钮");
+            //     that.hideChatButton();
+            // }
         })
 
     },
