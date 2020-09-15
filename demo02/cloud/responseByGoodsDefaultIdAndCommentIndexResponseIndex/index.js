@@ -32,6 +32,11 @@ exports.main = async (event, context) => {
         }
     });
 
+    //1.9如果是自己给自己留言的话，就不发送
+    if(wxContext.OPENID === event.toOpenid) {
+        console.log("自己给自己回复，不进行消息的通知");
+        return "ok"
+    }
     //2.进行留言通知的发送
     //	0.获取时间
     cloud.callFunction({

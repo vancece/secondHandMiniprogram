@@ -1,20 +1,24 @@
 <!--/*
 * @Author: vancece
 * @Time: 2020/9/14 14:58
-* @ChangeTime: 2020/9/14 14:58
+* @ChangeTime: 2020年9月15日14:33:29
 * @Declaration: 用户查看新留言消息页面
 */-->
         <!--pages/user/user-new-comment/user-new-comment.wxml-->
+
+        <!--当数据为空时，显示图片-->
+<image src="/static/img/empty.jpg" style="display: block;margin: 200rpx auto 0 auto;"
+       wx:if="{{newCommentNoticeData.length === 0}}"></image>
         <!--等待加载模态框-->
 <modal-loading id="modal-loading"></modal-loading>
 
 <view class="cu-list menu-avatar">
-    <view class="cu-item {{modalName=='move-box-'+ index?'move-cur':''}}" wx:for="{{newCommentNoticeData}}" wx:key="userNewComment"
+    <view class="cu-item {{modalName=='move-box-'+ index?'move-cur':''}} animation-reverse animation-{{currentIndex === index?animation:''}}" wx:for="{{newCommentNoticeData}}" wx:key="userNewComment"
           bindtouchstart="ListTouchStart" bindtouchmove="ListTouchMove" bindtouchend="ListTouchEnd"
-          data-target="move-box-{{index}}" data-src="{{item.jumpToScr}}" bindtap="navigateTo">
+          data-target="move-box-{{index}}">
         <view class="cu-avatar round lg"
               style="background-image:url({{item.fromImageUrl}});"></view>
-        <view class="content">
+        <view class="content" data-src="{{item.jumpToScr}}" bindtap="navigateTo" data-id="{{item.id}}" data-target-index="{{index}}" >
             <view class="text-grey text-overflow">{{item.fromName}} {{item.messageTitle}}</view>
             <view class="text-gray text-sm text-overflow">
 <!--                小红点-->
@@ -28,8 +32,8 @@
 <!--            <view class="cu-tag round bg-grey sm">1</view>-->
         </view>
         <view class="move">
-            <view class="bg-grey">置顶</view>
-            <view class="bg-red">删除</view>
+            <view class="bg-grey" bindtap="navigateTo" data-id="{{item.id}}" data-target-index="{{index}}">查看</view>
+            <view class="bg-red" data-id="{{item.id}}" data-target-index="{{index}}" bindtap="deleteNewCommentNotice">删除</view>
         </view>
     </view>
 </view>

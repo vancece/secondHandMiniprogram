@@ -5,6 +5,7 @@ Page({
         //商品数据
         goodsData: {},
         userData: {},
+        ownerUserData: {},
         processedLastLoginTime: "",
         //展示图片的列表
         swiperList: [],
@@ -29,7 +30,8 @@ Page({
         //记录窗口的高度
         windowHeight: 0,
     },
-    onLoad(option)  {
+    onLoad(option) {
+        let that = this;
         this.initEverThing(option).then(() => {
             let tempTime = app.globalData.userData.lastLoginTime;
             tempTime = tempTime.substring(0, app.globalData.userData.lastLoginTime.length - 8);
@@ -44,8 +46,14 @@ Page({
                 swiperList: this.data.swiperList,
                 processedLastLoginTime: this.data.processedLastLoginTime
             });
-        })
 
+            //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+            //查看当前用户是否是售主，如果是的话，隐藏掉聊天信息按钮\
+            // if(app.globalData.userData.openid === this.data.goodsData.ownerWxid) {
+            //     console.log("是售主，隐藏掉聊天按钮");
+            //     that.hideChatButton();
+            // }
+        });
     },
     onReady() {
         // var height = wx.getSystemInfoSync().windowHeight;
@@ -249,7 +257,7 @@ Page({
                 data: {
                     gid: this.data.goodsData._id
                 }
-            }).then((res)=> {
+            }).then((res) => {
                 // console.log(res);
                 wx.showToast({
                     title: '收藏成功',
@@ -259,7 +267,7 @@ Page({
 
                 //改变用户的收藏状态记录字段
                 //1.全局变量
-               let newGlobalUserData = JSON.parse(JSON.stringify(app.globalData.userData));
+                let newGlobalUserData = JSON.parse(JSON.stringify(app.globalData.userData));
                 newGlobalUserData.favor.push(this.data.goodsData._id);
                 app.updateUserData(newGlobalUserData);
 
@@ -278,7 +286,7 @@ Page({
             // console.log(this.data.goodsData._id);
             for (let i = 0; i < newGlobalUserData.favor.length; i++) {
                 // console.log("循环")
-                if(newGlobalUserData.favor[i] !== this.data.goodsData._id) {
+                if (newGlobalUserData.favor[i] !== this.data.goodsData._id) {
                     newFavorData.push(newGlobalUserData.favor[i]);
                 }
             }
@@ -295,7 +303,7 @@ Page({
                 data: {
                     gid: this.data.goodsData._id
                 }
-            }).then((res)=> {
+            }).then((res) => {
                 console.log(res);
             });
         }
@@ -303,33 +311,40 @@ Page({
         // console.log("父：切换最左边按钮样式")
         this.parentChangeLeftIcon();
     },
+
     //修改按钮状态
     parentChangeLeftIcon: function () {
         this.selectComponent("#send-message-bar").childChangeLeftIcon();
     },
+
     //聚焦于子组件上
     parentFocusInput: function () {
         // console.log("父：调用子组件函数设置聚焦");
         this.selectComponent("#send-message-bar").setFocus();
     },
+
     //子组件的隐藏左边提示被触发
     parentHideLeftTips: function () {
         // console.log("父：子组件左边提示被隐藏");
         this.clearLeaveMessageStatus();
     },
+
     //显示子组件左边提示
     parentShowLeftTips: function (tips) {
         this.selectComponent("#send-message-bar").childShowLeftTips(tips);
     },
     //等待加载框
+
     //显示loading-modal
     showLoadingModal() {
         this.selectComponent("#modal-loading").showLoadingModal();
     },
+
     //隐藏loading-modal
     hideLoadingModal() {
         this.selectComponent("#modal-loading").hideLoadingModal();
     },
+
     //初始化
     async initEverThing(option) {
         const that = this;
@@ -386,10 +401,42 @@ Page({
             if (that.data.swiperList.length === 0) {
                 that.hidePhotoDisplay();
             }
+            //查看当前用户是否是售主
+            if (that.data.userData === that.data.goodsData.ownerWxid) {
+                //如果是的话
+                console.log("当前用户是售主");
+                that.data.ownerUserData = that.data.userData;
+                that.setData({
+                    ownerUserData: that.data.userData
+                });
+            } else {
+                //如果不是的话，通过云函数进行数据
+                console.log("如果不是的话，通过云函数进行数据");
+                let targetData = [];
+                console.log(that.data.goodsData.ownerWxid);
+                targetData.push(that.data.goodsData.ownerWxid);
+                console.log("要发送的数组是");
+                console.log(targetData);
+                wx.cloud.callFunction({
+                    name: 'getUserDataByArray',
+                    data: {
+                        arrayData: targetData
+                    }
+                }).then((res)=>{
+                    console.log("获取到的数据是");
+                    console.log(res.result.targetUserData.data[0]);
+                    that.data.ownerUserData = res.result.targetUserData.data[0];
+                    that.setData({
+                        ownerUserData: that.data.ownerUserData
+                    });
+                    let tempTime = that.data.ownerUserData.lastLoginTime;
+                    tempTime = tempTime.substring(0, that.data.ownerUserData.lastLoginTime.length - 8);
+                    this.data.processedLastLoginTime = tempTime
+                });
+            }
         });
-
-
     },
+
     //initDataOnLaunch
     async initDataOnLaunch() {
         this.data.userData = app.globalData.userData;
@@ -516,7 +563,7 @@ Page({
         this.selectComponent('#send-message-bar').childDisableButton();
     },
     //启用发送按钮
-    ableButton(){
+    ableButton() {
         this.selectComponent('#send-message-bar').childAbleButton();
     },
     //检查用户是否已经收藏并改变子组件的收藏状态
@@ -528,7 +575,7 @@ Page({
         // console.log(this.data.goodsData);
         const favorData = this.data.userData.favor;
         for (let i = 0; i < favorData.length; i++) {
-            if(favorData[i] === this.data.goodsData._id) {
+            if (favorData[i] === this.data.goodsData._id) {
                 //改变子组件收藏图标的状态
                 // console.log("用户已经收藏，改变图标的状态");
                 this.selectComponent("#send-message-bar").childChangeLeftIconToNotDefault();
@@ -558,5 +605,15 @@ Page({
         wx.navigateTo({
             url: '../../pages/chatting/index?goodsData='+goodsData
         });
+    },
+    //聊天按钮被点下时
+    parentChatButtonTap() {
+        console.log("父，按钮被点下");
+    },
+
+    //隐藏开启聊天按钮函数
+    hideChatButton() {
+        // console.log("隐藏按钮");
+        this.selectComponent('#top-message-bar').hideButton();
     }
 })

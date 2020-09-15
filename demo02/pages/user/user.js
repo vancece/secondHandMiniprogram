@@ -19,7 +19,7 @@ Page({
         }, {
             icon: 'noticefill',
             color: 'cyan',
-            badge: 22,
+            badge: 0,
             name: '新留言'
         }],
         gridCol: 4,
@@ -28,10 +28,15 @@ Page({
     },
     //页面加载
     onLoad() {
-      
         const app = getApp();
         const that = this;
-     
+
+
+        //获取用户的未读留言数据并渲染在页面上
+        that.data.iconList[3].badge = app.globalData.userDataInitFinished?app.globalData.userData.commentNotice.length:0;
+        that.setData({
+            iconList: this.data.iconList
+        });
         //等待直到userData初始化完成
         if (!app.globalData.userDataInitFinished) {
             this.showLoadingModal();
@@ -88,9 +93,14 @@ Page({
 
     onShow(){
         const app = getApp();
+        //更新留言通知数量
+        let newCommentNoticeNumber = app.globalData.userDataInitFinished?app.globalData.userData.commentNotice.length:0;
+        let newIconList = this.data.iconList;
+        newIconList[3].badge = newCommentNoticeNumber;
         this.setData({
-            myInfo:JSON.parse(JSON.stringify(app.globalData.userData))
-        })
+            myInfo:JSON.parse(JSON.stringify(app.globalData.userData)),
+            iconList: newIconList
+        });
     },
 
     tauch() {
@@ -142,14 +152,17 @@ Page({
     modalParentCloseClick() {
         console.log("模态框被关闭");
     },
+
     //模态框被点击取消
     modalParentCancelClick() {
         console.log("模态框被点击取消");
     },
+
     //模态框被点击确认
     modalParentConfirmClick() {
         console.log("模态框被点击确认");
     },
+
     //用户成功授权
     modalParentApplySuccess() {
         const that = this;
@@ -208,10 +221,12 @@ Page({
             });
         })
     },
+
     //用户拒绝授权
     modalParentApplyFail() {
         console.log("用户拒绝授权");
     },
+
     //等待模态框
     //显示loading-modal
     showLoadingModal() {
@@ -247,7 +262,7 @@ Page({
             }
             case 3: {
                 wx.navigateTo({
-                    url: '../../pages/hire/hire'
+                    url: '../../pages/user/user-new-comment/user-new-comment'
                 });
                 break;
             }
