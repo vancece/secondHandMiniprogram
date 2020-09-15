@@ -45,6 +45,11 @@ exports.main = async (event, context) => {
 			}
 		});
 
+		//1.9如果是自己给自己留言的话，就不发送
+		if(wxContext.OPENID === event.toOpenid) {
+			console.log("自己给自己评论，不进行消息的通知");
+			return "ok"
+		}
 		//2.进行留言通知的发送
 		//  1.获取要跳转的url
 		const detailPageSrc = '/pages/detail/detail' + '?' + '_id=' + event.goods_id;
