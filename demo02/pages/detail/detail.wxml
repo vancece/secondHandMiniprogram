@@ -8,44 +8,47 @@
 * @Declaration: 商品详情页面
 * @Par: 传入参数_id=发布商品的_id
 -->
-<!--<scroll-view id="page" style='height: {{windowHeight - 60}}px' scroll-y="true" scroll-top="{{scrollTop}}">-->
-    <!--等待加载框-->
-    <modal-loading id="modal-loading"></modal-loading>
+        <!--<scroll-view id="page" style='height: {{windowHeight - 60}}px' scroll-y="true" scroll-top="{{scrollTop}}">-->
+        <!--等待加载框-->
+<modal-loading id="modal-loading"></modal-loading>
 
-    <!--用户顶部信息栏-->
-    <user-top-message-bar user-name="vance" student-identifying="{{userData.identified}}"
-                          bottom-message="最后登录时间 {{processedLastLoginTime}}"
-                          user-head-image-url="{{userData.imageUrl}}"></user-top-message-bar>
+        <!--用户顶部信息栏-->
+<user-top-message-bar user-name="vance" student-identifying="{{userData.identified}}"
+                      bottom-message="最后登录时间 {{processedLastLoginTime}}"
+                      user-head-image-url="{{userData.imageUrl}}"
+                      bind:parentChatButtonTap="parentChatButtonTap"
+                      id="top-message-bar"
+></user-top-message-bar>
 
-    <!--标题-->
-    <title-bar color="blue">售主留言</title-bar>
-    <view class="saler-message">{{goodsData.describe}}</view>
-    <!--图片展示-->
-    <view wx:if="{{photoDisplayExit}}" class="animation-{{animation}} animation-reverse">
-        <!--        标题-->
-        <title-bar color="orange">{{goodsData.title}}</title-bar>
-        <!--图片展示块-->
-        <photo-display-normal-swiper class="box" swiperList="{{swiperList}}"></photo-display-normal-swiper>
-    </view>
+        <!--标题-->
+<title-bar color="blue">售主留言</title-bar>
+<view class="saler-message">{{goodsData.describe}}</view>
+        <!--图片展示-->
+<view wx:if="{{photoDisplayExit}}" class="animation-{{animation}} animation-reverse">
+    <!--        标题-->
+    <title-bar color="orange">{{goodsData.title}}</title-bar>
+    <!--图片展示块-->
+    <photo-display-normal-swiper class="box" swiperList="{{swiperList}}"></photo-display-normal-swiper>
+</view>
 
-    <!--标题-->
-    <title-bar color="orange">留言板块</title-bar>
-    <!--留言板块-->
-    <leave-message id="leave-message-box" bind:parentOneComment="parentOneComment"
-                   bind:parentSecondComment="parentSecondComment"
-                   bind:parentStartSecondComment="parentStartSecondComment"
-    ></leave-message>
-    <!--        底部评论组件-->
-    <!--遮罩，点击的时候让子组件收起emoji菜单-->
-    <view class="cf-bg" catchtap="tapBg" style="display:{{cfBg ? 'block' : 'none'}}"></view>
-    <!--<button bindtap="clearInput">父组件的clearInput</button>-->
-    <send-message-bar-with-emoji bind:cemojiCfBg="cemojiCfBg"
-                                 bind:parentButtonTap="parentButtonTap" id="send-message-bar"
-                                 bind:parentChangeBg="parentChangeBg" left-icon="favor"
-                                 bind:parentLeftIconPassed="parentLeftIconPassed" left-icon-changed="favorfill"
-                                 bind:parentHideLeftTips="parentHideLeftTips"
-                                 left-icon-changed-color="orange"
-    ></send-message-bar-with-emoji>
+        <!--标题-->
+<title-bar color="orange">留言板块</title-bar>
+        <!--留言板块-->
+<leave-message id="leave-message-box" bind:parentOneComment="parentOneComment"
+               bind:parentSecondComment="parentSecondComment"
+               bind:parentStartSecondComment="parentStartSecondComment"
+></leave-message>
+        <!--        底部评论组件-->
+        <!--遮罩，点击的时候让子组件收起emoji菜单-->
+<view class="cf-bg" catchtap="tapBg" style="display:{{cfBg ? 'block' : 'none'}}"></view>
+        <!--<button bindtap="clearInput">父组件的clearInput</button>-->
+<send-message-bar-with-emoji bind:cemojiCfBg="cemojiCfBg"
+                             bind:parentButtonTap="parentButtonTap" id="send-message-bar"
+                             bind:parentChangeBg="parentChangeBg" left-icon="favor"
+                             bind:parentLeftIconPassed="parentLeftIconPassed" left-icon-changed="favorfill"
+                             bind:parentHideLeftTips="parentHideLeftTips"
+                             left-icon-changed-color="orange"
+></send-message-bar-with-emoji>
 
-    <view id="bottom"></view>
-<!--</scroll-view>-->
+<view id="bottom"></view>
+        <!--</scroll-view>-->

@@ -1,4 +1,7 @@
 Component({
+    options: {
+        styleIsolation: 'isolated'
+    },
     properties: {
         userName: {
             type: String,
@@ -17,6 +20,20 @@ Component({
             value: 'https://ossweb-img.qq.com/images/lol/web201310/skin/big10004.jpg'
         }
     },
-    data: {},
-    methods: {}
+    data: {
+        hideButton: false
+    },
+    methods: {
+        buttonTap() {
+          this.triggerEvent('parentChatButtonTap',{});
+        },
+
+        //隐藏按钮
+        hideButton(){
+            console.log("子： 隐藏按钮");
+            this.setData({
+                hideButton: true
+            });
+        }
+    }
 });

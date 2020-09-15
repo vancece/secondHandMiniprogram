@@ -215,7 +215,7 @@
 					"id": 20,
 					"name": "detail",
 					"pathName": "pages/detail/detail",
-					"query": "_id= 65825b355f411d0b001af80136bec092",
+					"query": "_id=33416b755f5e325a01b1fa1924b2ab54",
 					"scene": null
 				},
 				{
@@ -243,6 +243,7 @@
 					"id": -1,
 					"name": "pages/user/user-new-comment/user-new-comment",
 					"pathName": "pages/user/user-new-comment/user-new-comment",
+					"query": "",
 					"scene": null
 				}
 			]

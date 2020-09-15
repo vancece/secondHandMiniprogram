@@ -30,6 +30,7 @@ Page({
         windowHeight: 0,
     },
     onLoad(option)  {
+        let that = this;
         this.initEverThing(option).then(() => {
             let tempTime = app.globalData.userData.lastLoginTime;
             tempTime = tempTime.substring(0, app.globalData.userData.lastLoginTime.length - 8);
@@ -44,6 +45,12 @@ Page({
                 swiperList: this.data.swiperList,
                 processedLastLoginTime: this.data.processedLastLoginTime
             });
+
+            //查看当前用户是否是售主，如果是的话，隐藏掉聊天信息按钮\
+            if(app.globalData.userData.openid === this.data.goodsData.ownerWxid) {
+                console.log("是售主，隐藏掉聊天按钮");
+                that.hideChatButton();
+            }
         })
 
     },
@@ -535,7 +542,7 @@ Page({
                 break;
             }
         }
-    }
+    },
     // // 获取容器高度，使页面滚动到容器底部
     // pageScrollToBottom: function() {
     //     var that = this;
@@ -549,4 +556,15 @@ Page({
     //         }
     //     }).exec();
     // },
+
+    //聊天按钮被点下时
+    parentChatButtonTap(){
+        console.log("父，按钮被点下");
+    },
+
+    //隐藏开启聊天按钮函数
+    hideChatButton() {
+        // console.log("隐藏按钮");
+        this.selectComponent('#top-message-bar').hideButton();
+    }
 })
