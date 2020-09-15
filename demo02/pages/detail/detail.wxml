@@ -13,9 +13,9 @@
 <modal-loading id="modal-loading"></modal-loading>
 
         <!--用户顶部信息栏-->
-<user-top-message-bar user-name="vance" student-identifying="{{userData.identified}}"
+<user-top-message-bar user-name="{{ownerUserData.username}}" student-identifying="{{ownerUserData.identified}}"
                       bottom-message="最后登录时间 {{processedLastLoginTime}}"
-                      user-head-image-url="{{userData.imageUrl}}"
+                      user-head-image-url="{{ownerUserData.imageUrl}}"
                       bind:parentChatButtonTap="parentChatButtonTap"
                       id="top-message-bar"
 ></user-top-message-bar>
