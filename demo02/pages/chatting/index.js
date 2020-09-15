@@ -4,12 +4,24 @@
  * @Author: Ghost
  * @Date: 2020-08-15 12:43:55
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-14 15:11:11
+ * @LastEditTime: 2020-09-15 22:06:05
  */
+const app = getApp();
 Page({
   data: {
     cfBg: false,
-    InputBottom: 0
+    InputBottom: 0,
+    goodsData:{},
+    goodsOwner:{},
+    message:{
+        sender:null,
+        receiver:null,
+        message:"",
+        time:null,
+        isRead:false,
+        senderDel:false,
+        receiverDel:false
+    }
   },
   // InputFocus(e) {
   //   this.setData({
@@ -23,28 +35,72 @@ Page({
   // }
 
   onLoad: function (options) {
-    const db = wx.cloud.database()
-    const watcher = db.collection('goods')
-  
-    // 筛选语句
-    // .where({
-    //     // 填入当前用户 openid，或如果使用了安全规则，则 {openid} 即代表当前用户 openid
-    //     _openid: '{openid}'
-    // })
-    // 发起监听
-    .watch({
-        onChange: function(snapshot) {
-        console.log('snapshot', snapshot)
-        },
-        onError: function(err) {
-        console.error('the watch closed because of error', err)
-        }
+    console.log(JSON.parse(options.goodsData));
+    let tmp=JSON.parse(options.goodsData)
+    //获取对应商品的用户信息
+    this.setData({
+        goodsData:JSON.parse(options.goodsData),
+        goodsOwner:tmp.ownerWxid
     })
 },
 
    //父组件处理子组件按钮点击函数
    parentButtonTap: function (e) {
     console.log("父：组件收到按下按钮信息" + e.detail.message);
+
+    //按下发送按钮首先要判断本地存储是否已经存在该对象，如果有就push，没有就创建一个再push
+    //用一个flag标记是否存在 0不存在
+    let flag=0;
+    for(var i=0;i<app.globalData.chatting.length;i++)
+    {
+        if(app.globalData.chatting[i].openid==this.data.goodsData.ownerWxid)
+        {
+            flag=1;
+            break;
+        }
+    }
+    if(flag==0){
+        //不存在就创建该对象
+        let tmp={
+            openid:this.data.goodsData.ownerWxid,
+            chat:[]
+        }
+        app.globalData.chatting.push(tmp);
+    }
+    //把要发送的信息push到对应的chatting对象的聊天记录数组里面以及上传到数据库
+    let that=this;
+    this.setData({
+        ["message.sender"]:app.globalData.userData.openid,
+        ["message.receiver"]:that.data.goodsData.ownerWxid,
+        ["message.message"]:e.detail.message,
+        ["message.time"]:new Date().toLocaleString()
+    })
+    console.log(this.data.message);
+
+    //把要发送的消息放进全局的聊天变量中
+    for(var i=0;i<app.globalData.chatting.length;i++)
+    {
+        if(app.globalData.chatting[i].openid==this.data.goodsData.ownerWxid)
+        {
+            app.globalData.chatting[i].chat.push(this.data.message)
+            break;
+        }
+    }
+    console.log(app.globalData.chatting);
+
+    //上传到数据库
+    wx.cloud.callFunction({
+        // 需调用的云函数名
+        name: 'sendMessage',
+        // 传给云函数的参数
+        data: {
+            message:this.data.message
+        },
+        // 成功回调
+        complete: console.log
+      })
+
+
     //如果消息为空，设置聚焦
     if(!e.detail.message) {
         this.parentFocusInput();
@@ -97,6 +153,9 @@ parentFocusInput: function () {
     this.selectComponent("#send-message-bar").setFocus();
 },
 
-
+show(){
+    const app = getApp();
+    console.log(app.globalData.chatting);
+}
 
 })

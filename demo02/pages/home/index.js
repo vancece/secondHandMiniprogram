@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-14 14:54:17
+ * @LastEditTime: 2020-09-15 13:35:26
  */
 // pages/home/index.js
 Page({
@@ -181,7 +181,7 @@ Page({
     // * @LastChangeTime: 16:21
     // * @Declaration: 用户点击顶部导航分类栏的触发函数，由子组件nav-bar触发
     tap: function (e) {
-      console.log(e);
+      //console.log(e);
       var target = e.detail.target;
       // this.setData({
       //   ["showData.target"]:target
@@ -211,7 +211,7 @@ Page({
         }
       }
 
-      console.log(this.data.showData);
+      //console.log(this.data.showData);
 
 
       
@@ -325,8 +325,8 @@ Page({
       break; 
     }
 
-    console.log(type);
-    console.log(this.data.showData.count);
+    //console.log(type);
+    //console.log(this.data.showData.count);
 
     wx.cloud.callFunction({
       name: 'recommend',
@@ -361,8 +361,8 @@ Page({
       this.setData({
         [tmp]:good
       })
-      console.log(this.data.goods1);
-      console.log(this.data.goods2);
+     // console.log(this.data.goods1);
+      //console.log(this.data.goods2);
       //console.log(this.data.menus);
        // 赋值渲染
      var target =this.data.showData.target;

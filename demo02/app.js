@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-22 15:46:37
+ * @LastEditTime: 2020-09-16 00:22:31
  */
 //app.js
 App({
@@ -16,6 +16,15 @@ App({
         });
         this.globalData.userDataInitFinished = false;
         //0.缓存测试
+
+        //如果第一次进来，创建一个聊天记录的数组
+        var value = wx.getStorageSync('chatting')
+        if(!value){
+            wx.setStorageSync('chatting', [])
+        }
+        //初始化全局变量chatting
+        let tmp =  wx.getStorageSync('chatting');
+        this.globalData.chatting=tmp;
 
 // * @FileName: app
 // * @FilePath: I:\WeiXin\ershougou\demo02\app.js
@@ -212,15 +221,90 @@ App({
             }
         })
 
+        const db = wx.cloud.database()
+        const watcher = db.collection('chat')
+        .where({
+          receiver: this.globalData.userData.openid // 填入当前用户 openid
+        })
+        .watch({
+          onChange: function(snapshot) {
+            console.log('snapshot', snapshot)
+            // console.log(snapshot.docChanges[0].doc);
+            if(snapshot.type != 'init'){
+                //查询到的数据插入到全局的chatting
+                let flag=0;//查询是否存在该对象
+                for(var i=0;i< that.globalData.chatting.length;i++)
+                {
+                    if(that.globalData.chatting[i].openid==snapshot.docChanges[0].doc.sender)
+                    {
+                        flag=1;
+                        break;
+                    }
+                }
+                if(flag==0){
+                    //不存在就创建该对象
+                    let tmp={
+                        openid:snapshot.docChanges[0].doc.sender,
+                        chat:[]
+                    }
+                    that.globalData.chatting.push(tmp);
+                }
+            
+                //把接收到的消息放进全局的聊天变量中
+                for(var i=0;i<that.globalData.chatting.length;i++)
+                {
+                    if(that.globalData.chatting[i].openid==snapshot.docChanges[0].doc.sender)
+                    {
+                        that.globalData.chatting[i].chat.push(snapshot.docChanges[0].doc)
+                        break;
+                    }
+                }
+             }
 
+          },
+          onError: function(err) {
+            console.error('the watch closed because of error', err)
+          }
+        })
+        
     },
+
+
+
     // 给子页面调用，升级页面数据
     updateUserData(obj) {
         this.globalData.userData = obj;
     },
+    // 给子页面调用，升级页面数据
+    updateChatting(obj) {
+        this.globalData.chatting = obj;
+    },
+
+    
+    isLogWatch:function(callBack){
+        var obj = this.globalData;
+        Object.defineProperty(obj,"chatting", {
+          configurable: true,
+          enumerable: true,
+          set: function (value) {
+            // value就是被新赋予的值，通过回调函数，把这值回调出去
+            console.log(value);
+            callBack(value);
+          },
+          get:function(){
+          // 可以在这里打印一些东西，然后在其他界面调用getApp().globalData.name的时候，这里就会执行。
+            return this._name
+          }
+        })
+      },
+    
+
     globalData: {
         userData: {},
-        userDataInitFinished: false
+        userDataInitFinished: false,
+        //全局变量的聊天记录
+        chatting:[],
+    
     },
     initData(res) {
         this.globalData.userData = res.data;

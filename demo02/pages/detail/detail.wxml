@@ -12,6 +12,13 @@
     <!--等待加载框-->
     <modal-loading id="modal-loading"></modal-loading>
 
+<!-- <navigator url="../../pages/chatting/index?userData={{userData}}" >
+    去到聊天
+</navigator> -->
+<button bindtap="showUser">点我展示用户信息</button>
+<button bindtap="toChat">点我跳转到聊天</button>
+
+
     <!--用户顶部信息栏-->
     <user-top-message-bar user-name="vance" student-identifying="{{userData.identified}}"
                           bottom-message="最后登录时间 {{processedLastLoginTime}}"

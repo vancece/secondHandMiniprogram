@@ -361,7 +361,7 @@ Page({
         //测试商品二
         // const targetId = '65825b355f5b4b0a0122df6d6ac2f4ac'
         const targetId = option._id;
-        // console.log("targetId");
+        //  console.log("targetId");
         // console.log(targetId);
         await wx.cloud.callFunction({
             name: 'getProcessedGoodsDataByDefaultGoodsId',
@@ -535,7 +535,7 @@ Page({
                 break;
             }
         }
-    }
+    },
     // // 获取容器高度，使页面滚动到容器底部
     // pageScrollToBottom: function() {
     //     var that = this;
@@ -549,4 +549,14 @@ Page({
     //         }
     //     }).exec();
     // },
+
+    showUser(){
+        console.log(this.data.goodsData);
+    },
+    toChat(){
+        let goodsData=JSON.stringify(this.data.goodsData);
+        wx.navigateTo({
+            url: '../../pages/chatting/index?goodsData='+goodsData
+        });
+    }
 })
