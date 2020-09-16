@@ -7,6 +7,7 @@
  * @LastEditTime: 2020-08-16 11:35:47
  */ -->
  <button bindtap="show">点击显示当前chatting</button>
+  <button bindtap="test">点击显示当前</button>
   
   <view class="cu-bar bg-white solid-bottom ">
     <view class="action">
@@ -31,8 +32,22 @@
       </view>
     </view>
   </view> -->
+
+
+  <text>
+    hello world
+  </text>
+    
   <view wx:for="{{chat}}">
     <view >
       {{item.openid}}
     </view>
   </view>
+
+  <!-- <view >
+     111+ {{chat}}
+    </view>
+
+  <view class="" hover-class="none" hover-stop-propagation="false">
+    nisshabi
+  </view> -->

@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-16 00:22:31
+ * @LastEditTime: 2020-09-16 23:17:39
  */
 //app.js
 App({
@@ -281,19 +281,53 @@ App({
     },
 
     
-    isLogWatch:function(callBack){
+    // setWatching: function (key,method) {
+    //     console.log('I am watching now '+key);
+    //     let obj = this.globalData;
+    //     //加个前缀生成隐藏变量，防止死循环发生
+    //     let ori = obj[key];   //obj[key]这个不能放在Object.defineProperty里
+
+    //     if (ori){    //处理已经声明的变量，绑定处理
+    //         method(ori);
+    //     }
+    //     Object.defineProperty(obj, key, {
+    //         configurable: true,
+    //         enumerable: true,
+    //         set: function (value) {
+    //             console.log('setting ' + key+'  value ');
+    //             this['___' + key] = value;
+    //             method(value);    //数据有变化的时候回调函数，实现同步功能
+    //         },
+    //         get: function () {
+    //             console.log('getting ' + key+'  value ');
+    //             if (typeof this['__' + key] == 'undefined'){
+    //                 if(ori){
+    //                     //这里读取数据的时候隐藏变量和 globalData设置不一样，所以要做同步处理
+    //                     this['__' + key] = ori;
+    //                     return ori;
+    //                 }else{
+    //                     return undefined;
+    //                 }
+    //             }else{
+    //                 return this['__' + key];
+    //             }
+    //         }
+    //     })
+    // },
+
+    watch:function(method){
         var obj = this.globalData;
         Object.defineProperty(obj,"chatting", {
           configurable: true,
           enumerable: true,
           set: function (value) {
-            // value就是被新赋予的值，通过回调函数，把这值回调出去
-            console.log(value);
-            callBack(value);
+            this.globalData._chatting = value;
+            console.log('是否会被执行2')
+            method(value);
           },
           get:function(){
           // 可以在这里打印一些东西，然后在其他界面调用getApp().globalData.name的时候，这里就会执行。
-            return this._name
+            return this._chatting
           }
         })
       },
@@ -304,6 +338,7 @@ App({
         userDataInitFinished: false,
         //全局变量的聊天记录
         chatting:[],
+        _chatting:[],
     
     },
     initData(res) {
