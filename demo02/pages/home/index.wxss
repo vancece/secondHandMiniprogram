@@ -1,4 +1,7 @@
 /* pages/home/index.wxss */
+page{
+	min-height: 1850rpx;
+}
 .tarbar{
 	height: 60px;
 	position: relative;

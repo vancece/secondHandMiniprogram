@@ -245,6 +245,12 @@
 					"pathName": "pages/user/user-new-comment/user-new-comment",
 					"query": "",
 					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "足迹",
+					"pathName": "pages/footprint/footprint",
+					"scene": null
 				}
 			]
 		}

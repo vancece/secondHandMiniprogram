@@ -41,6 +41,8 @@
             <view class="good" wx:if="{{goods.length %2 !== 0}}" style="background: none"></view>
         </view>
 
+       
+
 
     </block>
 
@@ -55,3 +57,9 @@
     </view>
 </view>
 
+ <!-- <view >
+            <view class="good"  style="background: none"></view>
+            <view class="good"  style="background: none"></view>
+            <view class="good"  style="background: none"></view>
+            <view class="good"  style="background: none"></view>
+</view> -->

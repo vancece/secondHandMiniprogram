@@ -64,6 +64,14 @@ exports.main = async (event, context) => {
     console.log("当前时间", (Y + M + D + " " + h + m + s));
     // const unionid = cloud.getWXContext().UNIONID;
 
+    await db.collection('footPrint')
+        .add({
+            data: {
+                openid:wxContext.OPENID,
+                footPrints:[]
+            }
+        });
+
     var fallbackData = await db.collection('user')
         .add({
             data: {
@@ -91,7 +99,7 @@ exports.main = async (event, context) => {
                 province: "",
                 city: "",
                 zipCode: 0,
-                commentNotice: [],
+                commentNotice: []
             }
         });
             return {

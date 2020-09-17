@@ -31,6 +31,21 @@ Page({
         windowHeight: 0,
     },
     onLoad(option) {
+        //console.log(option);//option是该商品的id
+        //把该商品加入我的足迹
+        wx.cloud.callFunction({
+            // 需调用的云函数名
+            name: 'addFootPrint',
+            // 传给云函数的参数
+            data: {
+              goodsId: option,
+            },
+            // 成功回调
+            complete: console.log
+          })
+
+
+        //原本存在的
         let that = this;
         this.initEverThing(option).then(() => {
             let tempTime = app.globalData.userData.lastLoginTime;
@@ -47,6 +62,7 @@ Page({
                 processedLastLoginTime: this.data.processedLastLoginTime
             });
 
+           
             //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
             //查看当前用户是否是售主，如果是的话，隐藏掉聊天信息按钮\
             // if(app.globalData.userData.openid === this.data.goodsData.ownerWxid) {
@@ -54,6 +70,7 @@ Page({
             //     that.hideChatButton();
             // }
         });
+        
     },
     onReady() {
         // var height = wx.getSystemInfoSync().windowHeight;
