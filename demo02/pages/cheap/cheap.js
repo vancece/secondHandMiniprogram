@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-21 15:23:16
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-18 13:24:11
+ * @LastEditTime: 2020-09-19 01:16:20
  */
 // pages/cheap/cheap.js
 Page({
@@ -24,7 +24,7 @@ Page({
     wx.cloud.callFunction({
       name: 'getCheapGoods',
       data:{
-        count:(this.data.cheapGoods.length/10)+1
+        count:(this.data.cheapGoods.length/10)
       }
     }).then((res)=>{
       that.setData({
@@ -34,6 +34,7 @@ Page({
     })
   },
 
+  
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
@@ -73,7 +74,31 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom: function () {
-
+    console.log("触底了");
+    let that = this
+    wx.cloud.callFunction({
+      name: 'getCheapGoods',
+      data:{
+        count:(this.data.cheapGoods.length/10)
+      }
+    }).then((res)=>{
+      // let tmp=that.data.cheapGoods.push(res.result.data)
+      // console.log(tmp);
+      // that.setData({
+      //   cheapGoods:that.data.cheapGoods.push(res.result.data)
+      // })
+   
+      let tmp=res.result.data
+      for(var i=0;i<tmp.length;i++)
+      {
+        this.data.cheapGoods.push(tmp[i])
+      }
+      this.setData({
+        cheapGoods: this.data.cheapGoods
+      })
+      console.log(this.data.cheapGoods);
+      console.log(res.result.data);
+    })
   },
 
   /**
