@@ -1,2 +1,30 @@
 <!--pages/cheap/cheap.wxml-->
-<text>pages/cheap/cheap.wxml</text>
+<view class="cu-card dynamic {{isCard?'no-card':''}}"  wx:for="{{cheapGoods}}" data-target-goods-id="{{item._id}}" bindtap="navigatorToDetail">
+  <view class="cu-item shadow">
+    <view class="cu-list menu-avatar">
+      <view class="cu-item">
+        <!-- <view class="cu-avatar round lg" style="background-image:url({{item.picturesUrl[0]}});"></view> -->
+        <image class="cu-avatar round lg" src="{{item.picturesUrl[0]}}" ></image>
+        <view class="content flex-sub">
+          <view>{{item.title}}</view>
+          <view class="text-gray text-sm flex justify-between">
+           {{item.publishTime}}
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="text-content">
+     {{item.describe}}
+    </view>
+    <view class="grid flex-sub padding-lr {{isCard?'col-3 grid-square':'col-1'}}">
+      <!-- <view class="bg-img {{isCard?'':'only-img'}}" style="background-image:url({{item.picturesUrl[0]}});" wx:for="{{isCard?9:1}}" wx:key="{{index}}">
+      </view> -->
+      <image src="{{item.picturesUrl[0]}}" ></image>
+    </view>
+    <view class="text-gray text-sm text-right padding">
+      <text class="cuIcon-attentionfill margin-lr-xs"></text> {{item.view}}
+      <text class="cuIcon-messagefill margin-lr-xs"></text> {{item.comment.length}}
+    </view>
+  </view>
+</view>
+

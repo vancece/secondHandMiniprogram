@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-09-17 13:28:59
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-17 14:05:30
+ * @LastEditTime: 2020-09-19 00:24:07
  */
 // 云函数入口文件
 const cloud = require('wx-server-sdk')

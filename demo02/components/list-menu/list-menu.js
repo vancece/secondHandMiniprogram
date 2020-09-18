@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-21 15:24:59
+ * @LastEditTime: 2020-09-18 13:48:05
  */
 const app = getApp();
 Page({
@@ -79,7 +79,7 @@ Page({
     switch(e.currentTarget.dataset.id)
     {
       case 0:{
-        wx.reLaunch({
+        wx.navigateTo({
           url: '../../pages/release/index'
         });
         break;
@@ -97,19 +97,19 @@ Page({
         break;
       }
       case 3:{
-        wx.reLaunch({
+        wx.navigateTo({
           url: '../../pages/hire/hire'
         });
         break;
       }
       case 4:{
-        wx.reLaunch({
+        wx.navigateTo({
           url: '../../pages/rank/rank'
         });
         break;
       }
       case 5:{
-        wx.reLaunch({
+        wx.navigateTo({
           url: '../../pages/cheap/cheap'
         });
         break;

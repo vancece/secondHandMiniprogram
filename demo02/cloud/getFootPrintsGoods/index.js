@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-09-17 14:10:25
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-17 14:16:34
+ * @LastEditTime: 2020-09-19 00:40:42
  */
 // 云函数入口文件
 const cloud = require('wx-server-sdk')
@@ -16,11 +16,23 @@ const _ = db.command;
 exports.main = async (event, context) => {
   const wxContext = cloud.getWXContext()
 
-  return await db.collection('goods')
-  .where({
-    _id: _.in(event.goodsId)
-  })
-  .get()
+  // return await db.collection('goods')
+  // .where({
+  //   _id: _.in(event.goodsId)
+  // })
+  // .get()
+
+  var total=[]
+  for(var i=0;i<event.goodsId.length;i++)
+  {
+    let tmp = await db.collection('goods')
+    .where({
+      _id: event.goodsId[i]
+    })
+    .get()
+    total.push(tmp.data[0])
+  }
+  return total;
 
   // return {
   //   event,

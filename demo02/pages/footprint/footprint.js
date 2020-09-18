@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-21 21:28:14
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-17 14:34:46
+ * @LastEditTime: 2020-09-19 00:38:08
  */
 // pages/footprint/footprint.js
 const app = getApp();
@@ -38,13 +38,25 @@ Page({
           goodsId:that.data.footPrintsID
         }
       }).then((res)=>{
-        // console.log(res);
+         console.log(res);
+        //let res1=res.result.data.reverse();
         this.setData({
-          footPrintsGoods:res.result.data
+           footPrintsGoods:res.result.reverse()
+          //footPrintsGoods:res1
         })
         console.log(that.data.footPrintsGoods);
       })
     })
+
+    // wx.cloud.callFunction({
+    //   name: 'getFootPrintsGoods',
+    // }).then((res)=>{
+    //   that.setData({
+    //     footPrintsGoods:res.result.data.reverse()
+    //   })
+    //   console.log(this.data.footPrintsGoods);
+    //   //获取具体商品
+    // })
 
 
   },
