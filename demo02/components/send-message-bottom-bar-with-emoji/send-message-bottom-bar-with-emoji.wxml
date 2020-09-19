@@ -36,7 +36,7 @@
             <block wx:for="{{emojis}}" wx:for-item="e" wx:key="fuck">
                 <view class="emoji-cell">
                     <image class="touch-active" catchtap="emojiChoose"
-                           src="http://soupu.oss-cn-shanghai.aliyuncs.com/emoji/{{e.emoji}}.png" data-emoji="{{e.char}}"
+                           src="/static/emoji_23/{{e.emoji}}.png" data-emoji="{{e.char}}"
                            data-oxf="{{e.emoji}}"></image>
                 </view>
             </block>

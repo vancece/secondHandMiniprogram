@@ -1,0 +1,3 @@
+<!--pages/test/cloud-function-test/index.wxml-->
+<text>pages/test/cloud-function-test/index.wxml</text>
+<button>点击运行云函数</button>
