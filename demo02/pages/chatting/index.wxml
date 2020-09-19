@@ -9,7 +9,7 @@
 
 <button bindtap="show">点击显示当前chatting</button>
 
-<view wx:for="{{app.globalData.chatting}}"><!--外层循环-->
+<view wx:for="{{chat}}"><!--外层循环-->
   <view wx:if="{{item.openid==goodsOwner}}">
     <view wx:for="{{item.chat}}" wx:for-item="item1"><!--内层循环-->
       <view class="cu-chat">

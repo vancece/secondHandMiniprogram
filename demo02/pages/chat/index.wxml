@@ -15,7 +15,7 @@
     </view>
   </view>
   <!-- <view class="cu-list menu-avatar">
-    <view class="cu-item {{modalName=='move-box-'+ index?'move-cur':''}}" wx:for="{{app.globalData.chatting}}" wx:key bindtouchstart="ListTouchStart" bindtouchmove="ListTouchMove" bindtouchend="ListTouchEnd" data-target="move-box-{{index}}">
+    <view class="cu-item {{modalName=='move-box-'+ index?'move-cur':''}}" wx:for="{{chat}}" wx:key bindtouchstart="ListTouchStart" bindtouchmove="ListTouchMove" bindtouchend="ListTouchEnd" data-target="move-box-{{index}}">
       <view class="cu-avatar round lg" style="background-image:url(https://ossweb-img.qq.com/images/lol/web201310/skin/big2100{{index+1}}.jpg);"></view>
       <view class="content">
         <view class="text-grey">{{item.openid}}</view>
@@ -32,22 +32,27 @@
       </view>
     </view>
   </view> -->
+  
 
-
-  <text>
-    hello world
-  </text>
-    
-  <view wx:for="{{chat}}">
-    <view >
-      {{item.openid}}
+<view class="cu-list menu-avatar">
+    <view class="cu-item {{modalName=='move-box-'+ index?'move-cur':''}}" wx:for="{{chat}}" wx:key bindtouchstart="ListTouchStart" bindtouchmove="ListTouchMove" bindtouchend="ListTouchEnd" data-target="move-box-{{index}}" bindtap="navigateTo" data-set="{{item.openid}}" wx:if="{{item.openid != app.globalData.userData.openid}}">
+      <!-- <navigator class="" target="" url="../../pages/chatting/index?goodsData={{item.openid}}"> -->
+      <!-- <view wx:if="{{item.openid!= app.globalData.userData.openid}}"> -->
+        <view class="cu-avatar round lg" style="background-image:url({{item.chat[0].senderImg}});"></view>
+        <view class="content">
+          <view class="text-grey">{{item.chat[0].senderName}}</view>
+          <view class="text-gray text-sm">
+            <text class=" text-red"></text> {{item.chat[item.chat.length-1].message}}</view>
+        </view>
+        <view class="action">
+          <view class="text-grey text-xs">{{item.chat[item.chat.length-1].time}}</view>
+          <view class="cu-tag round bg-grey sm">5</view>
+        </view>
+        <view class="move">
+          <view class="bg-grey">置顶</view>
+          <view class="bg-red">删除</view>
+        </view>
+        <!-- </navigator> -->
+       <!-- </view> -->
     </view>
   </view>
-
-  <!-- <view >
-     111+ {{chat}}
-    </view>
-
-  <view class="" hover-class="none" hover-stop-propagation="false">
-    nisshabi
-  </view> -->

@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 11:55:02
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-16 23:19:17
+ * @LastEditTime: 2020-09-20 00:34:14
  */
 // pages/chat/index.js
 const app = getApp();
@@ -16,6 +16,7 @@ Page({
   data: {
     chat:[],
     temp: 1,
+    close:null
   },
 
   // observers: {
@@ -32,43 +33,142 @@ Page({
    * 生命周期函数--监听页面加载
    */
    onLoad: function (options) {
+    //  //先获取全局变量的值
+    // this.setData({
+    //   chat:JSON.parse(JSON.stringify(app.globalData.chatting))
+    // })
+    // console.log(app.globalData.chatting);
+    // console.log(this.data.chat);
+
+    // let that=this;
+    // //在本页面监听
+    // const db = wx.cloud.database()
+    // const watcher = db.collection('chat')
+    // .where({
+    //   receiver: app.globalData.userData.openid // 填入当前用户 openid
+    // })
+    // .watch({
+    //   onChange: function(snapshot) {
+    //     console.log('snapshot', snapshot)
+    //     // console.log(snapshot.docChanges[0].doc);
+    //     if(snapshot.type != 'init'){
+    //         //查询到的数据插入到全局的chatting
+    //         let flag=0;//查询是否存在该对象
+    //         for(var i=0;i< that.data.chat.length;i++)
+    //         {
+    //             if(that.data.chat[i].openid==snapshot.docChanges[0].doc.sender)
+    //             {
+    //                 flag=1;
+    //                 break;
+    //             }
+    //         }
+    //         if(flag==0){
+    //             //不存在就创建该对象
+    //             let tmp={
+    //                 openid:snapshot.docChanges[0].doc.sender,
+    //                 chat:[]
+    //             }
+                
+    //             that.setData({
+    //               chat:that.data.chat.push(tmp)
+    //             })
+    //         }
+        
+    //         //把接收到的消息放进全局的聊天变量中
+    //         for(var i=0;i<that.data.chat.length;i++)
+    //         {
+    //             if(that.data.chat[i].openid==snapshot.docChanges[0].doc.sender)
+    //             {
+    //               //that.data.chat[i].chat.push(snapshot.docChanges[0].doc)
+    //               that.setData({
+    //                 chat:that.data.chat[i].chat.push(snapshot.docChanges[0].doc)
+    //               })
+    //               break;
+    //             }
+    //         }
+    //      }
+
+    //   },
+    //   onError: function(err) {
+    //     console.error('the watch closed because of error', err)
+    //   }
+    // })
+  },
+ 
+  onShow(){
+ //先获取全局变量的值
     this.setData({
       chat:JSON.parse(JSON.stringify(app.globalData.chatting))
     })
+    console.log(app.globalData.chatting);
+    console.log(this.data.chat);
 
-    //app.setWatching('chatting', this.watchBack())
 
+    let that=this;
+    //在本页面监听
+    const db = wx.cloud.database()
+    const watcher = db.collection('chat')
+    .where({
+      receiver: app.globalData.userData.openid // 填入当前用户 openid
+    })
+    .watch({
+      onChange: function(snapshot) {
+        console.log('snapshot111', snapshot)
+        // console.log(snapshot.docChanges[0].doc);
+        if(snapshot.type != 'init'){
+            //查询到的数据插入到全局的chatting
+            let flag=0;//查询是否存在该对象
+            for(var i=0;i< that.data.chat.length;i++)
+            {
+                if(that.data.chat[i].openid==snapshot.docChanges[0].doc.sender)
+                {
+                    flag=1;
+                    break;
+                }
+            }
+            if(flag==0){
+                //不存在就创建该对象
+                let tmp={
+                    openid:snapshot.docChanges[0].doc.sender,
+                    chat:[]
+                }
+                that.data.chat.push(tmp)
+                that.setData({
+                  chat:that.data.chat
+                })
+            }
+        
+            //把接收到的消息放进全局的聊天变量中
+            for(var i=0;i<that.data.chat.length;i++)
+            {
+                if(that.data.chat[i].openid==snapshot.docChanges[0].doc.sender)
+                {
+                  that.data.chat[i].chat.push(snapshot.docChanges[0].doc)
+                  that.setData({
+                    chat:that.data.chat
+                  })
+                  break;
+                }
+            }
+         }
 
-    // let that = this;
-    //     app.setWatching('chatting', (v)=>{
-    //       console.log("1123132123321321");
-    //         that.setData({
-    //             chat: app.globalData.chatting,
-    //             temp: that.data.temp+1
-    //         });
-    //     });
+      },
+      onError: function(err) {
+        console.error('the watch closed because of error', err)
+      }
+    })
+    
 
-    let that = this;
-    getApp().watch(that.watchBack)
+    this.setData({
+      close:watcher
+    })
   },
 
-  watchBack: function (value){
-    console.log(22222);
-    console.log('this.chatting==' + value)
-       this.setData({
-      chat:value
-    });
-  },
 
-  //  watchBack: function (value) {  //这里的value 就是 app.js 中 watch 方法中的 set, 返回整个 globalData
-  //   console.log("lll");
-  //   this.setData({
-  //     chat:value,
-  //     chat1:[1,2,3]
-  //   });
-  //   console.log("kkk");
-  // },
- 
+  //隐藏页面时
+  onHide(){
+    this.data.close.close();
+  },
 
 
   // ListTouch触摸开始
@@ -108,9 +208,17 @@ Page({
 },
 
 test(){
-  let that =this
-  this.setData({
-    chat:that.data.chats
-  })
+  console.log(this.data.chat);
+},
+
+navigateTo(e){
+  //console.log(e.currentTarget.dataset.set);
+  let tmp={
+    ownerWxid:e.currentTarget.dataset.set
+  }
+  let goodsData=JSON.stringify(tmp);
+  wx.navigateTo({
+    url: '../../pages/chatting/index?goodsData='+goodsData
+});
 }
 })

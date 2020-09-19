@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 12:43:55
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-15 22:06:05
+ * @LastEditTime: 2020-09-20 01:15:21
  */
 const app = getApp();
 Page({
@@ -15,13 +15,17 @@ Page({
     goodsOwner:{},
     message:{
         sender:null,
+        senderName:null,
+        senderImg:null,
         receiver:null,
         message:"",
         time:null,
         isRead:false,
         senderDel:false,
         receiverDel:false
-    }
+    },
+    chat:[],
+    close:null
   },
   // InputFocus(e) {
   //   this.setData({
@@ -42,18 +46,97 @@ Page({
         goodsData:JSON.parse(options.goodsData),
         goodsOwner:tmp.ownerWxid
     })
+    //console.log(app.globalData.userData);
+    console.log(this.data.goodsOwner);
 },
+
+onShow(){
+    //先获取全局变量的值
+       this.setData({
+         chat:JSON.parse(JSON.stringify(app.globalData.chatting))
+       })
+       console.log(app.globalData.chatting);
+       console.log(this.data.chat);
+   
+   
+       let that=this;
+       //在本页面监听
+       const db = wx.cloud.database()
+       const watcher = db.collection('chat')
+       .where({
+         receiver: app.globalData.userData.openid // 填入当前用户 openid
+       })
+       .watch({
+         onChange: function(snapshot) {
+           console.log('snapshot111', snapshot)
+           // console.log(snapshot.docChanges[0].doc);
+           if(snapshot.type != 'init'){
+               //查询到的数据插入到全局的chatting
+               let flag=0;//查询是否存在该对象
+               for(var i=0;i< that.data.chat.length;i++)
+               {
+                   if(that.data.chat[i].openid==snapshot.docChanges[0].doc.sender)
+                   {
+                       flag=1;
+                       break;
+                   }
+               }
+               if(flag==0){
+                   //不存在就创建该对象
+                   let tmp={
+                       openid:snapshot.docChanges[0].doc.sender,
+                       chat:[]
+                   }
+                   that.data.chat.push(tmp)
+                   that.setData({
+                     chat:that.data.chat
+                   })
+               }
+           
+               //把接收到的消息放进全局的聊天变量中
+               for(var i=0;i<that.data.chat.length;i++)
+               {
+                   if(that.data.chat[i].openid==snapshot.docChanges[0].doc.sender)
+                   {
+                     that.data.chat[i].chat.push(snapshot.docChanges[0].doc)
+                     that.setData({
+                       chat:that.data.chat
+                     })
+                     break;
+                   }
+               }
+            }
+   
+         },
+         onError: function(err) {
+           console.error('the watch closed because of error', err)
+         }
+       })
+       
+   
+       this.setData({
+         close:watcher
+       })
+     },
+   
+   
+     //隐藏页面时
+     onHide(){
+       this.data.close.close();
+       app.globalData.chatting=this.data.chat
+     },
 
    //父组件处理子组件按钮点击函数
    parentButtonTap: function (e) {
     console.log("父：组件收到按下按钮信息" + e.detail.message);
+    console.log(app.globalData.chatting);
 
     //按下发送按钮首先要判断本地存储是否已经存在该对象，如果有就push，没有就创建一个再push
     //用一个flag标记是否存在 0不存在
     let flag=0;
     for(var i=0;i<app.globalData.chatting.length;i++)
     {
-        if(app.globalData.chatting[i].openid==this.data.goodsData.ownerWxid)
+        if(app.globalData.chatting[i].openid==this.data.goodsOwner)
         {
             flag=1;
             break;
@@ -62,7 +145,7 @@ Page({
     if(flag==0){
         //不存在就创建该对象
         let tmp={
-            openid:this.data.goodsData.ownerWxid,
+            openid:this.data.goodsOwner,
             chat:[]
         }
         app.globalData.chatting.push(tmp);
@@ -71,16 +154,18 @@ Page({
     let that=this;
     this.setData({
         ["message.sender"]:app.globalData.userData.openid,
-        ["message.receiver"]:that.data.goodsData.ownerWxid,
+        ["message.senderName"]:app.globalData.userData.username,
+        ["message.senderImg"]:app.globalData.userData.imageUrl,
+        ["message.receiver"]:that.data.goodsOwner,
         ["message.message"]:e.detail.message,
-        ["message.time"]:new Date().toLocaleString()
+        ["message.time"]:new Date().toLocaleString('chinese',{hour12:false})
     })
-    console.log(this.data.message);
+   // console.log(this.data.message);
 
     //把要发送的消息放进全局的聊天变量中
     for(var i=0;i<app.globalData.chatting.length;i++)
     {
-        if(app.globalData.chatting[i].openid==this.data.goodsData.ownerWxid)
+        if(app.globalData.chatting[i].openid==this.data.goodsOwner)
         {
             app.globalData.chatting[i].chat.push(this.data.message)
             break;
@@ -97,7 +182,7 @@ Page({
             message:this.data.message
         },
         // 成功回调
-        complete: console.log
+        //complete: console.log
       })
 
 
@@ -155,7 +240,9 @@ parentFocusInput: function () {
 
 show(){
     const app = getApp();
-    console.log(app.globalData.chatting);
+    //console.log(app.globalData.chatting);
+    //console.log(this.data.goodsOwner);
+    console.log(this.data.chat);
 }
 
 })
