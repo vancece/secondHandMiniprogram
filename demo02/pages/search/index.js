@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 18:17:39
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-24 17:17:52
+ * @LastEditTime: 2020-09-19 15:39:00
  */
 // pages/search/index.js
 Page({
@@ -85,5 +85,14 @@ Page({
     // }
     console.log(this.data.good);
     
+  },
+
+    //跳转到detail页面
+    navigatorToDetail(e) {
+      console.log("进行跳转");
+      console.log(e.currentTarget.dataset.targetGoodsId);
+      wx.navigateTo({
+          url: '/pages/detail/detail?_id=' + e.currentTarget.dataset.targetGoodsId
+      });
   }
 })

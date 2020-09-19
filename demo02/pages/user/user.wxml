@@ -122,7 +122,7 @@
             </button>
         </view>
 
-        <view class="cu-item {{menuArrow?'arrow':''}}">
+        <!-- <view class="cu-item {{menuArrow?'arrow':''}}">
             <view class="content">
                 <text class="cuIcon-btn text-green"></text>
                 <text class="text-grey">按钮</text>
@@ -133,6 +133,6 @@
                     上传
                 </button>
             </view>
-        </view>
+        </view> -->
     </view>
 </scroll-view>

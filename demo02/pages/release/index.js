@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-12 10:31:21
+ * @LastEditTime: 2020-09-19 10:02:20
  */
 const app = getApp();
 Page({
@@ -140,7 +140,7 @@ Page({
         //console.log(e);
         let purchasePrice = "goods.purchasePrice";
         this.setData({
-            [purchasePrice]: e.detail.value
+            [purchasePrice]: Number(e.detail.value)
         })
     },
 
@@ -149,7 +149,7 @@ Page({
         //console.log(e);
         let sellingPrice = "goods.sellingPrice";
         this.setData({
-            [sellingPrice]: e.detail.value
+            [sellingPrice]: Number(e.detail.value)
         })
     },
 

@@ -10,10 +10,10 @@
     <view class="cu-list menu-avatar comment solids-top">
       <view class="cu-item">
         <view class="content">
-          <view class="text-grey">Q:莫甘娜妹妹，你在帮他们给黑暗找借口吗?</view>
+          <view class="text-grey">Q:校园二手购平台是用来干什么的？</view>
           <view class="bg-grey padding-sm radius margin-top-sm  text-sm">
             <view class="flex">
-              <view class="flex-sub">A:妹妹，你在帮他们给黑暗找借口吗?妹妹，你在帮他们给黑暗找借口吗?妹妹，你在帮他们给黑暗找借口吗?</view>
+              <view class="flex-sub">A:校园二手购平台是为了方便同学们进行二手物品的交易而设立的一个平台，致力于为学生服务。</view>
             </view>
           </view>
           <view class="margin-top-sm flex justify-between">
@@ -22,10 +22,10 @@
       </view>
         <view class="cu-item">
         <view class="content">
-          <view class="text-grey">Q:莫甘娜妹妹，你在帮他们给黑暗找借口吗?</view>
+          <view class="text-grey">Q:我应该怎么购买看上的物品？</view>
           <view class="bg-grey padding-sm radius margin-top-sm  text-sm">
             <view class="flex">
-              <view class="flex-sub">A:妹妹，你在帮他们给黑暗找借口吗?妹妹，你在帮他们给黑暗找借口吗?妹妹，你在帮他们给黑暗找借口吗?</view>
+              <view class="flex-sub">A:可以通过商品详情的留言界面为售主留言，商量完毕之后即可进行线下交易。</view>
             </view>
           </view>
           <view class="margin-top-sm flex justify-between">
@@ -34,10 +34,10 @@
       </view>
       <view class="cu-item">
         <view class="content">
-          <view class="text-grey">Q:莫甘娜妹妹，你在帮他们给黑暗找借口吗?</view>
+          <view class="text-grey">Q:校园二手购平台的安全性如何？</view>
           <view class="bg-grey padding-sm radius margin-top-sm  text-sm">
             <view class="flex">
-              <view class="flex-sub">A:妹妹，你在帮他们给黑暗找借口吗?妹妹，你在帮他们给黑暗找借口吗?妹妹，你在帮他们给黑暗找借口吗?</view>
+              <view class="flex-sub">A:校园二手购平台的搭建只是为了方便同学们进行二手物品的交易，无任何赢利的目的，同学们在交易的时候要注意安全，谨防被骗。</view>
             </view>
           </view>
           <view class="margin-top-sm flex justify-between">
@@ -46,10 +46,10 @@
       </view>
       <view class="cu-item">
         <view class="content">
-          <view class="text-grey">Q:莫甘娜妹妹，你在帮他们给黑暗找借口吗?</view>
+          <view class="text-grey">Q:我有更加好的建议应该怎么反映？</view>
           <view class="bg-grey padding-sm radius margin-top-sm  text-sm">
             <view class="flex">
-              <view class="flex-sub">A:妹妹，你在帮他们给黑暗找借口吗?妹妹，你在帮他们给黑暗找借口吗?妹妹，你在帮他们给黑暗找借口吗?</view>
+              <view class="flex-sub">A:可以通过我们的联系客服按钮联系我们，大家一起共同进步！</view>
             </view>
           </view>
           <view class="margin-top-sm flex justify-between">

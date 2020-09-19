@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-20 18:42:32
  * @LastEditors: Ghost
- * @LastEditTime: 2020-08-22 12:14:26
+ * @LastEditTime: 2020-09-19 10:20:33
  */
 // 云函数入口文件
 const cloud = require('wx-server-sdk')
@@ -53,6 +53,7 @@ exports.main = async (event, context) => {
             view: 1,
             comment: [],
             timeStamp: Date.now(),
+            disparity: event.goods.purchasePrice-event.goods.sellingPrice//差价
         }
     })
 

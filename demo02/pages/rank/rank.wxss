@@ -1,1 +1,4 @@
 /* pages/rank/rank.wxss */
+.to-left{
+    left: -10%;
+}

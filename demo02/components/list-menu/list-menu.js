@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-18 13:48:05
+ * @LastEditTime: 2020-09-19 13:32:09
  */
 const app = getApp();
 Page({
@@ -23,7 +23,8 @@ Page({
       color: 'orange',
       badge: 0,
       name: '全部分类'
-    }, {
+    },
+     {
       id:2,
       icon: 'comment',
       color: 'yellow',
@@ -35,7 +36,8 @@ Page({
       color: 'olive',
       badge: 0,
       name: '超值租'
-    }, {
+    },
+     {
       id:4,
       icon: 'rank',
       color: 'cyan',
@@ -59,16 +61,6 @@ Page({
       color: 'mauve',
       badge: 0,
       name: '联系客服'
-    }, {
-      icon: 'commandfill',
-      color: 'purple',
-      badge: 0,
-      name: '问答'
-    }, {
-      icon: 'brandfill',
-      color: 'mauve',
-      badge: 0,
-      name: '版权'
     }],
     gridCol:4,
     skin: false

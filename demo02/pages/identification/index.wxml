@@ -6,21 +6,24 @@
  * @LastEditors: Ghont
  * @LastEditTime: 2020-08-16 11:36:43
  */ -->
-	
+  
+
+  <!-- 没有申请时 -->
+  <view class="outer" wx:if="{{status==null}}">
 	<view class="cu-form-group ">
 		<view class="title">本人姓名</view>
-		<input placeholder="请输入姓名"></input>
+		<input placeholder="请输入姓名" bindinput="nameDetail"></input>
 	</view>
 	<view class="cu-form-group">
 		<view class="title">身份证号</view>
-		<input placeholder="请输入身份证号码"></input>
+		<input placeholder="请输入身份证号码" bindinput="idcardDetail"></input>
     </view>
     
 
 
     <view class="cu-form-group">
 		<view class="title">学校名称</view>
-		<input placeholder="请输入学校名称"></input>
+		<input placeholder="请输入学校名称" bindinput="schoolNameDetail"></input>
     </view>
 
     
@@ -33,7 +36,6 @@
 		</picker>
     </view> -->
     
-
     <view class="cu-form-group">
 		<view class="title">学历</view>
 		<picker bindchange="PickerChange" value="{{choosePicker}}" range="{{picker}}">
@@ -88,5 +90,28 @@
 
     
     <view class="cu-bar btn-group btn">
-        <button class="cu-btn bg-green shadow-blur round lg">申请认证</button>
+        <button class="cu-btn bg-green shadow-blur round lg" bindtap="upload" disabled="{{!buttonActive}}">申请认证</button>
     </view>
+
+</view>
+
+
+<!-- 已经申请正在审核 -->
+<view class="" wx:if="{{status==false}}">
+  <view class="flex-sub text-center">
+      <view class="solid-bottom text-xsl padding">
+        <text class=" cuIcon-loading text-green"></text>
+      </view>
+      <view class="padding">您已经提交申请，请等待审核...</view>
+    </view>
+</view>
+
+<!-- 已认证 -->
+<view class="" wx:if="{{status==true}}">
+  <view class="flex-sub text-center">
+      <view class="solid-bottom text-xsl padding">
+        <text class=" cuIcon-roundcheckfill text-green"></text>
+      </view>
+      <view class="padding">您已经成功认证！</view>
+    </view>
+</view>

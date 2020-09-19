@@ -13,7 +13,7 @@
       <view class="cu-item">
         <!-- <view class="cu-avatar round lg" style="background-image:url({{item.picturesUrl[0]}});"></view> -->
         <image class="cu-avatar round lg" src="{{item.picturesUrl[0]}}" ></image>
-        <view class="content flex-sub">
+        <view class="content flex-sub to-left">
           <view>{{item.title}}</view>
           <view class="text-gray text-sm flex justify-between">
            {{item.publishTime}}

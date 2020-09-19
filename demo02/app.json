@@ -53,12 +53,6 @@
         "selectedIconPath": "static/icon32/tarBar/sort1Selected.png"
       },
       {
-        "pagePath": "pages/chat/index",
-        "text": "聊天",
-        "iconPath": "static/icon32/tarBar/sort1.png",
-        "selectedIconPath": "static/icon32/tarBar/sort1Selected.png"
-      },
-      {
         "pagePath": "pages/user/user",
         "text": "我的",
         "iconPath": "static/icon32/tarBar/user1.png",

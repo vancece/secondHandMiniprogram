@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-16 23:17:39
+ * @LastEditTime: 2020-09-19 16:00:06
  */
 //app.js
 App({
@@ -221,51 +221,52 @@ App({
             }
         })
 
-        const db = wx.cloud.database()
-        const watcher = db.collection('chat')
-        .where({
-          receiver: this.globalData.userData.openid // 填入当前用户 openid
-        })
-        .watch({
-          onChange: function(snapshot) {
-            console.log('snapshot', snapshot)
-            // console.log(snapshot.docChanges[0].doc);
-            if(snapshot.type != 'init'){
-                //查询到的数据插入到全局的chatting
-                let flag=0;//查询是否存在该对象
-                for(var i=0;i< that.globalData.chatting.length;i++)
-                {
-                    if(that.globalData.chatting[i].openid==snapshot.docChanges[0].doc.sender)
-                    {
-                        flag=1;
-                        break;
-                    }
-                }
-                if(flag==0){
-                    //不存在就创建该对象
-                    let tmp={
-                        openid:snapshot.docChanges[0].doc.sender,
-                        chat:[]
-                    }
-                    that.globalData.chatting.push(tmp);
-                }
+        // 监听聊天
+        // const db = wx.cloud.database()
+        // const watcher = db.collection('chat')
+        // .where({
+        //   receiver: this.globalData.userData.openid // 填入当前用户 openid
+        // })
+        // .watch({
+        //   onChange: function(snapshot) {
+        //     console.log('snapshot', snapshot)
+        //     // console.log(snapshot.docChanges[0].doc);
+        //     if(snapshot.type != 'init'){
+        //         //查询到的数据插入到全局的chatting
+        //         let flag=0;//查询是否存在该对象
+        //         for(var i=0;i< that.globalData.chatting.length;i++)
+        //         {
+        //             if(that.globalData.chatting[i].openid==snapshot.docChanges[0].doc.sender)
+        //             {
+        //                 flag=1;
+        //                 break;
+        //             }
+        //         }
+        //         if(flag==0){
+        //             //不存在就创建该对象
+        //             let tmp={
+        //                 openid:snapshot.docChanges[0].doc.sender,
+        //                 chat:[]
+        //             }
+        //             that.globalData.chatting.push(tmp);
+        //         }
             
-                //把接收到的消息放进全局的聊天变量中
-                for(var i=0;i<that.globalData.chatting.length;i++)
-                {
-                    if(that.globalData.chatting[i].openid==snapshot.docChanges[0].doc.sender)
-                    {
-                        that.globalData.chatting[i].chat.push(snapshot.docChanges[0].doc)
-                        break;
-                    }
-                }
-             }
+        //         //把接收到的消息放进全局的聊天变量中
+        //         for(var i=0;i<that.globalData.chatting.length;i++)
+        //         {
+        //             if(that.globalData.chatting[i].openid==snapshot.docChanges[0].doc.sender)
+        //             {
+        //                 that.globalData.chatting[i].chat.push(snapshot.docChanges[0].doc)
+        //                 break;
+        //             }
+        //         }
+        //      }
 
-          },
-          onError: function(err) {
-            console.error('the watch closed because of error', err)
-          }
-        })
+        //   },
+        //   onError: function(err) {
+        //     console.error('the watch closed because of error', err)
+        //   }
+        // })
         
     },
 
@@ -315,22 +316,22 @@ App({
     //     })
     // },
 
-    watch:function(method){
-        var obj = this.globalData;
-        Object.defineProperty(obj,"chatting", {
-          configurable: true,
-          enumerable: true,
-          set: function (value) {
-            this.globalData._chatting = value;
-            console.log('是否会被执行2')
-            method(value);
-          },
-          get:function(){
-          // 可以在这里打印一些东西，然后在其他界面调用getApp().globalData.name的时候，这里就会执行。
-            return this._chatting
-          }
-        })
-      },
+    // watch:function(method){
+    //     var obj = this.globalData;
+    //     Object.defineProperty(obj,"chatting", {
+    //       configurable: true,
+    //       enumerable: true,
+    //       set: function (value) {
+    //         this.globalData._chatting = value;
+    //         console.log('是否会被执行2')
+    //         method(value);
+    //       },
+    //       get:function(){
+    //       // 可以在这里打印一些东西，然后在其他界面调用getApp().globalData.name的时候，这里就会执行。
+    //         return this._chatting
+    //       }
+    //     })
+    //   },
     
 
     globalData: {

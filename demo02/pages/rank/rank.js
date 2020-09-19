@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-21 15:23:16
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-18 13:06:27
+ * @LastEditTime: 2020-09-19 16:01:50
  */
 // pages/rank/rank.js
 Page({
@@ -27,7 +27,7 @@ Page({
       that.setData({
         rankGoods:res.result.data
       })
-      console.log(this.data.rankGoods);
+      //console.log(this.data.rankGoods);
     })
   },
 

@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-09-18 13:10:46
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-18 13:37:20
+ * @LastEditTime: 2020-09-19 10:27:04
  */
 // 云函数入口文件
 const cloud = require('wx-server-sdk')
@@ -18,7 +18,7 @@ const MAX_LIMIT = 10
 exports.main = async (event, context) => {
   const wxContext = cloud.getWXContext()
   return await db.collection('goods')
-  .orderBy('purchasePrise-sellingPrise', 'desc')
+  .orderBy('disparity', 'desc')
   // 取按 orderBy 排序之后的前 10 个
   .skip(event.count * MAX_LIMIT).limit(MAX_LIMIT)
   .get()

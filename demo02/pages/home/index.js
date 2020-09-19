@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-16 00:30:50
+ * @LastEditTime: 2020-09-19 16:00:33
  */
 // pages/home/index.js
 Page({
@@ -272,7 +272,7 @@ Page({
 
     //触底加载下一页
     onReachBottom() {
-        console.log("触底了");
+        //console.log("触底了");
         //修改当前的次数
         var target = this.data.showData.target;
         for (var i = 0; i < this.data.menus.length; i++) {
@@ -364,8 +364,8 @@ Page({
                 break;
         }
 
-        console.log(type);
-        console.log(this.data.showData.count);
+        //console.log(type);
+        //console.log(this.data.showData.count);
 
         wx.cloud.callFunction({
             name: 'recommend',
@@ -399,8 +399,8 @@ Page({
                 this.setData({
                     [tmp]: good
                 })
-                console.log(this.data.goods1);
-                console.log(this.data.goods2);
+                //console.log(this.data.goods1);
+                //console.log(this.data.goods2);
                 //console.log(this.data.menus);
                 // 赋值渲染
                 var target = this.data.showData.target;

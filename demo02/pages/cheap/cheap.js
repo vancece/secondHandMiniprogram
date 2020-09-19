@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-21 15:23:16
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-19 01:16:20
+ * @LastEditTime: 2020-09-19 16:02:15
  */
 // pages/cheap/cheap.js
 Page({
@@ -30,7 +30,7 @@ Page({
       that.setData({
         cheapGoods:res.result.data
       })
-      console.log(this.data.cheapGoods);
+      //console.log(this.data.cheapGoods);
     })
   },
 
@@ -74,7 +74,7 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom: function () {
-    console.log("触底了");
+    //console.log("触底了");
     let that = this
     wx.cloud.callFunction({
       name: 'getCheapGoods',
@@ -96,8 +96,8 @@ Page({
       this.setData({
         cheapGoods: this.data.cheapGoods
       })
-      console.log(this.data.cheapGoods);
-      console.log(res.result.data);
+      //console.log(this.data.cheapGoods);
+      //console.log(res.result.data);
     })
   },
 
