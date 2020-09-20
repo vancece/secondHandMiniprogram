@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-20 00:52:13
+ * @LastEditTime: 2020-09-20 11:40:08
  */
 //app.js
 App({
@@ -17,14 +17,7 @@ App({
         this.globalData.userDataInitFinished = false;
         //0.缓存测试
 
-        //如果第一次进来，创建一个聊天记录的数组
-        var value = wx.getStorageSync('chatting')
-        if(!value){
-            wx.setStorageSync('chatting', [])
-        }
-        //初始化全局变量chatting
-        let tmp =  wx.getStorageSync('chatting');
-        this.globalData.chatting=tmp;
+       
 
 // * @FileName: app
 // * @FilePath: I:\WeiXin\ershougou\demo02\app.js
@@ -236,7 +229,7 @@ App({
                 let flag=0;//查询是否存在该对象
                 for(var i=0;i< that.globalData.chatting.length;i++)
                 {
-                    if(that.globalData.chatting[i].openid==snapshot.docChanges[0].doc.receiver)
+                    if(that.globalData.chatting[i].openid==snapshot.docChanges[0].doc.sender)
                     {
                         flag=1;
                         break;
@@ -245,7 +238,7 @@ App({
                 if(flag==0){
                     //不存在就创建该对象
                     let tmp={
-                        openid:snapshot.docChanges[0].doc.receiver,
+                        openid:snapshot.docChanges[0].doc.sender,
                         chat:[]
                     }
                     that.globalData.chatting.push(tmp);
@@ -254,7 +247,7 @@ App({
                 //把接收到的消息放进全局的聊天变量中
                 for(var i=0;i<that.globalData.chatting.length;i++)
                 {
-                    if(that.globalData.chatting[i].openid==snapshot.docChanges[0].doc.receiver)
+                    if(that.globalData.chatting[i].openid==snapshot.docChanges[0].doc.sender)
                     {
                         that.globalData.chatting[i].chat.push(snapshot.docChanges[0].doc)
                         break;
@@ -270,7 +263,19 @@ App({
         
     },
 
-
+    onShow(){
+        //如果第一次进来，创建一个聊天记录的数组
+        var value = wx.getStorageSync('chatting')
+        if(!value){
+            wx.setStorageSync('chatting', [])
+        }
+        //初始化全局变量chatting
+        let tmp =  wx.getStorageSync('chatting');
+        this.globalData.chatting=tmp;
+    },
+    onHide(){
+        wx.setStorageSync('chatting', this.globalData.chatting)
+    },
 
     // 给子页面调用，升级页面数据
     updateUserData(obj) {

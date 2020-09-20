@@ -6,8 +6,8 @@
  * @LastEditors: Ghont
  * @LastEditTime: 2020-08-16 11:35:47
  */ -->
- <button bindtap="show">点击显示当前chatting</button>
-  <button bindtap="test">点击显示当前</button>
+ <!-- <button bindtap="show">点击显示当前chatting</button>
+  <button bindtap="test">点击显示当前</button> -->
   
   <view class="cu-bar bg-white solid-bottom ">
     <view class="action">
@@ -46,7 +46,7 @@
         </view>
         <view class="action">
           <view class="text-grey text-xs">{{item.chat[item.chat.length-1].time}}</view>
-          <view class="cu-tag round bg-grey sm">5</view>
+          <view class="cu-tag round bg-grey sm"></view>
         </view>
         <view class="move">
           <view class="bg-grey">置顶</view>

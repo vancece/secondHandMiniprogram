@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 12:43:55
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-20 01:15:21
+ * @LastEditTime: 2020-09-20 11:30:04
  */
 const app = getApp();
 Page({
@@ -25,7 +25,8 @@ Page({
         receiverDel:false
     },
     chat:[],
-    close:null
+    close:null,
+    userData:{}
   },
   // InputFocus(e) {
   //   this.setData({
@@ -48,6 +49,9 @@ Page({
     })
     //console.log(app.globalData.userData);
     console.log(this.data.goodsOwner);
+    this.setData({
+        userData:app.globalData.userData
+    })
 },
 
 onShow(){
@@ -121,22 +125,24 @@ onShow(){
    
    
      //隐藏页面时
-     onHide(){
+     onUnload(){
        this.data.close.close();
-       app.globalData.chatting=this.data.chat
+       app.globalData.chatting=JSON.parse(JSON.stringify(this.data.chat))
+       console.log("触发onhide");
      },
 
    //父组件处理子组件按钮点击函数
    parentButtonTap: function (e) {
     console.log("父：组件收到按下按钮信息" + e.detail.message);
-    console.log(app.globalData.chatting);
+    //console.log(app.globalData.chatting);
+    let that = this
 
     //按下发送按钮首先要判断本地存储是否已经存在该对象，如果有就push，没有就创建一个再push
     //用一个flag标记是否存在 0不存在
     let flag=0;
-    for(var i=0;i<app.globalData.chatting.length;i++)
+    for(var i=0;i<that.data.chat.length;i++)
     {
-        if(app.globalData.chatting[i].openid==this.data.goodsOwner)
+        if(that.data.chat[i].openid==this.data.goodsOwner)
         {
             flag=1;
             break;
@@ -148,10 +154,14 @@ onShow(){
             openid:this.data.goodsOwner,
             chat:[]
         }
-        app.globalData.chatting.push(tmp);
+       // app.globalData.chatting.push(tmp);
+       that.data.chat.push(tmp)
+        this.setData({
+            chat:that.data.chat
+        })
     }
     //把要发送的信息push到对应的chatting对象的聊天记录数组里面以及上传到数据库
-    let that=this;
+    //let that=this;
     this.setData({
         ["message.sender"]:app.globalData.userData.openid,
         ["message.senderName"]:app.globalData.userData.username,
@@ -163,15 +173,18 @@ onShow(){
    // console.log(this.data.message);
 
     //把要发送的消息放进全局的聊天变量中
-    for(var i=0;i<app.globalData.chatting.length;i++)
+    for(var i=0;i<that.data.chat.length;i++)
     {
-        if(app.globalData.chatting[i].openid==this.data.goodsOwner)
+        if(that.data.chat[i].openid==this.data.goodsOwner)
         {
-            app.globalData.chatting[i].chat.push(this.data.message)
+            that.data.chat[i].chat.push(this.data.message)
+            that.setData({
+                chat:that.data.chat
+            })
             break;
         }
     }
-    console.log(app.globalData.chatting);
+    console.log(that.data.chat);
 
     //上传到数据库
     wx.cloud.callFunction({
