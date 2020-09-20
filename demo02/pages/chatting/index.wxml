@@ -7,25 +7,25 @@
  * @LastEditTime: 2020-08-16 11:36:00
  */ -->
 
-<button bindtap="show">点击显示当前chatting</button>
+<!-- <button bindtap="show">点击显示当前chatting</button> -->
 
-<view wx:for="{{app.globalData.chatting}}"><!--外层循环-->
+<view wx:for="{{chat}}"><!--外层循环-->
   <view wx:if="{{item.openid==goodsOwner}}">
     <view wx:for="{{item.chat}}" wx:for-item="item1"><!--内层循环-->
       <view class="cu-chat">
       <view class="chat">
-        <view class="cu-item self" wx:if="{{item1.sender==app.globalData.userData.openid}}">
+        <view class="cu-item self" wx:if="{{item1.sender==userData.openid}}">
           <view class="main">
             <view class="content bg-green shadow">
               <text>{{item1.message}}</text>
             </view>
           </view>
-          <view class="cu-avatar radius" style="background-image:url(https://ossweb-img.qq.com/images/lol/web201310/skin/big107000.jpg);"></view>
+          <view class="cu-avatar radius" style="background-image:url({{item1.senderImg}});"></view>
           <view class="date">{{item1.time}}</view>
         </view>
         
-        <view class="cu-item"  wx:if="{{item1.receiver==goodsOwner}}">
-          <view class="cu-avatar radius" style="background-image:url(https://ossweb-img.qq.com/images/lol/web201310/skin/big143004.jpg);"></view>
+        <view class="cu-item"  wx:if="{{item1.sender==goodsOwner}}">
+          <view class="cu-avatar radius" style="background-image:url({{item1.senderImg}});"></view>
           <view class="main">
             <view class="content shadow">
               <text>{{item1.message}}</text>

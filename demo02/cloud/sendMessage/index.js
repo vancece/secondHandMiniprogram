@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-09-15 13:40:21
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-15 14:05:12
+ * @LastEditTime: 2020-09-19 19:59:11
  */
 // 云函数入口文件
 const cloud = require('wx-server-sdk')
@@ -18,6 +18,8 @@ exports.main = async (event, context) => {
   return await db.collection('chat').add({
     data: {
         sender: event.message.sender,
+        senderName:event.message.senderName,
+        senderImg:event.message.senderImg, 
         receiver:event.message.receiver,
         message:event.message.message,
         time:event.message.time,
