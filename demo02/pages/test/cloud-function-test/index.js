@@ -6,14 +6,21 @@ Page({
      * 页面的初始数据
      */
     data: {
-      functionName: ''
+      functionName: 'test'
     },
 
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
-
+        console.log("进行函数的调用");
+        wx.cloud.callFunction({
+            name: this.data.functionName,
+            data: {}
+        }).then((res) => {
+            console.log("结果是");
+            console.log(res);
+        });
     },
 
     /**

@@ -250,6 +250,14 @@
 					"id": -1,
 					"name": "足迹",
 					"pathName": "pages/footprint/footprint",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "云函数测试",
+					"pathName": "pages/test/cloud-function-test/index",
+					"query": "",
 					"scene": null
 				}
 			]
