@@ -16,3 +16,7 @@
 #### 如何clone
 
 ###### 通过git clone https://github.com/52Hertzlyl/ershougou.git
+
+#### 架构图
+
+![Image text](https://github.com/52Hertzlyl/ershougou/blob/master/%E6%9E%B6%E6%9E%84%E5%9B%BE.png)
