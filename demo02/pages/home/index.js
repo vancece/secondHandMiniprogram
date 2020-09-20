@@ -129,7 +129,13 @@ Page({
         })
 
         //推荐的物品每一分类都先筛选一次，那样第一次点击就不会跳到顶部
+        // let that = this
+        let tmp = "menus[0].count"
         this.search()
+        this.setData({
+           [tmp]:2
+        })
+        console.log(this.data.menus)
     },
 
     /**

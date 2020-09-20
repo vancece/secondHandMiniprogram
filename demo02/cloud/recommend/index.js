@@ -16,7 +16,8 @@ const db = cloud.database()
 // 云函数入口函数
 exports.main = async (event, context) => {
   return await db.collection('goods').where({
-    sort: event.type
+    sort: event.type,
+    status:1
   })
   .skip((event.count-1)*10).limit(10)
   .get({

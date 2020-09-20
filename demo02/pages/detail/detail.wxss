@@ -49,3 +49,18 @@ page{
     font-size: 30rpx;
     margin-bottom: 10rpx;
 }
+.describe-box {
+    margin-bottom: 10rpx;
+    background-color: white;
+}
+
+.describe {
+    color: #454545;
+    padding: 20rpx 60rpx;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+

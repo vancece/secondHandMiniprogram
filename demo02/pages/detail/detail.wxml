@@ -26,6 +26,13 @@
                       bind:parentChatButtonTap="parentChatButtonTap"
                       id="top-message-bar"
 ></user-top-message-bar>
+<title-bar color="green">商品属性</title-bar>
+<view class="describe-box">
+    <text class="describe">类别：{{goodsData.sort}}</text>
+    <text class="describe color-red">购买价格：{{goodsData.sort}}</text>
+    <text class="describe color-red">售出价格：{{goodsData.purchasePrice}} ￥</text>
+   <text class="describe color-red"> 售出价格：{{goodsData.sellingPrice}} ￥</text>
+</view>
 
         <!--标题-->
 <title-bar color="blue">售主留言</title-bar>

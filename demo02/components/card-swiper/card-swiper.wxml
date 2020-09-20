@@ -1,7 +1,7 @@
 <swiper class="card-swiper" circular="true" autoplay="true" interval="5000" duration="500" bindchange="cardSwiper">
   <swiper-item wx:for="{{recommendGoodsData}}" wx:key="swiper" class="{{cardCur==index?'cur':''}}" data-gid="{{item._id}}" bindtap="navigateTo">
     <view class="swiper-item">
-      <image src="{{item.picturesUrl}}" mode="aspectFill"></image>
+      <image src="{{item.picturesUrl[0]}}" mode="aspectFill"></image>
     </view>
   </swiper-item>
 </swiper>

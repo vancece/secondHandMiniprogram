@@ -43,8 +43,18 @@ Page({
       }).then((res)=>{
          console.log(res);
         //let res1=res.result.data.reverse();
+
+        let tmp=[];
+        for(var i=0;i<res.result.length;i++)
+        {
+          if(res.result[i]!=null)
+          {
+            tmp.push(res.result[i])
+          }
+        }
+
         this.setData({
-           footPrintsGoods:res.result.reverse()
+           footPrintsGoods:tmp.reverse()
           //footPrintsGoods:res1
         })
         console.log(that.data.footPrintsGoods);
