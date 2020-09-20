@@ -106,5 +106,13 @@ Page({
    */
   onShareAppMessage: function () {
 
-  }
+  },
+      //跳转到detail页面
+      navigatorToDetail(e) {
+        console.log("进行跳转");
+        console.log(e.currentTarget.dataset.targetGoodsId);
+        wx.navigateTo({
+            url: '/pages/detail/detail?_id=' + e.currentTarget.dataset.targetGoodsId
+        });
+    },
 })

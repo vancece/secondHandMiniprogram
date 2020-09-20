@@ -8,3 +8,6 @@
 .detail-input{
     margin-top: -5rpx;
 }
+.bg-white {
+    background-color: white!important;
+}

@@ -32,7 +32,7 @@
 <!--            <view class="cu-tag round bg-grey sm">1</view>-->
         </view>
         <view class="move">
-            <view class="bg-grey" bindtap="navigateTo" data-id="{{item.id}}" data-target-index="{{index}}">查看</view>
+            <view class="bg-grey" bindtap="navigateTo" data-src="{{item.jumpToScr}}" data-target-index="{{index}}">查看</view>
             <view class="bg-red" data-id="{{item.id}}" data-target-index="{{index}}" bindtap="deleteNewCommentNotice">删除</view>
         </view>
     </view>

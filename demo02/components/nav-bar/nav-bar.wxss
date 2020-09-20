@@ -1,3 +1,6 @@
 .text-select {
     color: #c355f5!important;
 }
+scroll-view  {
+    background-color: white!important;
+}
