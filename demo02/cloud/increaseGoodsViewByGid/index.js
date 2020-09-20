@@ -27,6 +27,8 @@ exports.main = async (event, context) => {
         ++view;
 
         let hot = goodsData.hot + view;
+        console.log("hot");
+        console.log(hot);
         // console.log("当前访问量");
         // console.log(view);
         //2.更新数据

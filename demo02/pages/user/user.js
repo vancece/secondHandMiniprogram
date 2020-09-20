@@ -28,6 +28,9 @@ Page({
     },
     //页面加载
     onLoad() {
+        wx.setNavigationBarTitle({
+            title: '通知'
+        })
         const app = getApp();
         const that = this;
 

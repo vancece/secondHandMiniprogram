@@ -1,7 +1,15 @@
 /* pages/question/index.wxss */
+page {
+    background-color: var(--ghostWhite);
+}
 .content{
     margin-left: -40px;
 }
 .text-grey{
     margin-left: 7px;
+}
+.my-box {
+    margin-bottom: 10rpx;
+    border-radius: 20rpx;
+    overflow: hidden;
 }

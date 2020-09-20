@@ -9,7 +9,10 @@ Page({
             currentIndex: -1,
         },
         onLoad: function (options) {
-            this.showLoadingModal()
+            this.showLoadingModal();
+            wx.setNavigationBarTitle({
+                title: '我的收藏'
+            });
         },
         onReady: function () {
 

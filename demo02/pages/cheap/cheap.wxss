@@ -1,1 +1,13 @@
 /* pages/cheap/cheap.wxss */
+/* pages/rank/rank.wxss */
+page {
+    background-color: var(--ghostWhite);
+}
+.my-box {
+    margin-bottom: 10rpx;
+    border-radius: 20rpx;
+    overflow: hidden;
+}
+image{
+    border-radius: 20rpx;
+}

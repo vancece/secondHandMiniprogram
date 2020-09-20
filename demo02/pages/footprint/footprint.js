@@ -22,6 +22,9 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
+    wx.setNavigationBarTitle({
+      title: '足迹'
+    })
     //先获取走过的足迹的id
     let that = this
     wx.cloud.callFunction({

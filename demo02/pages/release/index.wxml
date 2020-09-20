@@ -81,6 +81,6 @@
     <input type="digit" bindinput="sellingPrice" placeholder="现售价格"></input>
 </view>
 
-<view class="cu-bar btn-group margin-top">
+<view class="cu-bar btn-group margin-top margin-bottom">
     <button bindtap="release" class="cu-btn bg-green shadow-blur round lg" disabled="{{!buttonActive}}">发布</button>
 </view>

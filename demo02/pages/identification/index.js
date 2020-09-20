@@ -160,69 +160,69 @@ Page({
 
     this.changeButtonActive(false);
     //判断有没有输入
-    // if (this.data.student.name == "") {
-    //   wx.showToast({
-    //       title: '姓名无效',
-    //       icon: 'none',
-    //       duration: 2000
-    //   });
-    //   this.changeButtonActive(true);
-    //   return;
-    // }
-    // if (this.data.student.idcard == "") {
-    //   wx.showToast({
-    //       title: '身份证无效',
-    //       icon: 'none',
-    //       duration: 2000
-    //   });
-    //   this.changeButtonActive(true);
-    //   return;
-    // }
-    // if (this.data.student.schoolName == "") {
-    //   wx.showToast({
-    //       title: '学校名无效',
-    //       icon: 'none',
-    //       duration: 2000
-    //   });
-    //   this.changeButtonActive(true);
-    //   return;
-    // }
-    // if (this.data.student.education == "") {
-    //   wx.showToast({
-    //       title: '学历无效',
-    //       icon: 'none',
-    //       duration: 2000
-    //   });
-    //   this.changeButtonActive(true);
-    //   return;
-    // }
-    // if (this.data.student.Enrollment == "") {
-    //   wx.showToast({
-    //       title: '入学年份无效',
-    //       icon: 'none',
-    //       duration: 2000
-    //   });
-    //   this.changeButtonActive(true);
-    //   return;
-    // }
-    // if (this.data.student.educationalSystem == "") {
-    //   wx.showToast({
-    //       title: '学制无效',
-    //       icon: 'none',
-    //       duration: 2000
-    //   });
-    //   this.changeButtonActive(true);
-    //   return;
-    // }
-    // if (this.data.imgList.length == 0) {
-    //   wx.showToast({
-    //       title: '上传图片无效',
-    //       icon: 'none',
-    //       duration: 2000
-    //   });
-    //   this.changeButtonActive(true);
-    //   return;
-    // }
+    if (this.data.student.name == "") {
+      wx.showToast({
+          title: '姓名无效',
+          icon: 'none',
+          duration: 2000
+      });
+      this.changeButtonActive(true);
+      return;
+    }
+    if (this.data.student.idcard == "") {
+      wx.showToast({
+          title: '身份证无效',
+          icon: 'none',
+          duration: 2000
+      });
+      this.changeButtonActive(true);
+      return;
+    }
+    if (this.data.student.schoolName == "") {
+      wx.showToast({
+          title: '学校名无效',
+          icon: 'none',
+          duration: 2000
+      });
+      this.changeButtonActive(true);
+      return;
+    }
+    if (this.data.student.education == "") {
+      wx.showToast({
+          title: '学历无效',
+          icon: 'none',
+          duration: 2000
+      });
+      this.changeButtonActive(true);
+      return;
+    }
+    if (this.data.student.Enrollment == "") {
+      wx.showToast({
+          title: '入学年份无效',
+          icon: 'none',
+          duration: 2000
+      });
+      this.changeButtonActive(true);
+      return;
+    }
+    if (this.data.student.educationalSystem == "") {
+      wx.showToast({
+          title: '学制无效',
+          icon: 'none',
+          duration: 2000
+      });
+      this.changeButtonActive(true);
+      return;
+    }
+    if (this.data.imgList.length == 0) {
+      wx.showToast({
+          title: '上传图片无效',
+          icon: 'none',
+          duration: 2000
+      });
+      this.changeButtonActive(true);
+      return;
+    }
 
     var randomName = require("../../moudles/randomName.js")
 

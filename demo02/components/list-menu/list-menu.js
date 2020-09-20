@@ -71,7 +71,7 @@ Page({
     switch(e.currentTarget.dataset.id)
     {
       case 0:{
-        wx.navigateTo({
+        wx.reLaunch({
           url: '../../pages/release/index'
         });
         break;
@@ -84,7 +84,7 @@ Page({
       }
       case 2:{
         wx.navigateTo({
-          url: 'test?id=1',
+          url: '../../pages/discussion/discussion',
         })
         break;
       }

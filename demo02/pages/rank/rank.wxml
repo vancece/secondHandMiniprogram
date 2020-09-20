@@ -7,7 +7,7 @@
  * @LastEditTime: 2020-08-21 21:30:00
  */ -->
 <!--pages/rank/rank.wxml-->
-<view class="cu-card dynamic {{isCard?'no-card':''}}"  wx:for="{{rankGoods}}" data-target-goods-id="{{item._id}}" bindtap="navigatorToDetail">
+<view class="cu-card dynamic no-card my-box"  wx:for="{{rankGoods}}" data-target-goods-id="{{item._id}}" bindtap="navigatorToDetail">
   <view class="cu-item shadow">
     <view class="cu-list menu-avatar">
       <view class="cu-item">

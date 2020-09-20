@@ -31,6 +31,9 @@ Page({
         windowHeight: 0,
     },
     onLoad(option) {
+        wx.setNavigationBarTitle({
+            title: '详情'
+        })
         //console.log(option);//option是该商品的id
         //把该商品加入我的足迹
         wx.cloud.callFunction({

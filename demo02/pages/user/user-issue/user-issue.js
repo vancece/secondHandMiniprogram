@@ -8,6 +8,9 @@ Page({
             currentIndex: -1,
         },
         onLoad: function (options) {
+            wx.setNavigationBarTitle({
+                title: '我的发布'
+            })
             this.showLoadingModal()
             this.initGoodsData();
         },

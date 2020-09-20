@@ -23,7 +23,7 @@
         </view>
         <view style="display: cell;align-items: center">
             <view style="display: flex;align-items: center;"></view>
-            <button class="cu-btn round bg-blue shadow" style="padding: 10rpx 10rpx;font-size: .85rem;font-weight: normal;width: 7rem;margin-top: 24rpx;" bindtap="buttonTap" wx:if="{{!hideButton}}">点击与Ta聊天</button>
+<!--            <button class="cu-btn round bg-blue shadow" style="padding: 10rpx 10rpx;font-size: .85rem;font-weight: normal;width: 7rem;margin-top: 24rpx;" bindtap="buttonTap" wx:if="{{!hideButton}}">点击与Ta聊天</button>-->
         </view>
     </view>
 </view>

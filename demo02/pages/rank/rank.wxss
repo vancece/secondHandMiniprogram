@@ -1,4 +1,15 @@
 /* pages/rank/rank.wxss */
+page {
+    background-color: var(--ghostWhite);
+}
 .to-left{
     left: -10%;
+}
+.my-box {
+    margin-bottom: 10rpx;
+    border-radius: 20rpx;
+    overflow: hidden;
+}
+image{
+    border-radius: 20rpx;
 }

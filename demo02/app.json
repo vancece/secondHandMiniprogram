@@ -26,7 +26,9 @@
     "pages/test/snow-flake-test/snow-flake-test",
     "pages/test/promise-test/promise-test",
     "pages/user/user-issue/user-issue",
-    "pages/user/user-new-comment/user-new-comment"
+    "pages/user/user-new-comment/user-new-comment",
+    "pages/discussion/discussion",
+    "pages/hire/hire"
   ],
   "window": {
     "backgroundTextStyle": "light",
@@ -38,31 +40,31 @@
   "sitemapLocation": "sitemap.json",
   "tabBar": {
     "selectedColor": "#851DE0",
-    "color": "#cdcdcd",
+    "color": "#515151",
     "list": [
       {
         "pagePath": "pages/home/index",
         "text": "首页",
-        "iconPath": "static/icon32/tarBar/home1.png",
-        "selectedIconPath": "static/icon32/tarBar/home1Selected.png"
+        "iconPath": "static/icon32/tarBar/home.png",
+        "selectedIconPath": "static/icon32/tarBar/homeSelected.png"
+      },
+      {
+        "pagePath": "pages/release/index",
+        "text": "发布",
+        "iconPath": "static/icon32/tarBar/plus.png",
+        "selectedIconPath": "static/icon32/tarBar/plusSelected.png"
       },
       {
         "pagePath": "pages/sort/sort",
         "text": "分类",
-        "iconPath": "static/icon32/tarBar/sort1.png",
-        "selectedIconPath": "static/icon32/tarBar/sort1Selected.png"
-      },
-      {
-        "pagePath": "pages/chat/index",
-        "text": "聊天",
-        "iconPath": "static/icon32/tarBar/sort1.png",
-        "selectedIconPath": "static/icon32/tarBar/sort1Selected.png"
+        "iconPath": "static/icon32/tarBar/sort.png",
+        "selectedIconPath": "static/icon32/tarBar/sortSelected.png"
       },
       {
         "pagePath": "pages/user/user",
         "text": "我的",
-        "iconPath": "static/icon32/tarBar/user1.png",
-        "selectedIconPath": "static/icon32/tarBar/user1Selected.png"
+        "iconPath": "static/icon32/tarBar/user.png",
+        "selectedIconPath": "static/icon32/tarBar/userSelected.png"
       }
     ]
   }
