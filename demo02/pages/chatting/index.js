@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 12:43:55
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-20 11:30:04
+ * @LastEditTime: 2020-09-20 13:18:19
  */
 const app = getApp();
 Page({
@@ -168,7 +168,7 @@ onShow(){
         ["message.senderImg"]:app.globalData.userData.imageUrl,
         ["message.receiver"]:that.data.goodsOwner,
         ["message.message"]:e.detail.message,
-        ["message.time"]:new Date().toLocaleString('chinese',{hour12:false})
+       // ["message.time"]:new Date().toLocaleString('chinese',{hour12:false})
     })
    // console.log(this.data.message);
 
