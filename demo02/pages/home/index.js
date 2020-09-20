@@ -6,6 +6,10 @@
  * @LastEditors: Ghost
  * @LastEditTime: 2020-09-19 16:00:33
  */
+// @Author: vancece
+// @Time: 2020/9/20 12:48
+// @ChangeTime: 2020/9/20 12:48
+// @Declaration:
 // pages/home/index.js
 Page({
     /**
@@ -101,13 +105,16 @@ Page({
             count: 1,
             search: true//是否搜索
         },
-        show: false
+        show: false,
+        recommendGoodsData: []//首页推荐商品数据
     },
 
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
+        this.getRecommend().then(r => {
+        });
         wx.getSetting({
             success(res) {
                 if (res.authSetting['scope.userInfo']) {
@@ -459,6 +466,31 @@ Page({
         wx.navigateTo({
             url: '/pages/detail/detail?_id=' + e.currentTarget.dataset.targetGoodsId
         });
+    },
+
+    //获取首页图片推荐
+    async getRecommend() {
+        const LIMIT = 7;
+        const db = wx.cloud.database();
+        try {
+            let result = await db.collection('goods').orderBy('view', 'desc').limit(LIMIT).get();
+            console.log("从数据库获取到的结果是");
+            console.log(result);
+            this.data.recommendGoodsData = result.data;
+            this.setData({
+                recommendGoodsData: this.data.recommendGoodsData
+            });
+            this.updateRecommendData(this.data.recommendGoodsData);
+        } catch (err) {
+            console.error(err);
+        }
+    },
+
+    //更新子组件数据
+    updateRecommendData(data) {
+        console.log("父组件，调用子组件进行更新，传入的参数是");
+        console.log(data);
+        this.selectComponent("#card-swiper").updateRecommendData(data);
     }
 
 })

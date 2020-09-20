@@ -15,7 +15,7 @@
         </view> -->
 
 <searchbar></searchbar>
-<card-swiper></card-swiper>
+<card-swiper id="card-swiper"></card-swiper>
 <list-menu class="component"></list-menu>
         <!--导航栏和分类-->
 <title-bar color="orange">推荐好物</title-bar>
