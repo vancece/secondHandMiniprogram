@@ -21,7 +21,7 @@
                 <view class="cu-item" wx:for="{{item1.idBox}}" wx:key="haha" wx:for-index="index2"
                       wx:for-item="item2" bindtap="navigateTo" data-gid="{{item2}}">
                     <image class="cu-avatar radius lg"
-                           src="{{item1.picturesUrlBox[index2]}}"></image>
+                           src="{{item1.picturesUrlBox[index2][0]}}"></image>
                     <view class="content">
                         <view class="text-grey">{{item1.titleBox[index2]}}</view>
                         <view class="text-gray text-sm flex">
