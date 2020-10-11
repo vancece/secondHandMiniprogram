@@ -12,6 +12,7 @@ page {
 }
 image{
     border-radius: 20rpx;
+    width: 100%;
 }
 .title{
     left: 30rpx !important;

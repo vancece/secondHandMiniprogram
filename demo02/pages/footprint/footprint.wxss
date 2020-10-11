@@ -42,3 +42,8 @@
     font-size: 0.95rem!important;
     letter-spacing: 2rpx!important;
 }
+
+image {
+    width: 100%;
+    border-radius: 10rpx;
+}

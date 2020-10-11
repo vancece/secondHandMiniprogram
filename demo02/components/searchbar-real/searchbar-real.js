@@ -154,7 +154,9 @@ Component({
         },
         inputFocus: function inputFocus(e) {
             this.setData({
-                focus: true
+                focus: true,
+                cancel: true,
+                searchState: true
             })
         },
         inputBlur: function inputBlur(e) {
