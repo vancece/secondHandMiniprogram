@@ -238,6 +238,7 @@ Component({
                 // },
                 // fail: console.error
               })
+              console.log(data);
               this.triggerEvent('receive',{data: data},{})
 
         }

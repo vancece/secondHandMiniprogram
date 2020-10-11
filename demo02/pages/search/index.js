@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 18:17:39
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-19 15:39:00
+ * @LastEditTime: 2020-10-11 13:20:53
  */
 // pages/search/index.js
 Page({
@@ -84,6 +84,12 @@ Page({
     //   })
     // }
     console.log(this.data.good);
+    if(this.data.good==undefined)
+    {
+      this.setData({
+        good:null
+      })
+    }
     
   },
 
