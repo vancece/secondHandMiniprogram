@@ -88,3 +88,9 @@ page{
 	overflow: hidden;
 	text-overflow:ellipsis;
 }
+
+.padding {
+	color: grey;
+	letter-spacing: 2rpx;
+	font-size: .9rem;
+}

@@ -49,4 +49,9 @@ padding-top: 10rpx!important;
 
 }
 
+.text-clip {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
 

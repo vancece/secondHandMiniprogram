@@ -23,7 +23,7 @@
                     <image class="cu-avatar radius lg"
                            src="{{item1.picturesUrlBox[index2][0]}}"></image>
                     <view class="content">
-                        <view class="text-grey">{{item1.titleBox[index2]}}</view>
+                        <view class="text-grey text-clip">{{item1.titleBox[index2]}}</view>
                         <view class="text-gray text-sm flex">
                             <!--                            <text class="text-cut">-->
                             <!--                                <text class="cuIcon-infofill text-red  margin-right-xs"></text>-->
