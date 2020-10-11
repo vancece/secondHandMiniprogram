@@ -24,7 +24,8 @@
 	<!--占位，如果有奇数个商品的话，再生成一个空白的商品来进行占位，以此来统一布局-->
 	<!-- <view class="good" wx:if="{{goods.length %2 !== 0}}" style="background: none"></view>
 </view> -->
-
+<image src="/static/img/empty.jpg" style="display: block;margin: 200rpx auto 0 auto;"
+	   wx:if="{{good.length === 0}}"></image>
 <view class="goods-box">
 	<view class="good" wx:for="{{good}}" data-target-goods-id="{{item._id}}"
                   bindtap="navigatorToDetail">
