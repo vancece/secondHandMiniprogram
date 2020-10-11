@@ -143,7 +143,7 @@ Page({
         wx.navigateTo({
             url: e.currentTarget.dataset.src
         });
-        // this.deleteNewCommentNotice(e);
+        this.deleteNewCommentNotice(e);
     },
 
     //删除

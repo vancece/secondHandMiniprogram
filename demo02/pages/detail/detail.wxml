@@ -12,11 +12,11 @@
         <!--等待加载框-->
 <modal-loading id="modal-loading"></modal-loading>
 
-<!-- <navigator url="../../pages/chatting/index?userData={{userData}}" >
-    去到聊天
-</navigator> -->
-<!--<button bindtap="showUser">点我展示用户信息</button>-->
-<!--<button bindtap="toChat">点我跳转到聊天</button>-->
+        <!-- <navigator url="../../pages/chatting/index?userData={{userData}}" >
+            去到聊天
+        </navigator> -->
+        <!--<button bindtap="showUser">点我展示用户信息</button>-->
+        <!--<button bindtap="toChat">点我跳转到聊天</button>-->
 
 
         <!--用户顶部信息栏-->
@@ -30,7 +30,9 @@
 <view class="describe-box">
     <text class="describe">类别：{{goodsData.sort}}</text>
     <text class="describe color-red">购买价格：{{goodsData.purchasePrice}} ￥</text>
-   <text class="describe color-red"> 售出价格：{{goodsData.sellingPrice}} ￥</text>
+    <text class="describe color-red">售出价格：{{goodsData.sellingPrice}} ￥</text>
+    <text class="describe color-red">是否可还价：{{goodsData.bargain ? '是' : '否'}}</text>
+    <text class="describe color-red">是否全新：{{goodsData.new ? '是' : '否'}}</text>
 </view>
 
         <!--标题-->

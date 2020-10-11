@@ -24,3 +24,21 @@
 .title{
     left: 30rpx !important;
 }
+
+.cu-item {
+    margin: 10rpx!important;
+}
+
+.cu-list.menu-avatar>.cu-item {
+    height: 100rpx!important;
+}
+
+.cu-list.menu-avatar {
+    border-bottom: 1px #ffff;
+}
+
+.cu-card.dynamic>.cu-item>.text-content {
+    color: grey;
+    font-size: 0.95rem!important;
+    letter-spacing: 2rpx!important;
+}

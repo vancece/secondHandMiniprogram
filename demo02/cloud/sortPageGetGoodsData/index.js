@@ -16,6 +16,7 @@ exports.main = async (event, context) => {
         const $ = db.command.aggregate
         console.log("开始")
         let result = await db.collection('goods').aggregate()
+            .match({status: 1})
             .sort({
                 timestamp: -1
             })

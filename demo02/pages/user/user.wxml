@@ -78,7 +78,7 @@
    
 
         <!-- 所在地 -->
-        <view class="cu-item {{menuArrow?'arrow':''}} border-buttom">
+       <!-- <view class="cu-item {{menuArrow?'arrow':''}} border-buttom">
             <view class="content">
                 <text class="cuIcon-location text-green"></text>
                 <text class="text-grey">所在地</text>
@@ -90,7 +90,7 @@
                    <text>{{myInfo.city}}</text>
                 </view>
             </view>
-        </view>
+        </view>-->
 
         <!-- 年龄 -->
         <view class="cu-item {{menuArrow?'arrow':''}} border-buttom">
