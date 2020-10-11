@@ -7,7 +7,7 @@
  * @LastEditTime: 2020-08-16 11:37:47
  */ -->
 
-<searchbar-real bindreceive="receive"></searchbar-real>
+<searchbar-real bindreceive="receive" id="input"></searchbar-real>
 <!-- <goods></goods> -->
 <!-- <view class="goods-box">
 	<view class="good" wx:for="{{goods}}">

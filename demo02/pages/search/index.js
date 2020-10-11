@@ -59,7 +59,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-
+      this.selectComponent("#input").inputFocus();
   },
   async receive(e){
     //console.log(e);
@@ -90,7 +90,7 @@ Page({
         good:null
       })
     }
-    
+
   },
 
     //跳转到detail页面

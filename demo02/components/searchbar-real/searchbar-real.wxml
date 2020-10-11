@@ -8,8 +8,8 @@
             </view>
         </view>
         <label class="weui-search-bar__label" hidden="{{searchState}}" bindtap="showInput">
-            <icon class="weui-icon-search" type="search" size="18"></icon>
-            <view class="weui-search-bar__text">搜索</view>
+            <icon class="weui-icon-search" wx:if="{{!focus}}" type="search" size="18"></icon>
+            <view class="weui-search-bar__text" wx:if="{{!focus}}">搜索</view>
         </label>
     </view>
     <view wx:if="{{cancel && searchState}}" class="weui-search-bar__cancel-btn" bindtap="hideInput">{{cancelText}}</view>

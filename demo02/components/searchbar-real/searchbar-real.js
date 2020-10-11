@@ -153,7 +153,9 @@ Component({
             this.triggerEvent('clear');
         },
         inputFocus: function inputFocus(e) {
-            this.triggerEvent('focus', e.detail);
+            this.setData({
+                focus: true
+            })
         },
         inputBlur: function inputBlur(e) {
             this.setData({
@@ -226,20 +228,19 @@ Component({
             //       }
             //   })
 
-            var data=await wx.cloud.callFunction({
-                // 云函数名称
-                name: 'search',
-                // 传给云函数的参数
-                data: {
-                  search:this.data.input
-                },
-                // success: function(res) {
-                //   console.log(res)
-                // },
-                // fail: console.error
-              })
-              console.log(data);
-              this.triggerEvent('receive',{data: data},{})
+                        var data = await wx.cloud.callFunction({
+                            // 云函数名称
+                            name: 'search',
+                            // 传给云函数的参数
+                            data: {
+                                search: this.data.input
+                            },
+                            // success: function(res) {
+                            //   console.log(res)
+                            // },
+                            // fail: console.error
+                        })
+                        this.triggerEvent('receive', {data: data}, {})
 
         }
 
