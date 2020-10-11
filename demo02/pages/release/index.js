@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-19 10:02:20
+ * @LastEditTime: 2020-10-11 13:13:44
  */
 const app = getApp();
 Page({
@@ -197,6 +197,24 @@ Page({
         if (this.data.goods.purchasePrice == 0) {
             wx.showToast({
                 title: '购入价无效',
+                icon: 'none',
+                duration: 2000
+            });
+            this.changeButtonActive(true);
+            return;
+        }
+        if(this.data.goods.purchasePrice >100000){
+            wx.showToast({
+                title: '购价超出最大值',
+                icon: 'none',
+                duration: 2000
+            });
+            this.changeButtonActive(true);
+            return;
+        }
+        if(this.data.goods.sellingPrice >100000){
+            wx.showToast({
+                title: '售价超出最大值',
                 icon: 'none',
                 duration: 2000
             });
