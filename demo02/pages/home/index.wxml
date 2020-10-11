@@ -32,7 +32,7 @@
                 <view class="information-box">
                     <text class="good-prize">￥{{item.sellingPrice}}</text>
                     <text class="good-tag good-tag-hot" wx:if="{{100 < item.hot}}">热销</text>
-                    <text class="good-tag good-tag-new" wx:if="{{item.isnew}}">新品</text>
+                    <text class="good-tag good-tag-new" wx:if="{{item.isnew==true}}">新品</text>
                     <text class="good-hot" wx:if="{{0 <= item.hot && item.hot < 999}}">热度：{{item.hot}}</text>
                     <text class="good-hot" wx:else>热度：999+</text>
                 </view>

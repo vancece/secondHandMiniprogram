@@ -21,3 +21,6 @@
 .bottom-text{
     color: blue;
 }
+.title{
+    left: 30rpx !important;
+}

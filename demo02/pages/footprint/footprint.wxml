@@ -27,17 +27,20 @@
     </view>
 </view> -->
 
+        <!--当数据为空时，显示图片-->
+<image src="/static/img/empty.jpg" style="display: block;margin: 200rpx auto 0 auto;"
+       wx:if="{{footPrintsGoods.length === 0}}"></image>
 
 <view class="cu-card dynamic {{isCard?'no-card':''}}"  wx:for="{{footPrintsGoods}}" data-target-goods-id="{{item._id}}" bindtap="navigatorToDetail">
   <view class="cu-item shadow">
     <view class="cu-list menu-avatar">
       <view class="cu-item">
         <!-- <view class="cu-avatar round lg" style="background-image:url({{item.picturesUrl[0]}});"></view> -->
-        <image class="cu-avatar round lg" src="{{item.picturesUrl[0]}}" ></image>
-        <view class="content flex-sub">
+        <!-- <image class="cu-avatar round lg" src="{{item.picturesUrl[0]}}" ></image> -->
+        <view class="content flex-sub title">
           <view>{{item.title}}</view>
           <view class="text-gray text-sm flex justify-between">
-           {{item.publishTime}}
+           发布于  {{item.publishTime}}
           </view>
         </view>
       </view>

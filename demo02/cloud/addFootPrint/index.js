@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-09-17 13:28:59
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-19 00:24:07
+ * @LastEditTime: 2020-10-11 10:23:23
  */
 // 云函数入口文件
 const cloud = require('wx-server-sdk')
@@ -23,6 +23,17 @@ exports.main = async (event, context) => {
 
   //   }
   // })
+  _.pull(_.in(['database', 'cloud']))
+
+  await db.collection('footPrint')
+  .where({
+    openid:wxContext.OPENID
+  })
+  .update({
+    data:{
+    'footPrints': _.pull(_.in([event.goodsId._id]))
+    }
+    })
 
   return await db.collection('footPrint')
   .where({

@@ -4,11 +4,11 @@
     <view class="cu-list menu-avatar my-box">
       <view class="cu-item">
         <!-- <view class="cu-avatar round lg" style="background-image:url({{item.picturesUrl[0]}});"></view> -->
-        <image class="cu-avatar round lg" src="{{item.picturesUrl[0]}}" ></image>
-        <view class="content flex-sub">
+        <!-- <image class="cu-avatar round lg" src="{{item.picturesUrl[0]}}" ></image> -->
+        <view class="content flex-sub title">
           <view>{{item.title}}</view>
           <view class="text-gray text-sm flex justify-between">
-           {{item.publishTime}}
+           发布于  {{item.publishTime}}
           </view>
         </view>
       </view>
