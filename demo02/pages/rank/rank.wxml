@@ -27,7 +27,7 @@
     <view class="grid flex-sub padding-lr {{isCard?'col-3 grid-square':'col-1'}}">
       <!-- <view class="bg-img {{isCard?'':'only-img'}}" style="background-image:url({{item.picturesUrl[0]}});" wx:for="{{isCard?9:1}}" wx:key="{{index}}">
       </view> -->
-      <image src="{{item.picturesUrl[0]}}" ></image>
+      <image src="{{item.picturesUrl[0]}}" style="height:300px"></image>
     </view>
     <view class="text-gray text-sm text-right padding">
       <text class="cuIcon-attentionfill margin-lr-xs"></text> {{item.view}}

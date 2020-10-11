@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-21 21:28:14
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-19 00:38:08
+ * @LastEditTime: 2020-10-11 12:30:38
  */
 // pages/footprint/footprint.js
 const app = getApp();
@@ -25,6 +25,9 @@ Page({
     wx.setNavigationBarTitle({
       title: '足迹'
     })
+
+    this.showLoadingModal();
+    
     //先获取走过的足迹的id
     let that = this
     wx.cloud.callFunction({
@@ -58,6 +61,7 @@ Page({
           //footPrintsGoods:res1
         })
         console.log(that.data.footPrintsGoods);
+        this.hideLoadingModal();
       })
     })
 
@@ -81,6 +85,15 @@ Page({
     wx.navigateTo({
         url: '/pages/detail/detail?_id=' + e.currentTarget.dataset.targetGoodsId
     });
+},
+
+   //显示loading-modal
+   showLoadingModal() {
+    this.selectComponent("#modal-loading").showLoadingModal();
+},
+//隐藏loading-modal
+hideLoadingModal() {
+    this.selectComponent("#modal-loading").hideLoadingModal();
 }
 
 })
