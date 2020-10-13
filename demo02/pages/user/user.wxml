@@ -101,7 +101,7 @@
 
             <view class="action">
                 <view class="">
-                   <text>{{myInfo.integral}}</text>
+                   <text class="text-grey">{{myInfo.integral}}</text>
                 </view>
             </view>
         </view>
