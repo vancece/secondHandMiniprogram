@@ -1,1 +1,4 @@
 /* pages/chat/index.wxss */
+.time{
+    width: 218rpx !important;
+}

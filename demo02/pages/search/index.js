@@ -90,7 +90,7 @@ Page({
         good:null
       })
     }
-
+    console.log(this.data.good);
   },
 
     //跳转到detail页面

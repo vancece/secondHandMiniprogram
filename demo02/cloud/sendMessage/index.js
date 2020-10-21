@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-09-15 13:40:21
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-20 13:22:35
+ * @LastEditTime: 2020-10-21 19:52:03
  */
 // 云函数入口文件
 const cloud = require('wx-server-sdk')
@@ -33,12 +33,22 @@ exports.main = async (event, context) => {
   event.message.time = Y + M + D + " " + h + m + s;
 
   const db = cloud.database();
-  return await db.collection('chat').add({
+
+   var tmp = await db.collection('user').where({
+    openid:event.message.receiver
+  }).get(
+  )
+  console.log(tmp);
+
+
+   await db.collection('chat').add({
     data: {
         sender: event.message.sender,
         senderName:event.message.senderName,
         senderImg:event.message.senderImg, 
         receiver:event.message.receiver,
+        receiverName:tmp.data[0].username,
+        receiverImg:tmp.data[0].imageUrl,
         message:event.message.message,
         time:event.message.time,
         isRead:event.message.isRead,
@@ -46,7 +56,7 @@ exports.main = async (event, context) => {
         receiverDel:event.message.receiverDel,
     }
 })
-
+console.log("chat");
 
   // const wxContext = cloud.getWXContext()
   // return {
