@@ -11,3 +11,18 @@
 .bg-white {
     background-color: white!important;
 }
+
+.content-box {
+    margin: 10rpx 0 10rpx 0;
+}
+
+.margin-top {
+    padding-top: 30rpx;
+}
+
+.icon {
+    width: 40rpx;
+    height: 40rpx;
+    margin-left: 9rpx;
+    padding: 5rpx;
+}

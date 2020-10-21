@@ -1,6 +1,7 @@
 {
   "usingComponents": {
-    "modal-loading": "/components/modal-loading/modal-loading"
+    "modal-loading": "/components/modal-loading/modal-loading",
+    "title-bar": "/components/title-bar/title-bar"
   },
   "navigationBarTitleText": "发布"
 }

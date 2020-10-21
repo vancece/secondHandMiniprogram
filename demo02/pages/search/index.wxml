@@ -25,7 +25,7 @@
 	<!-- <view class="good" wx:if="{{goods.length %2 !== 0}}" style="background: none"></view>
 </view> -->
 <image src="/static/img/empty.jpg" style="display: block;margin: 200rpx auto 0 auto;"
-	   wx:if="{{good==null}}"></image>
+	   wx:if="{{good.length === 0 || good==null}}"></image>
 <view class="goods-box">
 	<view class="good" wx:for="{{good}}" data-target-goods-id="{{item._id}}"
                   bindtap="navigatorToDetail">
