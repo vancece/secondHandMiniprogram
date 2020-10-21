@@ -1,0 +1,5 @@
+<!--pages/test/securityContent/index.wxml-->
+<text>请打开console</text>
+<textarea bind:input="textUpdate" style="border: 2rpx solid #dfdfdf;"></textarea>
+<button bindtap="check">检查</button>
+<text>{{result}}</text>
