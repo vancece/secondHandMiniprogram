@@ -32,21 +32,30 @@
       </view>
     </view>
   </view> -->
-  
+  <button bindtap="show">点击显示当前chatting</button>
 
 <view class="cu-list menu-avatar">
-    <view class="cu-item {{modalName=='move-box-'+ index?'move-cur':''}}" wx:for="{{chat}}" wx:key bindtouchstart="ListTouchStart" bindtouchmove="ListTouchMove" bindtouchend="ListTouchEnd" data-target="move-box-{{index}}" bindtap="navigateTo" data-set="{{item.openid}}" wx:if="{{item.openid != app.globalData.userData.openid}}">
+    <view class="cu-item {{modalName=='move-box-'+ index?'move-cur':''}}" wx:for="{{chat}}" 
+    wx:key bindtouchstart="ListTouchStart"
+     bindtouchmove="ListTouchMove" 
+     bindtouchend="ListTouchEnd"
+      data-target="move-box-{{index}}"
+       bindtap="navigateTo" 
+       data-set="{{item.openid}}"
+       wx:if="{{item.openid !=userData.openid}}">
       <!-- <navigator class="" target="" url="../../pages/chatting/index?goodsData={{item.openid}}"> -->
       <!-- <view wx:if="{{item.openid!= app.globalData.userData.openid}}"> -->
-        <view class="cu-avatar round lg" style="background-image:url({{item.chat[0].senderImg}});"></view>
+    
+        
+        <view class="cu-avatar round lg" style="background-image:url({{item.imageUrl}});"></view>
         <view class="content">
-          <view class="text-grey">{{item.chat[0].senderName}}</view>
+          <view class="text-grey">{{item.username}}</view>
           <view class="text-gray text-sm">
             <text class=" text-red"></text> {{item.chat[item.chat.length-1].message}}</view>
         </view>
-        <view class="action">
+        <view class="action time">
           <view class="text-grey text-xs">{{item.chat[item.chat.length-1].time}}</view>
-          <view class="cu-tag round bg-grey sm"></view>
+          <view class="cu-tag round bg-red sm" wx:if="{{item.isRead == false}}"> </view>
         </view>
         <view class="move">
           <view class="bg-grey">置顶</view>
@@ -54,5 +63,6 @@
         </view>
         <!-- </navigator> -->
        <!-- </view> -->
+  
     </view>
   </view>
