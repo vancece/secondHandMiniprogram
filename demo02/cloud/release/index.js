@@ -6,6 +6,12 @@
  * @LastEditors: Ghost
  * @LastEditTime: 2020-09-19 10:20:33
  */
+// /*
+// * @Author: vancece
+// * @Time: 2020/10/21 20:01
+// * @ChangeTime: 2020/10/21 20:01
+// * @Declaration:
+// */
 // 云函数入口文件
 const cloud = require('wx-server-sdk')
 
@@ -53,7 +59,11 @@ exports.main = async (event, context) => {
             view: 1,
             comment: [],
             timeStamp: Date.now(),
-            disparity: event.goods.purchasePrice-event.goods.sellingPrice//差价
+            disparity: event.goods.purchasePrice-event.goods.sellingPrice,//差价
+
+            publicWechatName: event.goods.publicWechatName,
+            publicTelephone: event.goods.publicTelephone,
+            publicName: event.goods.publicName,
         }
     })
 
@@ -61,6 +71,6 @@ exports.main = async (event, context) => {
     //   event,
     //   openid: wxContext.OPENID,
     //   appid: wxContext.APPID,
-    //   unionid: wxContext.UNIONID,
+        //   unionid: wxContext.UNIONID,
     // }
 }

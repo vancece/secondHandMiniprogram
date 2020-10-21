@@ -11,5 +11,5 @@
   "dependencies": {
     "wx-server-sdk": "~2.2.0"
   },
-  "TZ" : "Asia/Shanghai"
+  "TZ": "Asia/Shanghai"
 }

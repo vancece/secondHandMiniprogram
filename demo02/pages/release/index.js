@@ -6,14 +6,16 @@
  * @LastEditors: Ghost
  * @LastEditTime: 2020-10-11 13:13:44
  */
+
 const app = getApp();
 Page({
     data: {
+        modalName: '',//记录哪个Modal会弹出来，比如为ModalOne时，显示第一个Modal
         StatusBar: app.globalData.StatusBar,
         CustomBar: app.globalData.CustomBar,
         index: null,
         imgList: [],
-        picker: ['手机', '衣服鞋包', '票券', '电器', '外设','其他'],
+        picker: ['手机', '衣服鞋包', '票券', '电器', '外设', '其他'],
         myInfo: {},
 
         //商品对象
@@ -30,7 +32,11 @@ Page({
             status: 1,
             publishTime: "",
             beOverdueTime: "",
-            view: 0
+            view: 0,
+
+            publicName: '',
+            publicTelephone: '',
+            publicWechatName: '',
         },
 
         // @Author: vancece
@@ -128,7 +134,7 @@ Page({
 
     // 不接受还价
     isBargain(e) {
-        console.log(e);
+        // console.log(e);
         let isBargain = "goods.bargain";
         this.setData({
             [isBargain]: e.detail.value
@@ -152,13 +158,34 @@ Page({
             [sellingPrice]: Number(e.detail.value)
         })
     },
+    publicName(e) {
+        //console.log(e);
+        let publicName = "goods.publicName";
+        this.setData({
+            [publicName]: e.detail.value
+        })
+    },
+    publicTelephone(e) {
+        //console.log(e);
+        let publicTelephone = "goods.publicTelephone";
+        this.setData({
+            [publicTelephone]: e.detail.value
+        })
+    },
+    publicWechatName(e) {
+        //console.log(e);
+        let publicWechatName = "goods.publicWechatName";
+        this.setData({
+            [publicWechatName]: e.detail.value
+        })
+    },
 
     //点击发布
     async release() {
         this.changeButtonActive(false);
         console.log(this.data.goods);
         //判断有没有输入
-        if (this.data.goods.title == "") {
+        if (this.data.goods.title === "") {
             wx.showToast({
                 title: '标题无效',
                 icon: 'none',
@@ -176,7 +203,7 @@ Page({
             this.changeButtonActive(true);
             return;
         }
-        if (this.data.imgList.length == 0) {
+        if (this.data.imgList.length === 0) {
             wx.showToast({
                 title: '图片无效',
                 icon: 'none',
@@ -185,7 +212,7 @@ Page({
             this.changeButtonActive(true);
             return;
         }
-        if (this.data.goods.sort == "") {
+        if (this.data.goods.sort === "") {
             wx.showToast({
                 title: '分类无效',
                 icon: 'none',
@@ -194,7 +221,7 @@ Page({
             this.changeButtonActive(true);
             return;
         }
-        if (this.data.goods.purchasePrice == 0) {
+        if (this.data.goods.purchasePrice === 0) {
             wx.showToast({
                 title: '购入价无效',
                 icon: 'none',
@@ -203,7 +230,7 @@ Page({
             this.changeButtonActive(true);
             return;
         }
-        if(this.data.goods.purchasePrice >100000){
+        if (this.data.goods.purchasePrice > 100000) {
             wx.showToast({
                 title: '购价超出最大值',
                 icon: 'none',
@@ -212,7 +239,7 @@ Page({
             this.changeButtonActive(true);
             return;
         }
-        if(this.data.goods.sellingPrice >100000){
+        if (this.data.goods.sellingPrice > 100000) {
             wx.showToast({
                 title: '售价超出最大值',
                 icon: 'none',
@@ -221,7 +248,7 @@ Page({
             this.changeButtonActive(true);
             return;
         }
-        if (this.data.goods.sellingPrice == 0) {
+        if (this.data.goods.sellingPrice === 0) {
             wx.showToast({
                 title: '现卖价无效',
                 icon: 'none',
@@ -229,6 +256,35 @@ Page({
             });
             this.changeButtonActive(true);
             return;
+        }
+        // /*
+        // * @Author: vancece
+        // * @Time: 2020/10/21 19:17
+        // * @ChangeTime: 2020/10/21 19:17
+        // * @Declaration: 添加公开信息验证
+        // */
+        //手机号码正则表达式
+        const telephoneReq = /^(((13[0-9]{1})|(14[0-9]{1})|(15[0-9]{1})|(16[0-9]{1})|(18[0-9]{1})|(19[0-9]{1})|(17[0-9]{1}))+\d{8})$/;
+        //检查手机号码的有效性
+        if (this.data.goods.publicTelephone !== '' && !telephoneReq.test(this.data.goods.publicTelephone)) {
+            wx.showToast({
+                title: '手机电话号码格式无效',
+                icon: 'none',
+                duration: 2000
+            });
+            this.changeButtonActive(true);
+            return;
+        }
+        if (this.data.goods.publicName === '' || (this.data.goods.publicTelephone === '' && this.data.goods.publicWechatName === '')) {
+            wx.showToast({
+                title: '请检查公开信息',
+                icon: 'none',
+                duration: 2000
+            });
+            this.changeButtonActive(true);
+            return;
+        } else {
+
         }
 
         var randomName = require("../../moudles/randomName.js")
@@ -251,7 +307,7 @@ Page({
             })
             this.data.goods.picturesUrl.push(tmp1.fileID);
         }
-        console.log(this.data.goods.picturesUrl);
+        // console.log(this.data.goods.picturesUrl);
 
         this.showLoadingModal();
         this.changeButtonActive(false);
@@ -264,16 +320,16 @@ Page({
             },
             success: function (res) {
                 // <!--
+                // * @CreatedTime: 2020/8/22 15:14
                 // * @FileName: index
                 // * @FilePath: I:\WeiXin\ershougou\demo02\pages\release\index.js
                 // * @Author: vancece
                 // * @Email: vancece@outlook.com
-                // * @CreatedTime: 2020/8/22 15:14
                 // * @LastChangeTime: 2020年9月11日21:14:09
                 // * @Declaration: 如果发布成功传参数并跳转到detail页面
                 // -->
                 //重定向页面
-                console.log("即将跳转")
+                // console.log("即将跳转")
                 const redirectUrl = "/pages/detail/detail" + "?" + "_id=" + res.result._id;
                 wx.redirectTo({
                     url: redirectUrl
@@ -309,5 +365,24 @@ Page({
     //隐藏loading-modal
     hideLoadingModal() {
         this.selectComponent("#modal-loading").hideLoadingModal();
+    },
+    // /*
+    // * @Author: vancece
+    // * @Time: 2020/10/21 18:45
+    // * @ChangeTime: 2020/10/21 18:45
+    // * @Declaration: 添加表单公开信息
+    // */
+    //如果公开信息栏的问题按钮被按到的话
+    questionButtonClick() {
+        this.setData({
+            modalName: 'ModalOne'
+        })
+    },
+
+    //隐藏模态框，可以被多个Modal公共调用
+    hideModal() {
+        this.setData({
+            modalName: ''
+        })
     },
 });

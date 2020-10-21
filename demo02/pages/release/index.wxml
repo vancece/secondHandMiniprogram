@@ -14,6 +14,26 @@
 <!--        * @Declaration: 添加等待模态框-->
 <!--        */-->
 <modal-loading id="modal-loading"></modal-loading>
+<!--
+/*
+* @Author: vancece
+* @Time: 2020/10/21 19:02
+* @ChangeTime: 2020/10/21 19:02
+* @Declaration: 提示模态窗口
+*/-->
+<view class="cu-modal {{modalName=='ModalOne'?'show':''}}">
+    <view class="cu-dialog">
+        <view class="cu-bar bg-white justify-end">
+            <view class="content">公开信息</view>
+            <view class="action" bindtap="hideModal">
+                <text class="cuIcon-close text-red"></text>
+            </view>
+        </view>
+        <view class="padding-xl">
+            指的是用户点击您发布商品的购买按钮时，弹出给买家的联系方式。请务必保证填写的信息准确。
+        </view>
+    </view>
+</view>
 
 <view class="cu-form-group">
     <view class="title">商品标题：</view>
@@ -21,7 +41,7 @@
 </view>
 <view class="cu-form-group align-start">
     <view class="title">商品描述：</view>
-    <textarea class="detail-input" maxlength="-1" disabled="{{modalName!=null}}" bindinput="goodsDetail"
+    <textarea class="detail-input" maxlength="100" disabled="{{modalName !== ''}}" bindinput="goodsDetail"
               placeholder="请输入对商品的描述"></textarea>
 </view>
 
@@ -79,6 +99,30 @@
 <view class="cu-form-group">
     <view class="title">现卖价</view>
     <input type="digit" bindinput="sellingPrice" placeholder="现售价格"></input>
+</view>
+
+<view class="content-box">
+<!--    顶部栏目-->
+    <view class="cu-bar bg-white solid-bottom">
+        <view class='action'>
+            公开信息
+            <image class="icon" src="/static/icon32/question.png" bindtap="questionButtonClick"></image>
+        </view>
+    </view>
+
+    <view class="cu-form-group">
+        <view class="title">姓名</view>
+        <input type="digit"  bindinput="publicName" placeholder="您的真实姓名"></input>
+    </view>
+    <view class="cu-form-group">
+        <view class="title">手机</view>
+        <input type="digit" bindinput="publicTelephone" placeholder="手机和微信号可只填一项"></input>
+    </view>
+    <view class="cu-form-group">
+        <view class="title">微信号</view>
+        <input type="digit" bindinput="publicWechatName" placeholder="手机和微信号可只填一项"></input>
+    </view>
+
 </view>
 
 <view class="cu-bar btn-group margin-top margin-bottom">
