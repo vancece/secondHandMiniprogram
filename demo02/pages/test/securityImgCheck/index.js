@@ -97,6 +97,7 @@ Page({
             filePath: path, //选择图片返回的相对路径
             encoding: 'base64', //编码格式
             success: res => { //成功的回调
+                //2.进行图片敏感信息测试
                 console.log('data:image/png;base64,' + res.data);
                 let base64Code = res.data;
                 wx.serviceMarket.invokeService({
@@ -104,6 +105,7 @@ Page({
                     api: 'imgSecCheck',
                     data: {
                         "Action": "ImageModeration",
+                        //要检查的敏感信息的内容
                         "Scenes": ["PORN", "POLITICS", "TERRORISM"],
                         // "Scenes": ["PORN"],
                         "ImageBase64": base64Code,
@@ -114,6 +116,7 @@ Page({
                     if (res.data.Response.PornResult !== null &&  res.data.Response.PornResult.Suggestion !== 'PASS'
                         || (res.data.Response.PoliticsResult !== null && res.data.Response.Suggestion !== 'PASS')
                         || (res.data.Response.DisgustResult !== null) && res.data.DisgustResul.Suggestion !== 'PASS') {
+                        //如果图片包含敏感信息的话
                         wx.showToast({
                             title: '图片包含敏感信息',
                             icon: 'none',
