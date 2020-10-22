@@ -59,7 +59,7 @@ Page({
             count: 8, //默认9
             // sizeType: ['original', 'compressed'], //可以指定是原图还是压缩图，默认二者都有
             sizeType: ['compressed'], //可以指定是原图还是压缩图，默认二者都有
-            sourceType: ['album','camera'], //从相册选择
+            sourceType: ['album', 'camera'], //从相册选择
             success: (res) => {
                 if (this.data.imgList.length !== 0) {
                     this.setData({
@@ -346,8 +346,9 @@ Page({
 
     //上传
     async upload() {
+        //显示等在加载框
+        this.showLoadingModal();
         var randomName = require("../../moudles/randomName.js")
-        //console.log(randomName.wxuuid()+".png");
 
         //上传图片，返回文件id，存储文件id
         var tmp;
@@ -366,9 +367,35 @@ Page({
             })
             this.data.goods.picturesUrl.push(tmp1.fileID);
         }
-        // console.log(this.data.goods.picturesUrl);
 
-        this.showLoadingModal();
+        //检查图片是否含有敏感的信息
+        for (let i = 0; i < this.data.imgList.length; i++) {
+            let res = await this.checkImg(this.data.imgList[i]);
+            console.log(res);
+            if (!res) {
+                wx.showToast({
+                    title: '图片' + i + '包含敏感信息',
+                    icon: 'none',
+                    duration: 2000
+                });
+                //清除图片
+                this.setData({
+                    imgList: []
+                })
+                this.hideLoadingModal();
+                this.changeButtonActive(true);
+                return;
+            } else {
+                wx.showToast({
+                    title: '图片' + i + '通过敏感测试！',
+                    icon: 'none',
+                    duration: 2000
+                });
+            }
+        }
+        //进行上传
+        console.log("进行上传");
+        // 如果已经是最后一个的话，那么就进行上传
         this.changeButtonActive(false);
         wx.cloud.callFunction({
             // 云函数名称
@@ -448,5 +475,50 @@ Page({
     isPositiveNumber(target) {
         const positiveNumber = /^[+]{0,1}[1-9]\d*$|^[+]{0,1}(0\.\d*[1-9])$|^[+]{0,1}([1-9]\d*\.\d*[1-9])$/;
         return positiveNumber.test(target);
+    },
+
+    //图片敏感信息检测
+    async checkImg(path) {
+        //1.先将图片转为base64编码
+        return new Promise(resolve => {
+            wx.getFileSystemManager().readFile({
+                filePath: path, //选择图片返回的相对路径
+                encoding: 'base64', //编码格式
+                success: res => { //成功的回调
+                    //2.进行图片敏感信息测试
+                    // console.log('data:image/png;base64,' + res.data);
+                    let base64Code = res.data;
+                    wx.serviceMarket.invokeService({
+                        service: 'wxee446d7507c68b11',
+                        api: 'imgSecCheck',
+                        data: {
+                            "Action": "ImageModeration",
+                            //要检查的敏感信息的内容
+                            "Scenes": ["PORN", "POLITICS", "TERRORISM"],
+                            // "Scenes": ["PORN"],
+                            "ImageBase64": base64Code,
+                        },
+                    }).then(res => {
+                        console.log("checkFinished");
+                        console.log(res.data.Response);
+                        if (res.data.Response.PornResult !== null && res.data.Response.PornResult.Suggestion !== 'PASS'
+                            || (res.data.Response.PoliticsResult !== null && res.data.Response.Suggestion !== 'PASS')
+                            || (res.data.Response.DisgustResult !== null) && res.data.DisgustResul.Suggestion !== 'PASS') {
+                            //如果图片包含敏感信息的话
+
+                            console.log("return false");
+                            resolve(false);
+                        } else {
+
+                            console.log("return true");
+                            resolve(true);
+                        }
+                    })
+                }
+            });
+        })
+
+
     }
+
 });
