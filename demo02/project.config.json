@@ -266,6 +266,12 @@
 					"pathName": "pages/test/securityContent/index",
 					"query": "",
 					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "图片安全检测测试",
+					"pathName": "pages/test/securityImgCheck/index",
+					"scene": null
 				}
 			]
 		}

@@ -57,8 +57,9 @@ Page({
     ChooseImage(format, data) {
         wx.chooseImage({
             count: 8, //默认9
-            sizeType: ['original', 'compressed'], //可以指定是原图还是压缩图，默认二者都有
-            sourceType: ['album'], //从相册选择
+            // sizeType: ['original', 'compressed'], //可以指定是原图还是压缩图，默认二者都有
+            sizeType: ['compressed'], //可以指定是原图还是压缩图，默认二者都有
+            sourceType: ['album','camera'], //从相册选择
             success: (res) => {
                 if (this.data.imgList.length !== 0) {
                     this.setData({

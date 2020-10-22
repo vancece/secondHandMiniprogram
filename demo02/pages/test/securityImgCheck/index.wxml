@@ -1,2 +1,10 @@
-<!--pages/test/securityImgCheck/index.wxml-->
-<text>pages/test/securityImgCheck/index.wxml</text>
+<!--/*
+* @Author: vancece
+* @Time: 2020/10/22 13:16
+* @ChangeTime: 2020/10/22 13:16
+* @Declaration: 微信小程序图片压缩并鉴别
+*/-->
+图片安全检测
+<view class="solids" bindtap="ChooseImage">
+    <text class="cuIcon-cameraadd">选择图片</text>
+</view>
