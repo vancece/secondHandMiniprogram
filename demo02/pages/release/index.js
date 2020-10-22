@@ -221,16 +221,16 @@ Page({
             this.changeButtonActive(true);
             return;
         }
-        if (this.data.goods.purchasePrice === 0) {
+
+        if (!this.isPositiveNumber(this.data.goods.purchasePrice)) {
             wx.showToast({
-                title: '购入价无效',
+                title: '请输入正确的购买价格',
                 icon: 'none',
                 duration: 2000
             });
             this.changeButtonActive(true);
             return;
-        }
-        if (this.data.goods.purchasePrice > 100000) {
+        } else if (this.data.goods.purchasePrice > 100000) {
             wx.showToast({
                 title: '购价超出最大值',
                 icon: 'none',
@@ -239,24 +239,25 @@ Page({
             this.changeButtonActive(true);
             return;
         }
-        if (this.data.goods.sellingPrice > 100000) {
+
+        if (!this.isPositiveNumber(this.data.goods.sellingPrice)) {
             wx.showToast({
-                title: '售价超出最大值',
+                title: '请输入正确的售出价格',
+                icon: 'none',
+                duration: 2000
+            });
+            this.changeButtonActive(true);
+            return;
+        } else if (this.data.goods.purchasePrice > 100000) {
+            wx.showToast({
+                title: '售价太高了，买不起呀',
                 icon: 'none',
                 duration: 2000
             });
             this.changeButtonActive(true);
             return;
         }
-        if (this.data.goods.sellingPrice === 0) {
-            wx.showToast({
-                title: '现卖价无效',
-                icon: 'none',
-                duration: 2000
-            });
-            this.changeButtonActive(true);
-            return;
-        }
+
         // /*
         // * @Author: vancece
         // * @Time: 2020/10/21 19:17
@@ -287,9 +288,8 @@ Page({
             return;
         }
 
-        console.log("进行调用测试！！！！！！！！！！！！！！！！！");
         // 0、正常；1、政治；2、色情；3、辱骂/低俗；4、暴恐/毒品；5、广告/灌水；6、迷信/邪教；7、其他违法（如跨站追杀/恶意竞争等）；8、综合；9、联系方式/链接 EvilKeywords（恶意关键词组）
-        let EvilWord = '';
+        // let EvilWord = '';
         // title: "",
         //     describe: "",
         //     sort: "",
@@ -324,14 +324,14 @@ Page({
                 this.upload();
 
             }
-            for (let i = 0;i < result.EvilTokens.length;++i) {
+            for (let i = 0; i < result.EvilTokens.length; ++i) {
                 EvilToken = result.EvilTokens[i];
                 console.log(EvilToken);
                 if (EvilToken.EvilType in [1, 2, 3, 4, 6, 7, 8]) {
                     // console.log("罪恶至极");
                     console.log(EvilToken.EvilKeywords[0]);
                     wx.showToast({
-                        title: '含有敏感词汇： '+EvilToken.EvilKeywords[0],
+                        title: '含有敏感词汇： ' + EvilToken.EvilKeywords[0],
                         icon: 'none',
                         duration: 2000
                     });
@@ -442,4 +442,10 @@ Page({
             modalName: ''
         })
     },
+
+    //判断是否是正数
+    isPositiveNumber(target) {
+        const positiveNumber = /^[+]{0,1}[1-9]\d*$|^[+]{0,1}(0\.\d*[1-9])$|^[+]{0,1}([1-9]\d*\.\d*[1-9])$/;
+        return positiveNumber.test(target);
+    }
 });
