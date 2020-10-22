@@ -387,7 +387,7 @@ Page({
                 return;
             } else {
                 wx.showToast({
-                    title: '图片' + i + '通过敏感测试！',
+                    title: '图片' + i + '通过敏感检测',
                     icon: 'none',
                     duration: 2000
                 });
