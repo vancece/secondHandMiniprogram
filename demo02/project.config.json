@@ -259,6 +259,13 @@
 					"pathName": "pages/test/cloud-function-test/index",
 					"query": "",
 					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "安全内容检查",
+					"pathName": "pages/test/securityContent/index",
+					"query": "",
+					"scene": null
 				}
 			]
 		}

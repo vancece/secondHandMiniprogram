@@ -28,7 +28,11 @@
     "pages/user/user-issue/user-issue",
     "pages/user/user-new-comment/user-new-comment",
     "pages/discussion/discussion",
-    "pages/hire/hire"
+    "pages/hire/hire",
+
+
+    "pages/test/cloud-function-test/index",
+    "pages/test/securityContent/index"
   ],
   "window": {
     "backgroundTextStyle": "light",

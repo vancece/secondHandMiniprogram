@@ -275,6 +275,8 @@ Page({
             this.changeButtonActive(true);
             return;
         }
+
+        //检查公开信息是否满足“微信、手机号、姓名，其中，微信号或手机号必须公开一项”
         if (this.data.goods.publicName === '' || (this.data.goods.publicTelephone === '' && this.data.goods.publicWechatName === '')) {
             wx.showToast({
                 title: '请检查公开信息',
@@ -283,10 +285,66 @@ Page({
             });
             this.changeButtonActive(true);
             return;
-        } else {
-
         }
 
+        console.log("进行调用测试！！！！！！！！！！！！！！！！！");
+        // 0、正常；1、政治；2、色情；3、辱骂/低俗；4、暴恐/毒品；5、广告/灌水；6、迷信/邪教；7、其他违法（如跨站追杀/恶意竞争等）；8、综合；9、联系方式/链接 EvilKeywords（恶意关键词组）
+        let EvilWord = '';
+        // title: "",
+        //     describe: "",
+        //     sort: "",
+        //     hot: 0,
+        //     new: false,
+        //     bargain: true,
+        //     purchasePrice: 0,
+        //     sellingPrice: 0,
+        //     picturesUrl: [],
+        //     status: 1,
+        //     publishTime: "",
+        //     beOverdueTime: "",
+        //     view: 0,
+        //
+        //     publicName: '',
+        //     publicTelephone: '',
+        //     publicWechatName: '',
+        let checkWord = this.data.goods.title + this.data.goods.describe + this.data.goods.publicName + this.data.goods.publicWechatName;
+        wx.serviceMarket.invokeService({
+            service: 'wxee446d7507c68b11',
+            api: 'msgSecCheck',
+            data: {
+                "Action": "TextApproval",
+                "Text": checkWord
+            },
+        }).then(res => {
+            let result = res.data.Response;
+            let EvilToken;
+            if (result.EvilTokens.length === 0) {
+                // console.log("毫无罪恶");
+
+                this.upload();
+
+            }
+            for (let i = 0;i < result.EvilTokens.length;++i) {
+                EvilToken = result.EvilTokens[i];
+                console.log(EvilToken);
+                if (EvilToken.EvilType in [1, 2, 3, 4, 6, 7, 8]) {
+                    // console.log("罪恶至极");
+                    console.log(EvilToken.EvilKeywords[0]);
+                    wx.showToast({
+                        title: '含有敏感词汇： '+EvilToken.EvilKeywords[0],
+                        icon: 'none',
+                        duration: 2000
+                    });
+                    this.changeButtonActive(true);
+                    return;
+                }
+            }
+        });
+
+    },
+
+    //上传
+    async upload() {
         var randomName = require("../../moudles/randomName.js")
         //console.log(randomName.wxuuid()+".png");
 
@@ -345,8 +403,7 @@ Page({
                     duration: 1000
                 });
             }
-        })
-
+        });
     },
     // @Author: vancece
     // @Time: 2020/9/11 21:18
