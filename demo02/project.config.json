@@ -213,7 +213,7 @@
 				},
 				{
 					"id": 20,
-					"name": "detail",
+					"name": "商品详情",
 					"pathName": "pages/detail/detail",
 					"query": "_id=33416b755f5e325a01b1fa1924b2ab54",
 					"scene": null
@@ -271,6 +271,14 @@
 					"id": -1,
 					"name": "图片安全检测测试",
 					"pathName": "pages/test/securityImgCheck/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "罪恶语言模块测试",
+					"pathName": "pages/test/evilTextCheckModule/index",
+					"query": "",
 					"scene": null
 				}
 			]

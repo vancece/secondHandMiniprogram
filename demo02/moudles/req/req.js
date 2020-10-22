@@ -14,9 +14,14 @@ const isTelephone = function (telephoneString) {
     return telephoneReq.test(telephoneString);
 }
 
+const atLeastHaveOneChineseLabel = function (content) {
+    const req = /^[\u4e00-\u9fa5]/;
+    return req.test(content);
+}
 
 //一定要在这里面注册，否则没有用
 module.exports = {
     isPositiveNumber: isPositiveNumber,
     isTelephone: isTelephone,
+    atLeastHaveOneChineseLabel: atLeastHaveOneChineseLabel
 }

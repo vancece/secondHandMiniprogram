@@ -84,7 +84,7 @@ Page({
     },
     // 底部组件
     //父组件处理子组件按钮点击函数
-    parentButtonTap: function (e) {
+    parentButtonTap: async function (e) {
         //禁用发送按钮
         //如果消息为空，设置聚焦
         if (!e.detail.message) {
@@ -93,8 +93,22 @@ Page({
         }
         this.disableButton();
 
-        //发送到数据库
+        //在这里检查留言的信息是否合法
+        console.log("在这里检查留言的信息是否合法");
+        const evilTextCheck = require("../../moudles/evilTextCheck/evilTextCheck.js");
+        let result = await evilTextCheck.evilTextCheck(e.detail.message);
+        //如果含有敏感词汇的话
+        if (!result.result) {
+            wx.showToast({
+                title: '请改敏感词汇' + result.evilWord,
+                icon: 'none',
+                duration: 2000
+            });
+            this.ableButton();
+            return;
+        }
 
+        //发送到数据库
         //每次push之后记得将responseTarget改为空
         //1.如果是留言
         const that = this;

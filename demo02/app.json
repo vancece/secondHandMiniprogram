@@ -31,7 +31,8 @@
     "pages/hire/hire",
     "pages/test/cloud-function-test/index",
     "pages/test/securityContent/index",
-    "pages/test/securityImgCheck/index"
+    "pages/test/securityImgCheck/index",
+    "pages/test/evilTextCheckModule/index"
   ],
   "window": {
     "backgroundTextStyle": "light",
