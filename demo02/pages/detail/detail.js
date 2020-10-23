@@ -87,7 +87,7 @@ Page({
     },
     // 底部组件
     //父组件处理子组件按钮点击函数
-    parentButtonTap: async function (e) {
+    parentButtonTap: function (e) {
         //禁用发送按钮
         //如果消息为空，设置聚焦
         if (!e.detail.message) {
@@ -112,6 +112,7 @@ Page({
         }
 
         //发送到数据库
+
         //每次push之后记得将responseTarget改为空
         //1.如果是留言
         const that = this;
@@ -634,6 +635,19 @@ Page({
     //     }).exec();
     // },
 
+    showUser(){
+        console.log(this.data.goodsData);
+    },
+    toChat(){
+        //let goodsData=JSON.stringify(this.data.goodsData);
+        let tmp={
+            ownerWxid:this.data.goodsData.ownerWxid
+          }
+        let goodsData=JSON.stringify(tmp);
+        wx.navigateTo({
+            url: '../../pages/chatting/index?goodsData='+goodsData
+        });
+    },
     //聊天按钮被点下时
     parentChatButtonTap() {
         console.log("父，按钮被点下");
@@ -664,15 +678,6 @@ Page({
     //我想要按钮被按下
     iWantIt() {
         this.showModal1();
-    },
-
-    //跳转到聊天界面￥￥￥￥￥￥￥￥￥￥￥￥￥这个要修改
-    goToChat(){
-        let goodsData=JSON.stringify(this.data.goodsData);
-        wx.navigateTo({
-            url: '../../pages/chatting/index?goodsData='+goodsData
-        });
-        this.hideModal();
     },
 
     createOrder() {
