@@ -618,7 +618,7 @@ Page({
     // },
 
     showUser(){
-        console.log(this.data.goodsData);
+        console.log("share");
     },
     toChat(){
         //let goodsData=JSON.stringify(this.data.goodsData);

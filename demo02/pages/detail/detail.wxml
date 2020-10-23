@@ -15,7 +15,7 @@
         <!-- <navigator url="../../pages/chatting/index?userData={{userData}}" >
             去到聊天
         </navigator> -->
-        <button bindtap="showUser">点我展示用户信息</button>
+        <button bindtap="showUser" open-type="share">分享</button>
         <button bindtap="toChat">点我跳转到聊天</button>
 
 
