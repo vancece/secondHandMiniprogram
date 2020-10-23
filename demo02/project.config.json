@@ -280,6 +280,13 @@
 					"pathName": "pages/test/evilTextCheckModule/index",
 					"query": "",
 					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "订单",
+					"pathName": "pages/order/order",
+					"query": "",
+					"scene": null
 				}
 			]
 		}

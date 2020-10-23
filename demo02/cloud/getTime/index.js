@@ -31,6 +31,7 @@ exports.main = async (event, context) => {
 	// const s = date.getSeconds();
 	console.log("当前时间", (Y + M + D + " " + h + m + s));
 	return {
-		time: (Y + M + D + " " + h + m + s)
+		time: (Y + M + D + " " + h + m + s),
+		timeStamp: Date.now()
 	}
 }
