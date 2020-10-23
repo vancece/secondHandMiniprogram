@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 12:43:55
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-23 15:02:15
+ * @LastEditTime: 2020-10-23 15:16:37
  */
 const getTimeStamp = require("../../moudles/time/getTimeStamp/getTimeStamp.js")
 const app = getApp();
@@ -41,7 +41,7 @@ Page({
   //   })
   // }
 
-  onLoad: async function (options) {
+  onLoad: function (options) {
    // console.log(JSON.parse(options.goodsData));
     let tmp=JSON.parse(options.goodsData)
     //获取对应商品的用户信息
@@ -65,7 +65,42 @@ Page({
 
 
     //获取今天的时间
-    this.getTime()
+    //this.getTime()
+
+
+    //得到本地时间
+    var d = new Date();
+
+    //得到1970年一月一日到现在的秒数
+    var local = d.getTime();
+
+    //本地时间与GMT时间的时间偏移差
+    var offset = d.getTimezoneOffset() * 60000;
+
+    //获取本地时区，判断如果是负的则相加得到格林尼治时间，正的则相减
+    var localUtc = new Date().getTimezoneOffset() /60;
+    //得到现在的格林尼治时间
+    var utcTime ;
+    if(localUtc>0){
+        utcTime = local - offset;
+    }else{
+        utcTime = local + offset;
+    }
+
+    //得到时区的绝对值
+    var localTime = utcTime + 3600000 * Math.abs(localUtc);
+
+   var nd = new Date(localTime);
+   let YY = nd.getFullYear() + '年';
+   let MM = nd.getMonth() + 1 + '月';
+   let dd = nd.getDate() + '日';
+   let hh = nd.getHours() + ':';
+   let mm = nd.getMinutes() + ':';
+   let ss = nd.getSeconds();
+   console.log(YY + MM + dd + hh + mm + ss);
+   this.setData({
+    today:YY + MM + dd
+})
 },
 
 onShow(){
@@ -270,7 +305,7 @@ onShow(){
      },
 
    //父组件处理子组件按钮点击函数
-    parentButtonTap: async function (e) {
+    parentButtonTap: function (e) {
     console.log("父：组件收到按下按钮信息" + e.detail.message);
     //console.log(app.globalData.chatting);
     let that = this
@@ -298,8 +333,42 @@ onShow(){
         // const M = (date.getMonth() + 1) + '月';
         // const D = date.getDate() + '日';
 
-        var tmp_time = await this.getTimeAll();
+        //var tmp_time = await this.getTimeAll();
         //var tmp_time = Y + M + D + " " + h + m + s;
+
+
+        //得到本地时间
+        var d = new Date();
+
+        //得到1970年一月一日到现在的秒数
+        var local = d.getTime();
+
+        //本地时间与GMT时间的时间偏移差
+        var offset = d.getTimezoneOffset() * 60000;
+
+        //获取本地时区，判断如果是负的则相加得到格林尼治时间，正的则相减
+        var localUtc = new Date().getTimezoneOffset() /60;
+        //得到现在的格林尼治时间
+        var utcTime ;
+        if(localUtc>0){
+            utcTime = local - offset;
+        }else{
+            utcTime = local + offset;
+        }
+
+        //得到时区的绝对值
+        var localTime = utcTime + 3600000 * Math.abs(localUtc);
+
+        var nd = new Date(localTime);
+        let YY = nd.getFullYear() + '年';
+        let MM = nd.getMonth() + 1 + '月';
+        let dd = nd.getDate() + '日';
+        let hh = nd.getHours() + ':';
+        let mm = nd.getMinutes() + ':';
+        let ss = nd.getSeconds();
+        console.log(YY + MM + dd + hh + mm + ss);
+        var tmp_time = YY + MM + dd + " "+ hh + mm + ss;
+
         this.setData({
             ["message.time"]:tmp_time
         })
