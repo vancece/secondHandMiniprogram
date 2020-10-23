@@ -635,13 +635,8 @@ Page({
     //     }).exec();
     // },
 
-<<<<<<< HEAD
     showUser(){
         console.log("share");
-=======
-    showUser() {
-        console.log(this.data.goodsData);
->>>>>>> dacb3d4a3d606cfab829aa18aff9d3e6ffbe767a
     },
     goToChat() {
         //let goodsData=JSON.stringify(this.data.goodsData);
