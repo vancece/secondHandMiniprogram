@@ -8,6 +8,10 @@
  */ -->
  <!-- <button bindtap="show">点击显示当前chatting</button>
   <button bindtap="test">点击显示当前</button> -->
+
+
+  <!-- 引入字符串截取脚本 -->
+  <wxs src="../../wxs/sub.wxs" module="tools" />
   
   <view class="cu-bar bg-white solid-bottom ">
     <view class="action">
@@ -55,10 +59,20 @@
             <view class="text-gray text-sm message">
               <text class=" text-red"></text> {{item.chat[item.chat.length-1].message}}</view>
           </view>
-          <view class="action time">
-            <view class="text-grey text-xs">{{item.chat[item.chat.length-1].time}}</view>
+          <view class="action today" wx:if="{{tools.subDate(item.chat[item.chat.length-1].time) == today}}">
+            <!-- <view class="text-grey text-xs">{{item.chat[item.chat.length-1].time}}</view> -->
+             <view class="text-grey text-xs today" >{{tools.sub(item.chat[item.chat.length-1].time)}}</view>
             <view class="cu-tag round bg-red sm" wx:if="{{item.isRead == false}}"> </view>
           </view>
+
+          <view class="action notoday" wx:if="{{tools.subDate(item.chat[item.chat.length-1].time) != today}}">
+            <!-- <view class="text-grey text-xs">{{item.chat[item.chat.length-1].time}}</view> -->
+             <view class="text-grey text-xs notToday" >{{tools.subSecond(item.chat[item.chat.length-1].time)}}</view>
+            <view class="cu-tag round bg-red sm" wx:if="{{item.isRead == false}}"> </view>
+          </view>
+
+
+
           <view class="move">
             <view class="bg-grey"  bindtap="toTop" >置顶</view>
             <view class="bg-red">删除</view>

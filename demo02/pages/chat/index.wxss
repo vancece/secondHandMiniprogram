@@ -21,3 +21,9 @@
   word-break: break-all;
   text-overflow: ellipsis;
 }
+.toady{
+  width: 50rpx !important;
+}
+.notToday{
+  width: 200rpx !important;
+}

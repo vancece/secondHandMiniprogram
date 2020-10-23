@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 12:43:55
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-23 11:10:10
+ * @LastEditTime: 2020-10-23 14:10:49
  */
 const app = getApp();
 Page({
@@ -26,7 +26,8 @@ Page({
     },
     chat:[],
     close:null,
-    userData:{}
+    userData:{},
+    today:null
   },
   // InputFocus(e) {
   //   this.setData({
@@ -60,6 +61,22 @@ Page({
        })
 
        this.pageScrollToBottom()
+
+    //获取今天的时间
+    //获取时间
+    const n = Date.now() + 8 * 3600000;
+    const date = new Date(n);
+    const h = date.getHours() < 10 ? '0' + date.getHours() + ':' : date.getHours() + ':';
+    const m = date.getMinutes() < 10 ? '0' + date.getMinutes() + ':' : date.getMinutes() + ':';
+    const s = date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds();
+    const Y = date.getFullYear() + '年';
+    const M = (date.getMonth() + 1) + '月';
+    const D = date.getDate() + '日';
+
+    var tmp_time = Y + M + D;
+    this.setData({
+      today:tmp_time
+    })
 },
 
 onShow(){

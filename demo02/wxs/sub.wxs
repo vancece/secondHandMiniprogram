@@ -1,0 +1,37 @@
+/*
+ * @Descripttion: 
+ * @version: 
+ * @Author: Ghost
+ * @Date: 2020-10-23 13:42:42
+ * @LastEditors: Ghost
+ * @LastEditTime: 2020-10-23 13:57:49
+ */
+var sub = function(val){
+    if(val.length==0 || val==undefined)
+    {
+        return;
+    }
+    //截取只剩下时和分
+    return val.substring(12,17)
+}
+
+var subSecond = function(val){
+    if(val.length==0 || val==undefined)
+    {
+        return;
+    }
+    //截取去掉秒
+    return val.substring(0,17)
+}
+
+var subDate = function(val){
+    if(val.length==0 || val==undefined)
+    {
+        return;
+    }
+    //截取只剩下日期
+    return val.substring(0,11)
+}
+module.exports.sub=sub;
+module.exports.subSecond=subSecond;
+module.exports.subDate=subDate;

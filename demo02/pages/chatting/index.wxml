@@ -8,6 +8,8 @@
  */ -->
 
 <!-- <button bindtap="show">点击显示当前chatting</button> -->
+  <!-- 引入字符串截取脚本 -->
+  <wxs src="../../wxs/sub.wxs" module="tools" />
 
 <view wx:for="{{chat}}" id="scrollpage"><!--外层循环-->
   <view wx:if="{{item.openid==goodsOwner}}">
@@ -21,7 +23,8 @@
             </view>
           </view>
           <view class="cu-avatar radius" style="background-image:url({{item1.senderImg}});"></view>
-          <view class="date">{{item1.time}}</view>
+          <view class="date" wx:if="{{tools.subDate(item1.time) == today}}">{{tools.sub(item1.time)}}</view>
+          <view class="date" wx:if="{{tools.subDate(item1.time) != today}}">{{tools.subSecond(item1.time)}}</view>
         </view>
         
         <view class="cu-item"  wx:if="{{item1.sender==goodsOwner}}">
@@ -31,7 +34,8 @@
               <text>{{item1.message}}</text>
             </view>
           </view>
-          <view class="date "> {{item1.time}}</view>
+          <view class="date" wx:if="{{tools.subDate(item1.time) == today}}">{{tools.sub(item1.time)}}</view>
+          <view class="date" wx:if="{{tools.subDate(item1.time) != today}}">{{tools.subSecond(item1.time)}}</view>
         </view>
         </view>
       </view>

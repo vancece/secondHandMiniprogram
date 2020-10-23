@@ -68,8 +68,8 @@
       {
         "pagePath": "pages/chat/index",
         "text": "消息",
-        "iconPath": "static/icon32/tarBar/sort.png",
-        "selectedIconPath": "static/icon32/tarBar/sortSelected.png"
+        "iconPath": "static/icon32/tarBar/chat.png",
+        "selectedIconPath": "static/icon32/tarBar/chatSelected.png"
       },
       {
         "pagePath": "pages/user/user",

@@ -638,6 +638,19 @@ Page({
     showUser(){
         console.log("share");
     },
+
+    //点击分享
+    onShareAppMessage: function () {
+        let tmpTitle=this.data.goodsData.title
+        let tmpImageUrl=this.data.goodsData.picturesUrl[0]
+        return {
+          title: tmpTitle,
+          //path: '/pages/pregnantClass/detail/index?id='+id,    //分享的页面所需要的id
+          imageUrl: tmpImageUrl   //分享界面的图片
+        }
+      },
+
+
     goToChat() {
         //let goodsData=JSON.stringify(this.data.goodsData);
         let tmp = {
