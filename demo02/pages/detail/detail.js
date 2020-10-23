@@ -680,7 +680,9 @@ Page({
             name: 'loadMessage',
             data: {
               status: 3,
-              toUser: app.globalData.userData.openid
+              toUser: app.globalData.userData.openid,//消息的接收人的openid（即卖家）
+              goodsTitle:"填入商品标题",
+              remark:"填入备注信息"//暂时用别人的模板，等自己模板审核
             }
           }).then(console.log)
 

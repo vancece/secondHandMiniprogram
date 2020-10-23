@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-10-22 14:11:07
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-23 20:00:44
+ * @LastEditTime: 2020-10-23 20:05:58
  */
 // 云函数入口文件
 const cloud = require('wx-server-sdk')
@@ -72,10 +72,10 @@ exports.main = async (event, context) => {
       lang: 'zh_CN',
       data: {
         thing1: {
-          value: '商品的名称'
+          value: event.goodsTitle
         },
         thing8: {
-          value: '商品的备注'
+          value: event.remark
         },
       },
       templateId: 'kCAVFpTBTw6B2r2dm8Hx6JEDr1jGOD5meJqOIhLR8ew',
