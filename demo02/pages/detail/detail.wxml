@@ -11,13 +11,11 @@
         <!--等待加载框-->
 <modal-loading id="modal-loading"></modal-loading>
 
-<<<<<<< HEAD
         <!-- <navigator url="../../pages/chatting/index?userData={{userData}}" >
             去到聊天
         </navigator> -->
         <button bindtap="showUser" open-type="share">分享</button>
         <button bindtap="toChat">点我跳转到聊天</button>
-=======
         <!--提示模态框-->
 <view class="cu-modal {{modalName=='modal1'?'show':''}}">
     <view class="cu-dialog">
@@ -51,7 +49,6 @@
             {{goodsData.view}}
         </view>
     </view>
->>>>>>> dacb3d4a3d606cfab829aa18aff9d3e6ffbe767a
 
 
     <button class="cu-btn round bg-orange shadow" bindtap="iWantIt">我想要</button>
