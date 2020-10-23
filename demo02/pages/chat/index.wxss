@@ -1,4 +1,23 @@
 /* pages/chat/index.wxss */
 .time{
-    width: 218rpx !important;
+    width: 250rpx !important;
+}
+.box-message{
+    width: 350rpx !important;
+}
+.username{
+    display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp:1;
+  overflow: hidden;
+  word-break: break-all;
+  text-overflow: ellipsis;
+}
+.message{
+    display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp:1;
+  overflow: hidden;
+  word-break: break-all;
+  text-overflow: ellipsis;
 }

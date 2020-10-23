@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-21 20:18:42
+ * @LastEditTime: 2020-10-23 11:28:44
  */
 //app.js
 App({
@@ -214,10 +214,7 @@ App({
             }
         })
 
-        this.startChat();
-    },
 
-    onShow(){
         //如果第一次进来，创建一个聊天记录的数组
         var value = wx.getStorageSync('chatting')
         if(!value){
@@ -226,36 +223,190 @@ App({
         //初始化全局变量chatting
         let tmp =  wx.getStorageSync('chatting');
         this.globalData.chatting=tmp;
+
+
+        // for(;;)
+        // {
+        //     if(this.globalData.userDataInitFinished == true) break;
+        // }
+       
+        if(this.globalData.userDataInitFinished == false)
+        {
+            setTimeout(()=>{
+                this.loadChat();
+                this.startChat();
+            },5000)
+        }else{
+           
+                this.loadChat();
+                this.startChat();
+         
+        }
+      
+     
+    },
+
+    onShow(){
+
+        console.log(this.globalData.userData);
+        //如果第一次进来，创建一个聊天记录的数组
+        // var value = wx.getStorageSync('chatting')
+        // if(!value){
+        //     wx.setStorageSync('chatting', [])
+        // }
+        //初始化全局变量chatting
+        // let tmp =  wx.getStorageSync('chatting');
+        // this.globalData.chatting=tmp;
     },
     onHide(){
         wx.setStorageSync('chatting', this.globalData.chatting)
+        console.log("触发apponhide");
+        //全部改为已接收
+        // wx.cloud.callFunction({
+        //     // 要调用的云函数名称
+        //     name: 'loadMessage',
+        //     // 传递给云函数的event参数
+        //     data: {
+        //       status: 1,
+        //     }
+        //   })
+    },
+
+    loadChat(){
+
+        let that =this
+         //接收未接收的聊天数据
+       wx.cloud.callFunction({
+        // 要调用的云函数名称
+        name: 'loadMessage',
+        // 传递给云函数的event参数
+        data: {
+          status: 2,
+        }
+      }).then(res => {
+        console.log("未读信息",res);
+        //放进对应的人员中
+        for(let i=0;i<res.result.data.length;i++)
+        {
+            let flag=0;//查询是否存在该对象
+            for(let j=0;j< that.globalData.chatting.length;j++)
+            {
+                if(that.globalData.chatting[j].openid == res.result.data[i].sender)
+                {
+                    flag=1;
+                    break;
+                }
+            }
+            if(flag==0)
+            {
+                //不存在
+                const db = wx.cloud.database()
+                db.collection('user').where({
+                 openid:res.result.data[i].sender
+               }).get().then(res1 => {
+                 console.log(res1.data)
+                 let tmp={
+                   openid:res1.data[0].openid,
+                   username:res1.data[0].username,
+                   imageUrl:res1.data[0].imageUrl,
+                   isRead:false,
+                   chat:[]
+               }
+               that.globalData.chatting.push(tmp)
+               console.log("qianmian");
+            
+                //把接收到的消息放进全局的聊天变量中
+                for(let j=0;j<that.globalData.chatting.length;j++)
+                {
+                    if(that.globalData.chatting[j].openid==res.result.data[i].sender)
+                    {
+                        console.log("app.js插入一条");
+                        that.globalData.chatting[j].chat.push(res.result.data[i])
+                        that.globalData.chatting[j].isRead = false
+                        break;
+                    }
+                }
+  
+                  //显示小红点
+                  wx.showTabBarRedDot({
+  
+                      index: 3,
+              
+                  });
+              
+
+               })
+            }
+            else{
+                //存在
+                //把接收到的消息放进全局的聊天变量中
+                for(let j=0;j<that.globalData.chatting.length;j++)
+                {
+                    if(that.globalData.chatting[j].openid==res.result.data[i].sender)
+                    {
+                        console.log("app.js插入一条");
+                        that.globalData.chatting[j].chat.push(res.result.data[i])
+                        that.globalData.chatting[j].isRead = false
+                        break;
+                    }
+                }
+
+                //显示小红点
+                wx.showTabBarRedDot({
+
+                    index: 3,
+            
+                });
+            }
+        }
+      })
     },
 
     startChat()
     {
         // 监听聊天
         let that = this;
+        console.log(this.globalData);
+        console.log(this.globalData.userData);
         const db = wx.cloud.database()
         this.globalData.chat = db.collection('chat')
         .where({
-            receiver: that.globalData.userData.openid // 填入当前用户 openid
+            receiver:that.globalData.userData.openid, // 填入当前用户 openid
+            //receiver:"o78Ah5ev393S0TztSYjY11HUYVpM", // 填入当前用户 openid
+            isRead:false
         })
+        .orderBy('time', 'asc')
         .watch({
             onChange: function(snapshot) {
-            //console.log('snapshot', snapshot)
+            console.log('snapshot', snapshot)
+
+
+
+                //全部改为已接收
+            wx.cloud.callFunction({
+                // 要调用的云函数名称
+                name: 'loadMessage',
+                // 传递给云函数的event参数
+                data: {
+                status: 1,
+                }
+            })
+
             // console.log(snapshot.docChanges[0].doc);
-            if(snapshot.type != 'init'){
+            if(snapshot.type != 'init' && snapshot.docChanges[0].dataType!= "update"){
                 //查询到的数据插入到全局的chatting
                 let flag=0;//查询是否存在该对象
-                for(var i=0;i< that.globalData.chatting.length;i++)
+                for(let i=0;i< that.globalData.chatting.length;i++)
                 {
                     if(that.globalData.chatting[i].openid==snapshot.docChanges[0].doc.sender)
                     {
                         flag=1;
+                        console.log("已存在对象");
                         break;
                     }
                 }
                 if(flag==0){
+                    console.log("不存在对象");
                     //不存在就创建该对象
                 const db = wx.cloud.database()
                 db.collection('user').where({
@@ -270,12 +421,14 @@ App({
                    chat:[]
                }
                that.globalData.chatting.push(tmp)
+               console.log("houmian");
              
                   //把接收到的消息放进全局的聊天变量中
-                  for(var i=0;i<that.globalData.chatting.length;i++)
+                  for(let i=0;i<that.globalData.chatting.length;i++)
                   {
                       if(that.globalData.chatting[i].openid==snapshot.docChanges[0].doc.sender)
                       {
+                        console.log("app.js插入一条");
                           that.globalData.chatting[i].chat.push(snapshot.docChanges[0].doc)
                           that.globalData.chatting[i].isRead = false
                           break;
@@ -288,21 +441,36 @@ App({
                       index: 3,
               
                   });
+                  if(that.globalData.indexChat!="")
+                  {
+                       that.globalData.indexChat.updateData();
+                  } 
+                  if(that.globalData.indexChatting!="")
+                  {
+                       that.globalData.indexChatting.updateData();
+                  } 
+               
               
 
                })
 
-                }else{
+                }
+                else{
             
+                let fff=0;
+                    console.log("hello1");
                 //把接收到的消息放进全局的聊天变量中
-                for(var i=0;i<that.globalData.chatting.length;i++)
+                for(let i=0;i<that.globalData.chatting.length;i++)
                 {
                     if(that.globalData.chatting[i].openid==snapshot.docChanges[0].doc.sender)
                     {
+                        console.log("app.js插入一条");
                         that.globalData.chatting[i].chat.push(snapshot.docChanges[0].doc)
                         that.globalData.chatting[i].isRead = false
+                        fff=1
                         break;
                     }
+                    if(fff) break;
                 }
 
                 //显示小红点
@@ -311,9 +479,21 @@ App({
                     index: 3,
             
                 });
+                console.log("hello");
+                if(that.globalData.indexChat!="")
+                {
+                     that.globalData.indexChat.updateData();
+                     that.globalData.indexChat.updateData();
+                } 
+                if(that.globalData.indexChatting!="")
+                {
+                     that.globalData.indexChatting.updateData();
+                } 
+                
             }
+          
 
-                }
+        }
 
             },
             onError: function(err) {
@@ -342,8 +522,8 @@ App({
         userDataInitFinished: false,
         //全局变量的聊天记录
         chatting:[],
-        //监听聊天的对象
-        chat:null,
+       indexChat:"",
+       indexChatting:"",
     
     },
     initData(res) {

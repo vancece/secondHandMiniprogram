@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 12:43:55
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-21 22:47:15
+ * @LastEditTime: 2020-10-23 11:10:10
  */
 const app = getApp();
 Page({
@@ -52,141 +52,199 @@ Page({
     this.setData({
         userData:app.globalData.userData
     })
-   
-    
-},
-
-onShow(){
-
-    //app.closeChat();
-
-    //先获取全局变量的值
+    //app.globalData.indexChatting = this
+    //     //先获取全局变量的值
     console.log(app.globalData.chatting);
        this.setData({
          chat:JSON.parse(JSON.stringify(app.globalData.chatting))
        })
+
+       this.pageScrollToBottom()
+},
+
+onShow(){
+    
+    this.setData({
+        chat:JSON.parse(JSON.stringify(app.globalData.chatting))
+      })
+      this.pageScrollToBottom()
+
+    //设置为已读
+    for(let i=0;i<app.globalData.chatting.length;i++)
+    {
+        if(app.globalData.chatting[i].openid == this.data.goodsOwner)
+        {
+            app.globalData.chatting[i].isRead = true;
+            console.log("chatting设置为true");
+        }
+    }
+    console.log("赋给this chatting");
+    app.globalData.indexChatting = this
+},
+
+
+// onShow(){
+
+//     //app.closeChat();
+
+//     //先获取全局变量的值
+//     console.log(app.globalData.chatting);
+//        this.setData({
+//          chat:JSON.parse(JSON.stringify(app.globalData.chatting))
+//        })
    
-       let that=this;
-       //在本页面监听
-       const db = wx.cloud.database()
-       const watcher = db.collection('chat')
-       .where({
-         receiver: app.globalData.userData.openid // 填入当前用户 openid
-       })
-       .watch({
-         onChange: function(snapshot) {
-           console.log('snapshot111', snapshot)
-           // console.log(snapshot.docChanges[0].doc);
-           if(snapshot.type != 'init'){
-               //查询到的数据插入到全局的chatting
-               let flag=0;//查询是否存在该对象
-               for(var i=0;i< that.data.chat.length;i++)
-               {
-                   if(that.data.chat[i].openid==snapshot.docChanges[0].doc.sender)
-                   {
-                       flag=1;
-                       break;
-                   }
-               }
-               if(flag==0){
-                //不存在就创建该对象
-                const db = wx.cloud.database()
-                db.collection('user').where({
-                 openid:snapshot.docChanges[0].doc.sender
-               }).get().then(res => {
-                 console.log(res.data)
-                 let tmp={
-                   openid:snapshot.docChanges[0].doc.sender,
-                   username:res.data[0].username,
-                   imageUrl:res.data[0].imageUrl,
-                   isRead:false,
-                   chat:[]
-               }
-               that.data.chat.push(tmp)
-               that.setData({
-                 chat:that.data.chat
-               })
+//        let that=this;
+//        //在本页面监听
+//        const db = wx.cloud.database()
+//        const watcher = db.collection('chat')
+//        .where({
+//          receiver: app.globalData.userData.openid, // 填入当前用户 openid
+//          isRead:false
+//        })
+//        .watch({
+//          onChange: function(snapshot) {
+//            console.log('snapshot111', snapshot)
+//            // console.log(snapshot.docChanges[0].doc);
+//            if(snapshot.type != 'init'){
+//                //查询到的数据插入到全局的chatting
+//                let flag=0;//查询是否存在该对象
+//                for(var i=0;i< that.data.chat.length;i++)
+//                {
+//                    if(that.data.chat[i].openid==snapshot.docChanges[0].doc.sender)
+//                    {
+//                        flag=1;
+//                        break;
+//                    }
+//                }
+//                if(flag==0){
+//                 //不存在就创建该对象
+//                 const db = wx.cloud.database()
+//                 db.collection('user').where({
+//                  openid:snapshot.docChanges[0].doc.sender
+//                }).get().then(res => {
+//                  console.log(res.data)
+//                  let tmp={
+//                    openid:snapshot.docChanges[0].doc.sender,
+//                    username:res.data[0].username,
+//                    imageUrl:res.data[0].imageUrl,
+//                    isRead:false,
+//                    chat:[]
+//                }
+//                that.data.chat.push(tmp)
+//                that.setData({
+//                  chat:that.data.chat
+//                })
 
-                //把接收到的消息放进全局的聊天变量中
-                for(var i=0;i<that.data.chat.length;i++)
-                {
-                    if(that.data.chat[i].openid==snapshot.docChanges[0].doc.sender)
-                    {
-                    that.data.chat[i].chat.push(snapshot.docChanges[0].doc)
-                    //再具体聊天页面时发送者为当前聊天者，则标记为已读,否则标记为未读
-                    if(snapshot.docChanges[0].doc.sender == that.data.goodsOwner)
-                    {
-                        let UpdateIsRead = "chat["+i+"].isRead";
-                        that.setData({
-                            [UpdateIsRead]:true
-                        })
-                    }else{
-                        let UpdateIsRead = "chat["+i+"].isRead";
-                        that.setData({
-                            [UpdateIsRead]:false
-                        })
-                    }
-                    that.setData({
-                        chat:that.data.chat,
-                    })
-                    break;
-                    }
-                }
-                that.pageScrollToBottom();
+//                 //把接收到的消息放进全局的聊天变量中
+//                 for(var i=0;i<that.data.chat.length;i++)
+//                 {
+//                     if(that.data.chat[i].openid==snapshot.docChanges[0].doc.sender)
+//                     {
+//                         console.log("chatting.js插入一条");
+//                     that.data.chat[i].chat.push(snapshot.docChanges[0].doc)
+//                     //再具体聊天页面时发送者为当前聊天者，则标记为已读,否则标记为未读
+//                     if(snapshot.docChanges[0].doc.sender == that.data.goodsOwner)
+//                     {
+//                         let UpdateIsRead = "chat["+i+"].isRead";
+//                         that.setData({
+//                             [UpdateIsRead]:true
+//                         })
+//                     }else{
+//                         let UpdateIsRead = "chat["+i+"].isRead";
+//                         that.setData({
+//                             [UpdateIsRead]:false
+//                         })
+//                     }
+//                     that.setData({
+//                         chat:that.data.chat,
+//                     })
+//                     break;
+//                     }
+//                 }
+//                 that.pageScrollToBottom();
 
-               })
-               }else{
+//                })
+//                }else{
            
-               //把接收到的消息放进全局的聊天变量中
-               for(var i=0;i<that.data.chat.length;i++)
-               {
-                   if(that.data.chat[i].openid==snapshot.docChanges[0].doc.sender)
-                   {
-                     that.data.chat[i].chat.push(snapshot.docChanges[0].doc)
-                     //再具体聊天页面时发送者为当前聊天者，则标记为已读,否则标记为未读
-                     if(snapshot.docChanges[0].doc.sender == that.data.goodsOwner)
-                     {
-                        let UpdateIsRead = "chat["+i+"].isRead";
-                        that.setData({
-                            [UpdateIsRead]:true
-                        })
-                     }else{
-                        let UpdateIsRead = "chat["+i+"].isRead";
-                        that.setData({
-                            [UpdateIsRead]:false
-                        })
-                     }
-                     that.setData({
-                       chat:that.data.chat,
-                     })
-                     break;
-                   }
-               }
-               that.pageScrollToBottom();
-            }
-            }
+//                //把接收到的消息放进全局的聊天变量中
+//                for(var i=0;i<that.data.chat.length;i++)
+//                {
+//                    if(that.data.chat[i].openid==snapshot.docChanges[0].doc.sender)
+//                    {
+//                     console.log("chatting.js插入一条");
+//                      that.data.chat[i].chat.push(snapshot.docChanges[0].doc)
+//                      //再具体聊天页面时发送者为当前聊天者，则标记为已读,否则标记为未读
+//                      if(snapshot.docChanges[0].doc.sender == that.data.goodsOwner)
+//                      {
+//                         let UpdateIsRead = "chat["+i+"].isRead";
+//                         that.setData({
+//                             [UpdateIsRead]:true
+//                         })
+//                      }else{
+//                         let UpdateIsRead = "chat["+i+"].isRead";
+//                         that.setData({
+//                             [UpdateIsRead]:false
+//                         })
+//                      }
+//                      that.setData({
+//                        chat:that.data.chat,
+//                      })
+//                      break;
+//                    }
+//                }
+//                that.pageScrollToBottom();
+//             }
+//             }
    
-         },
-         onError: function(err) {
-           console.error('the watch closed because of error', err)
-         }
-       })
+//          },
+//          onError: function(err) {
+//            console.error('the watch closed because of error', err)
+//          }
+//        })
        
    
-       this.setData({
-         close:watcher
-       })
+//        this.setData({
+//          close:watcher
+//        })
+
+//        this.pageScrollToBottom();
       
-     },
+//      },
    
    
      //隐藏页面时
      onUnload(){
-       //this.data.close.close();
-       app.globalData.chatting=JSON.parse(JSON.stringify(this.data.chat))
-       console.log("触发onhide");
+    //    this.data.close.close();
+    //    app.globalData.chatting=JSON.parse(JSON.stringify(this.data.chat))
+    //    console.log("触发onhide");
        //app.startChat();
+       console.log("触发chatting onhide");
+       app.globalData.indexChatting = ""
 
+     },
+
+     onHide(){
+         console.log("触发chatting onhide");
+        app.globalData.indexChatting = ""
+     },
+
+     updateData()
+     {
+        this.setData({
+         chat:JSON.parse(JSON.stringify(app.globalData.chatting))
+       })
+       console.log("updatedata");
+       this.pageScrollToBottom()
+
+       //如果收到的信息为自己，设置为已读
+       for(let i=0;i<app.globalData.chatting.length;i++)
+       {
+           if(app.globalData.chatting[i].openid == this.data.goodsOwner)
+           {
+            app.globalData.chatting[i].isRead = true;
+            console.log("chatting设置为true");
+           }
+       }
 
      },
 
@@ -230,9 +288,9 @@ onShow(){
     //按下发送按钮首先要判断本地存储是否已经存在该对象，如果有就push，没有就创建一个再push
     //用一个flag标记是否存在 0不存在
     let flag=0;
-    for(var i=0;i<that.data.chat.length;i++)
+    for(let i=0;i<app.globalData.chatting.length;i++)
     {
-        if(that.data.chat[i].openid==this.data.goodsOwner)
+        if(app.globalData.chatting[i].openid==this.data.goodsOwner)
         {
             flag=1;
             break;
@@ -252,50 +310,38 @@ onShow(){
        isRead:true,
        chat:[]
    }
-        that.data.chat.push(tmp)
-        that.setData({
-            chat:that.data.chat
-        })
+   console.log("新增用户",tmp);
+   app.globalData.chatting.push(tmp)
 
         //把要发送的消息放进全局的聊天变量中
-        for(var i=0;i<that.data.chat.length;i++)
+        for(let i=0;i<app.globalData.chatting.length;i++)
         {
-            if(that.data.chat[i].openid==that.data.goodsOwner)
+            if(app.globalData.chatting[i].openid==that.data.goodsOwner)
             {
-                that.data.chat[i].chat.push(that.data.message)
-                that.setData({
-                    chat:that.data.chat
-                })
+                app.globalData.chatting[i].chat.push(JSON.parse(JSON.stringify(that.data.message)))
                 break;
             }
         }
-        app.globalData.chatting=JSON.parse(JSON.stringify(this.data.chat))
-        this.setData({
-            chat:JSON.parse(JSON.stringify(app.globalData.chatting))
-          })
+       
+        that.updateData();
 
    })
     }else{
+
     //把要发送的消息放进全局的聊天变量中
-    for(var i=0;i<that.data.chat.length;i++)
+    for(let i=0;i<app.globalData.chatting.length;i++)
     {
-        if(that.data.chat[i].openid==that.data.goodsOwner)
+        if(app.globalData.chatting[i].openid==that.data.goodsOwner)
         {
-            that.data.chat[i].chat.push(that.data.message)
-            that.setData({
-                chat:that.data.chat
-            })
+            app.globalData.chatting[i].chat.push(JSON.parse(JSON.stringify(that.data.message)))
             break;
         }
     }
-    app.globalData.chatting=JSON.parse(JSON.stringify(this.data.chat))
-    this.setData({
-        chat:JSON.parse(JSON.stringify(app.globalData.chatting))
-      })
-      this.pageScrollToBottom();
+    that.updateData();
+
 }
 
-
+this.pageScrollToBottom()
 
     //上传到数据库
     wx.cloud.callFunction({

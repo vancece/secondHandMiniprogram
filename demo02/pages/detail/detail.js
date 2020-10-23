@@ -621,7 +621,11 @@ Page({
         console.log(this.data.goodsData);
     },
     toChat(){
-        let goodsData=JSON.stringify(this.data.goodsData);
+        //let goodsData=JSON.stringify(this.data.goodsData);
+        let tmp={
+            ownerWxid:this.data.goodsData.ownerWxid
+          }
+        let goodsData=JSON.stringify(tmp);
         wx.navigateTo({
             url: '../../pages/chatting/index?goodsData='+goodsData
         });
