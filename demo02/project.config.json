@@ -121,10 +121,10 @@
 					"scene": null
 				},
 				{
-					"id": -1,
+					"id": 7,
 					"name": "商品详情",
 					"pathName": "pages/detail/detail",
-					"query": "",
+					"query": "_id=8e5be7055f66fedc002c50676e5a89b3",
 					"scene": null
 				},
 				{

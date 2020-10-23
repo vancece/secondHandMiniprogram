@@ -213,8 +213,6 @@ App({
                 }).catch(console.error);
             }
         })
-
-        this.startChat();
     },
 
     onShow(){

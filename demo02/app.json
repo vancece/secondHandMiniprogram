@@ -32,7 +32,8 @@
     "pages/test/cloud-function-test/index",
     "pages/test/securityContent/index",
     "pages/test/securityImgCheck/index",
-    "pages/test/evilTextCheckModule/index"
+    "pages/test/evilTextCheckModule/index",
+    "pages/order/order"
   ],
   "window": {
     "backgroundTextStyle": "light",

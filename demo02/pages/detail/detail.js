@@ -29,6 +29,9 @@ Page({
         startSecondComment: false,
         //记录窗口的高度
         windowHeight: 0,
+
+        //显示的模态框的名字，用来控制是否显示模态框
+        modalName: ''
     },
     onLoad(option) {
         wx.setNavigationBarTitle({
@@ -631,15 +634,6 @@ Page({
     //     }).exec();
     // },
 
-    showUser(){
-        console.log(this.data.goodsData);
-    },
-    toChat(){
-        let goodsData=JSON.stringify(this.data.goodsData);
-        wx.navigateTo({
-            url: '../../pages/chatting/index?goodsData='+goodsData
-        });
-    },
     //聊天按钮被点下时
     parentChatButtonTap() {
         console.log("父，按钮被点下");
@@ -649,5 +643,43 @@ Page({
     hideChatButton() {
         // console.log("隐藏按钮");
         this.selectComponent('#top-message-bar').hideButton();
+    },
+
+    //开启模块框1
+    showModal1() {
+        this.setData({
+            modalName: 'modal1'
+        })
+    },
+
+    //{
+    // 模态框1处理部分
+    //隐藏所有的模态框
+    hideModal() {
+        this.setData({
+            modalName: ''
+        })
+    },
+
+    //我想要按钮被按下
+    iWantIt() {
+        this.showModal1();
+    },
+
+    //跳转到聊天界面￥￥￥￥￥￥￥￥￥￥￥￥￥这个要修改
+    goToChat(){
+        let goodsData=JSON.stringify(this.data.goodsData);
+        wx.navigateTo({
+            url: '../../pages/chatting/index?goodsData='+goodsData
+        });
+        this.hideModal();
+    },
+
+    createOrder() {
+        let goodsData=JSON.stringify(this.data.goodsData);
+        wx.navigateTo({
+            url: '/pages/order/order?goodsData='+goodsData
+        });
+        this.hideModal();
     }
 })
