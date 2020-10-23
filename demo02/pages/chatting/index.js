@@ -4,8 +4,9 @@
  * @Author: Ghost
  * @Date: 2020-08-15 12:43:55
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-23 14:10:49
+ * @LastEditTime: 2020-10-23 15:02:15
  */
+const getTimeStamp = require("../../moudles/time/getTimeStamp/getTimeStamp.js")
 const app = getApp();
 Page({
   data: {
@@ -40,7 +41,7 @@ Page({
   //   })
   // }
 
-  onLoad: function (options) {
+  onLoad: async function (options) {
    // console.log(JSON.parse(options.goodsData));
     let tmp=JSON.parse(options.goodsData)
     //获取对应商品的用户信息
@@ -62,21 +63,9 @@ Page({
 
        this.pageScrollToBottom()
 
-    //获取今天的时间
-    //获取时间
-    const n = Date.now() + 8 * 3600000;
-    const date = new Date(n);
-    const h = date.getHours() < 10 ? '0' + date.getHours() + ':' : date.getHours() + ':';
-    const m = date.getMinutes() < 10 ? '0' + date.getMinutes() + ':' : date.getMinutes() + ':';
-    const s = date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds();
-    const Y = date.getFullYear() + '年';
-    const M = (date.getMonth() + 1) + '月';
-    const D = date.getDate() + '日';
 
-    var tmp_time = Y + M + D;
-    this.setData({
-      today:tmp_time
-    })
+    //获取今天的时间
+    this.getTime()
 },
 
 onShow(){
@@ -265,8 +254,23 @@ onShow(){
 
      },
 
+   //  获取时间
+     async getTime()
+     {
+        // return await getTimeStamp.getFormatTime();
+       let tmp = await getTimeStamp.getFormatTimeOnlyDate();
+       this.setData({
+           today:tmp
+       })
+     },
+
+     async getTimeAll()
+     {
+         return await getTimeStamp.getFormatTime()
+     },
+
    //父组件处理子组件按钮点击函数
-   parentButtonTap: function (e) {
+    parentButtonTap: async function (e) {
     console.log("父：组件收到按下按钮信息" + e.detail.message);
     //console.log(app.globalData.chatting);
     let that = this
@@ -285,16 +289,17 @@ onShow(){
 
 
         //获取时间
-        const n = Date.now() + 8 * 3600000;
-        const date = new Date(n);
-        const h = date.getHours() < 10 ? '0' + date.getHours() + ':' : date.getHours() + ':';
-        const m = date.getMinutes() < 10 ? '0' + date.getMinutes() + ':' : date.getMinutes() + ':';
-        const s = date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds();
-        const Y = date.getFullYear() + '年';
-        const M = (date.getMonth() + 1) + '月';
-        const D = date.getDate() + '日';
+        // const n = Date.now() + 8 * 3600000;
+        // const date = new Date(n);
+        // const h = date.getHours() < 10 ? '0' + date.getHours() + ':' : date.getHours() + ':';
+        // const m = date.getMinutes() < 10 ? '0' + date.getMinutes() + ':' : date.getMinutes() + ':';
+        // const s = date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds();
+        // const Y = date.getFullYear() + '年';
+        // const M = (date.getMonth() + 1) + '月';
+        // const D = date.getDate() + '日';
 
-        var tmp_time = Y + M + D + " " + h + m + s;
+        var tmp_time = await this.getTimeAll();
+        //var tmp_time = Y + M + D + " " + h + m + s;
         this.setData({
             ["message.time"]:tmp_time
         })

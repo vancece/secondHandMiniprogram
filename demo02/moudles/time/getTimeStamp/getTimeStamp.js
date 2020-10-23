@@ -18,10 +18,22 @@ const getFormatTime = async function () {
     const Y = date.getFullYear() + '年';
     const M = (date.getMonth() + 1) + '月';
     const D = date.getDate() + '日';
-    return Y + M + D + " " + h + m + s;
+    return String(Y + M + D + " " + h + m + s);
+}
+
+const getFormatTimeOnlyDate = async function () {
+    let date = new Date(await getTimeStamp());
+    const h = date.getHours() < 10 ? '0' + date.getHours() + ':' : date.getHours() + ':';
+    const m = date.getMinutes() < 10 ? '0' + date.getMinutes() + ':' : date.getMinutes() + ':';
+    const s = date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds();
+    const Y = date.getFullYear() + '年';
+    const M = (date.getMonth() + 1) + '月';
+    const D = date.getDate() + '日';
+    return String(Y + M + D);
 }
 
 module.exports = {
     getTimeStamp: getTimeStamp,
-    getFormatTime: getFormatTime
+    getFormatTime: getFormatTime,
+    getFormatTimeOnlyDate:getFormatTimeOnlyDate
 }
