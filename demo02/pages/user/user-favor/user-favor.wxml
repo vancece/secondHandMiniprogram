@@ -9,45 +9,6 @@
        wx:if="{{goodsData.length === 0}}"></image>
         <!--加载框-->
 <modal-loading id="modal-loading"></modal-loading>
-        <!--商品模块-->
-<!--        &lt;!&ndash;更新状态模态确认框&ndash;&gt;-->
-<!--<view class="cu-modal {{modalName=='DialogModal1'?'show':''}}">-->
-<!--    <view class="cu-dialog">-->
-<!--        <view class="cu-bar bg-white justify-end">-->
-<!--            <view class="content">确认已售出</view>-->
-<!--            <view class="action" bindtap="hideModal">-->
-<!--                <text class="cuIcon-close text-red"></text>-->
-<!--            </view>-->
-<!--        </view>-->
-<!--        <view class="padding-xl">-->
-<!--            确认已经售出了吗？售出之后将不会在首页中显示该商品。-->
-<!--        </view>-->
-<!--        <view class="cu-bar bg-white">-->
-<!--            <view class="action margin-0 flex-sub text-green solid-left" bindtap="hideModal">取消</view>-->
-<!--            <view class="action margin-0 flex-sub  solid-left" bindtap="updateGoodsStatusTo2ByGid">确定</view>-->
-<!--        </view>-->
-<!--    </view>-->
-<!--</view>-->
-
-<!--        &lt;!&ndash;删除模态确认框&ndash;&gt;-->
-<!--<view class="cu-modal {{modalName=='DialogModal2'?'show':''}}">-->
-<!--    <view class="cu-dialog">-->
-<!--        <view class="cu-bar bg-white justify-end">-->
-<!--            <view class="content">确认删除</view>-->
-<!--            <view class="action" bindtap="hideModal">-->
-<!--                <text class="cuIcon-close text-red"></text>-->
-<!--            </view>-->
-<!--        </view>-->
-<!--        <view class="padding-xl">-->
-<!--            确认删除吗？删除了以后就无法恢复了。-->
-<!--        </view>-->
-<!--        <view class="cu-bar bg-white">-->
-<!--            <view class="action margin-0 flex-sub text-green solid-left" bindtap="hideModal">取消</view>-->
-<!--            <view class="action margin-0 flex-sub  solid-left" bindtap="deleteIssueAndGoods">确定</view>-->
-<!--        </view>-->
-<!--    </view>-->
-<!--</view>-->
-
         <!--内容主体-->
 <view class="cu-list menu-avatar">
     <view

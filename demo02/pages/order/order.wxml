@@ -78,6 +78,7 @@
 </form>
 
 <view class="submit-button-box">
+    <text class="submit-button-box-left">{{goodsData.title}}</text>
     <button class="cu-btn round bg-green shadow {{buttonIsDisable?'buttonDisableStyle':''}}" bindtap="submit" disabled="{{buttonIsDisable}}">
         <text class="cuIcon-loading2 iconfont-spin" wx:if="{{isShowLoading}}"></text>
         <text class="cuIcon-check" wx:if="{{!isShowLoading}}"></text>

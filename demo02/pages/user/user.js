@@ -275,14 +275,29 @@ Page({
     //导航到认证页面
     toIdentification(){
         wx.navigateTo({
-            url: '../../pages/identification/index'
+            url: '/pages/identification/index'
         });
     },
 
     //点击导航到个人资料页面
     toUserInfo(){
         wx.navigateTo({
-            url: '../../pages/user-information/index'
+            url: '/pages/user-information/index'
+        });
+    },
+
+    //点击导航到发起的订单页面
+    toUserMyOrder() {
+        wx.navigateTo({
+            url: '/pages/user/user-my-order/user-my-order'
+        });
+    },
+
+    //点击跳转到接收订单页面
+    //点击导航到发起的订单页面
+    toUserMyReceiveOrder() {
+        wx.navigateTo({
+            url: '/pages/user/user-my-receive-order/user-my-receive-order'
         });
     }
 })

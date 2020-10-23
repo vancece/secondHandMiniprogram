@@ -1,0 +1,60 @@
+/* pages/user/user-my-order/order-detail/order-detail.wxss */
+.order-list{
+    margin: 10rpx 20rpx 20rpx 20rpx;
+    border-radius: 20rpx;
+    padding: 30rpx;
+    background-color: white;
+    box-shadow: 0 4rpx 8rpx #dfdfdf;
+}
+
+.order-list view text{
+    color: gray;
+    display: block;
+    font: 1rem;
+    letter-spacing: 2rpx;
+    padding: 5rpx 10rpx;
+}
+
+.order-list view view .order-list-create-time {
+    font-size: 1rem;
+    letter-spacing: 1rpx;
+    font-weight: bold;
+}
+
+.line-grey {
+    padding: 0!important;
+    height: 1rpx;
+    background-color: #dfdfdf;
+    margin-bottom: 10rpx;
+}
+
+.line-content {
+    display: flex;
+    justify-content: space-between;
+}
+
+.line-content text {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.line-content-left {
+    width: 35%;
+}
+
+.bottom-content {
+    width: 100%;
+    box-shadow: 0 -4rpx 8rpx #dfdfdf;
+    position: fixed;
+    bottom: 0;
+    background-color: white;
+    padding: 10rpx 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.bottom-content button {
+    margin: 0 10rpx 0 10rpx!important;
+    width: 190rpx!important;
+}

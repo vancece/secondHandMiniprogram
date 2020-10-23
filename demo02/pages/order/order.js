@@ -1,10 +1,13 @@
 // pages/order/order.js
+const app = getApp();
 Page({
 
     /**
      * 页面的初始数据
      */
     data: {
+        //商品数据
+        goodsData: {},
         //表单数据内容
         // {
         startDate: '2020-10-23',    //日期选择的开始日期
@@ -39,7 +42,12 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
-
+        //初始化商品数据
+        this.data.goodsData = JSON.parse(options.goodsData);
+        this.setData({
+            goodsData: this.data.goodsData
+        });
+        console.log(this.data.goodsData);
     },
 
     /**
@@ -130,7 +138,7 @@ Page({
             }
         }
 
-        //3.检查日期实践是否是当前以后实践
+        //3.检查日期实践是否是当前以后时间
 
         //4.检查收货地址
         if (this.data.address === '') {
@@ -161,6 +169,7 @@ Page({
 
     //点击了提交按钮
     async submit() {
+        //1.预处理
         this.setData({
             buttonIsDisable: true,
             isShowLoading: true,
@@ -174,18 +183,31 @@ Page({
             });
             return;
         }
-        //进行数据的上传
+
+        //2.进行数据的上传
         console.log("调用函数！！！！！！！！！")
-        // const databaseOrderAdd = require("../../moudles/database/order/add.js");
-        // await databaseOrderAdd.add('ownerOpenid', 'thingId', 'goodsOwnerOpenid', 'ownerName', 'ownerWechatName', 'ownerTelephone',
-        //     'ownerClass', 'ownerLeaveMessage', 'type', 'address');
-        //
-        const getTimeStamp = require("../../moudles/time/getTimeStamp/getTimeStamp.js")
-        console.log(await getTimeStamp.getFormatTime());
-        console.log(await getTimeStamp.getTimeStamp());
+        const databaseOrderAdd = require("../../moudles/database/order/add.js");
+        // name: '',           //名字
+        //     wechatName: '',     //微信号
+        //     telephone: '',      //手机号
+        //     date: '2020-10-23', //期望日期
+        //     time: '00:00',      //期望时间
+        //     address: '',        //期望收货地址
+        //     leaveMessage: '',   //留言信息
+        let addResult = await databaseOrderAdd.add(app.globalData.userData.openid, this.data.goodsData._id, this.data.goodsData.ownerWxid, this.data.name, this.data.wechatName, this.data.telephone,
+            this.data.leaveMessage, 'goods', this.data.address, this.data.date, this.data.time, this.data.goodsData.title);
+        console.log(addResult);
+        //  如果上传失败的话
+        if(addResult.status !== 'ok') {
+            this.showModal('modal1', '错误', addResult.errMsg);
+            this.setData({
+                buttonIsDisable: false,
+                isShowLoading: false,
+            });
+            return;
+        }
 
-
-        //收尾工作
+        //3.收尾工作
         this.setData({
             buttonIsDisable: true,
             isShowLoading: false,

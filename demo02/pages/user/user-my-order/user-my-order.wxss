@@ -1,0 +1,45 @@
+/* pages/user/user-my-order/user-my-order.wxss */
+.order-list{
+    margin: 10rpx 20rpx 20rpx 20rpx;
+    border-radius: 20rpx;
+    padding: 30rpx;
+    background-color: white;
+    box-shadow: 0 4rpx 8rpx #dfdfdf;
+}
+
+.order-list view text{
+    color: gray;
+    display: block;
+    font: 1rem;
+    letter-spacing: 2rpx;
+    padding: 5rpx 10rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.order-list view .order-list-create-time {
+    font-size: 1rem;
+    letter-spacing: 1rpx;
+    font-weight: bold;
+}
+
+.line-grey {
+    padding: 0!important;
+    height: 1rpx;
+    background-color: #dfdfdf;
+    margin-bottom: 10rpx;
+}
+
+.my-button {
+    width: 180rpx!important;
+}
+
+.order-list-bottom {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.order-list-bottom button{
+    margin: 0 10rpx 0 0!important;
+}
