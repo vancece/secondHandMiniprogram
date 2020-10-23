@@ -1,66 +1,200 @@
 // pages/order/order.js
 Page({
 
-  /**
-   * 页面的初始数据
-   */
-  data: {
+    /**
+     * 页面的初始数据
+     */
+    data: {
+        //表单数据内容
+        // {
+        startDate: '2020-10-23',    //日期选择的开始日期
+        endDate: '2020-11-23',      //日期选择的结束日期
 
-  },
+        startTime: '00:00',         //时间选择开始范围
+        endTime: '23:59',           //时间选择的结束范围
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad: function (options) {
+        buttonIsDisable: false,
+        isShowLoading: false,
 
-  },
 
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady: function () {
+        //表单绑定数据
+        name: '',           //名字
+        wechatName: '',     //微信号
+        telephone: '',      //手机号
+        date: '2020-10-23', //期望日期
+        time: '00:00',      //期望时间
+        address: '',        //期望收货地址
+        leaveMessage: '',   //留言信息
+        // }
 
-  },
+        //模态框数据
+        // {
+        modalName: '',      //模态框名字
+        modalContent: '',   //模态框提示
+        modalTitle: '',     //模态框标题
+        // }
+    },
 
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow: function () {
+    /**
+     * 生命周期函数--监听页面加载
+     */
+    onLoad: function (options) {
 
-  },
+    },
 
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide: function () {
+    /**
+     * 生命周期函数--监听页面初次渲染完成
+     */
+    onReady: function () {
 
-  },
+    },
 
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload: function () {
+    /**
+     * 生命周期函数--监听页面显示
+     */
+    onShow: function () {
 
-  },
+    },
 
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh: function () {
+    /**
+     * 生命周期函数--监听页面隐藏
+     */
+    onHide: function () {
 
-  },
+    },
 
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom: function () {
+    /**
+     * 生命周期函数--监听页面卸载
+     */
+    onUnload: function () {
 
-  },
+    },
 
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage: function () {
+    /**
+     * 页面相关事件处理函数--监听用户下拉动作
+     */
+    onPullDownRefresh: function () {
 
-  }
+    },
+
+    /**
+     * 页面上拉触底事件的处理函数
+     */
+    onReachBottom: function () {
+
+    },
+
+    /**
+     * 用户点击右上角分享
+     */
+    onShareAppMessage: function () {
+
+    },
+
+    //表单数据内容
+    // {
+    /*
+    input数据更新到逻辑
+    要调用这个函数必须设置data-input-{{要改变的变量的值}}
+    */
+    inputChange(e) {
+        let targetName = e.target.dataset.inputName;
+        if (!targetName) {
+            console.warn("调用inputChange失败，没有设置data-input-xxx");
+            return;
+        }
+
+        this.setData({
+            [targetName]: e.detail.value
+        });
+    },
+
+    //表单验证，返回bool代表是否通过检查
+    async formCheck() {
+        //1.检查name
+        if (this.data.name === '') {
+            this.showModal('modal1', '提示', '名字为空');
+            return false;
+        }
+
+        //2.检查微信号和手机号码wechatName telephone，两项必填一项
+        if (this.data.wechatName === '' && this.data.telephone === '') {
+            this.showModal('modal1', '提示', '为了卖家联系你，微信号和手机号码必填一项哦~');
+            return false;
+        } else if (this.data.telephone !== '') {
+            //验证手机号码
+            const Req = require("../../moudles/req/req.js")
+            if (!Req.isTelephone(this.data.telephone)) {
+                this.showModal('modal1', '提示', '请校验手机号码的格式是否正确');
+                return false;
+            }
+        }
+
+        //3.检查日期实践是否是当前以后实践
+
+        //4.检查收货地址
+        if (this.data.address === '') {
+            this.showModal('modal1', '提示', '期望收货地址不能为空');
+            return false;
+        }
+
+        //5.所有语句拼合起来，进行语义敏感分析
+        /*
+            name: '',           //名字
+            wechatName: '',     //微信号
+            telephone: '',      //手机号
+            date: '2020-10-23', //期望日期
+            time: '00:00',      //期望时间
+            address: '',        //期望收货地址
+            leaveMessage: '',   //留言信息
+            */
+        let tempSequence = this.data.name + this.data.wechatName + this.data.address + this.data.leaveMessage;
+        const evilTextCheck = require("../../moudles/evilTextCheck/evilTextCheck.js");
+        let result = await evilTextCheck.evilTextCheck(tempSequence);
+        if (!result.result) {
+            this.showModal('modal1', '提示', '含有敏感信息：' + result.evilWord);
+            return false;
+        }
+
+        return true;
+    },
+
+    //点击了提交按钮
+    async submit() {
+        this.setData({
+            buttonIsDisable: true,
+            isShowLoading: true,
+        });
+        let checkResult = await this.formCheck();
+        console.log(checkResult);
+
+        //收尾工作
+        this.setData({
+            buttonIsDisable: true,
+            isShowLoading: false,
+        });
+        wx.showToast({
+            title: '提交成功',
+            icon: 'success',
+            duration: 2000
+        });
+    },
+    // }
+
+    //模态框
+    // {
+    showModal(modalName, title, content) {
+        this.setData({
+            modalName: modalName,
+            modalContent: content,
+            modalTitle: title,
+        });
+    },
+
+    hideModal() {
+        this.setData({
+            modalName: ''
+        });
+    }
+    // }
 })

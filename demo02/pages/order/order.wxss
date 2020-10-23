@@ -1,1 +1,24 @@
 /* pages/order/order.wxss */
+.margin-top {
+    margin-top: 10rpx !important;
+}
+
+.submit-button-box {
+    position: fixed;
+    bottom: 10rpx;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    padding: 15rpx;
+    background-color: white;
+    box-shadow: 0 -4rpx 8rpx #dfdfdf;
+}
+
+.submit-button-box button {
+    width: 180rpx!important;
+    margin: 0 15rpx!important;
+}
+
+.buttonDisableStyle {
+    background-color: #dfdfdf!important;
+}
