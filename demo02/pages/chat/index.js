@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 11:55:02
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-23 13:58:01
+ * @LastEditTime: 2020-10-23 20:39:28
  */
 // pages/chat/index.js
 const app = getApp();
@@ -48,19 +48,52 @@ Page({
 
     //获取今天的时间
     //获取时间
-    const n = Date.now() + 8 * 3600000;
-    const date = new Date(n);
-    const h = date.getHours() < 10 ? '0' + date.getHours() + ':' : date.getHours() + ':';
-    const m = date.getMinutes() < 10 ? '0' + date.getMinutes() + ':' : date.getMinutes() + ':';
-    const s = date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds();
-    const Y = date.getFullYear() + '年';
-    const M = (date.getMonth() + 1) + '月';
-    const D = date.getDate() + '日';
+    // const n = Date.now() + 8 * 3600000;
+    // const date = new Date(n);
+    // const h = date.getHours() < 10 ? '0' + date.getHours() + ':' : date.getHours() + ':';
+    // const m = date.getMinutes() < 10 ? '0' + date.getMinutes() + ':' : date.getMinutes() + ':';
+    // const s = date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds();
+    // const Y = date.getFullYear() + '年';
+    // const M = (date.getMonth() + 1) + '月';
+    // const D = date.getDate() + '日';
 
-    var tmp_time = Y + M + D;
-    this.setData({
-      today:tmp_time
-    })
+    // var tmp_time = Y + M + D;
+    // this.setData({
+    //   today:tmp_time
+    // })
+    //得到本地时间
+    var d = new Date();
+
+    //得到1970年一月一日到现在的秒数
+    var local = d.getTime();
+
+    //本地时间与GMT时间的时间偏移差
+    var offset = d.getTimezoneOffset() * 60000;
+
+    //获取本地时区，判断如果是负的则相加得到格林尼治时间，正的则相减
+    var localUtc = new Date().getTimezoneOffset() /60;
+    //得到现在的格林尼治时间
+    var utcTime ;
+    if(localUtc>0){
+        utcTime = local - offset;
+    }else{
+        utcTime = local + offset;
+    }
+
+    //得到时区的绝对值
+    var localTime = utcTime + 3600000 * Math.abs(localUtc);
+
+   var nd = new Date(localTime);
+   let YY = nd.getFullYear() + '年';
+   let MM = nd.getMonth() + 1 + '月';
+   let dd = nd.getDate() + '日';
+   let hh = nd.getHours() + ':';
+   let mm = nd.getMinutes() + ':';
+   let ss = nd.getSeconds();
+   console.log(YY + MM + dd + hh + mm + ss);
+   this.setData({
+    today:YY + MM + dd
+})
     console.log(this.data.today);
   },
 

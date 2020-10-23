@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-21 21:28:14
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-11 12:30:38
+ * @LastEditTime: 2020-10-23 22:13:46
  */
 // pages/footprint/footprint.js
 const app = getApp();
@@ -16,6 +16,8 @@ Page({
   data: {
     footPrintsID:[],
     footPrintsGoods:[],
+    count:1,
+    times:0
   },
 
   /**
@@ -23,7 +25,7 @@ Page({
    */
   onLoad: function (options) {
     wx.setNavigationBarTitle({
-      title: '足迹'
+      title: '我的足迹'
     })
 
     this.showLoadingModal();
@@ -34,14 +36,15 @@ Page({
       name: 'getFootPrintsId',
     }).then((res)=>{
       that.setData({
-        footPrintsID:res.result.data[0].footPrints
+        footPrintsID:res.result.data[0].footPrints,
+        times:Math.ceil(res.result.data[0].footPrints.length/10)
       })
       console.log(this.data.footPrintsID);
       //获取具体商品
       wx.cloud.callFunction({
         name: 'getFootPrintsGoods',
         data: {
-          goodsId:that.data.footPrintsID
+          goodsId:that.data.footPrintsID.slice(0,10)
         }
       }).then((res)=>{
          console.log(res);
@@ -57,7 +60,7 @@ Page({
         }
 
         this.setData({
-           footPrintsGoods:tmp.reverse()
+           footPrintsGoods:tmp
           //footPrintsGoods:res1
         })
         console.log(that.data.footPrintsGoods);
@@ -94,6 +97,66 @@ Page({
 //隐藏loading-modal
 hideLoadingModal() {
     this.selectComponent("#modal-loading").hideLoadingModal();
+},
+
+//触底查询
+onReachBottom(){
+  let that = this
+  //先去掉上一次查询的10个
+    this.data.footPrintsID.splice(0,10)
+  //判断生下是否大于10个
+  if(this.data.footPrintsID.length>10)
+  {
+      //获取具体商品
+      wx.cloud.callFunction({
+        name: 'getFootPrintsGoods',
+        data: {
+          goodsId:that.data.footPrintsID.slice(0,10)
+        }
+      }).then((res)=>{
+        let tmp= that.data.footPrintsGoods;
+        for(var i=0;i<res.result.length;i++)
+        {
+          if(res.result[i]!=null)
+          {
+            tmp.push(res.result[i])
+          }
+        }
+
+        this.setData({
+            footPrintsGoods:tmp
+        })
+   
+      })
+  }
+  else if(this.data.footPrintsID.length>0){
+    //获取具体商品
+    wx.cloud.callFunction({
+      name: 'getFootPrintsGoods',
+      data: {
+        goodsId:that.data.footPrintsID.slice(0,10)
+      }
+    }).then((res)=>{
+      let tmp= that.data.footPrintsGoods;
+      for(var i=0;i<res.result.length;i++)
+      {
+        if(res.result[i]!=null)
+        {
+          tmp.push(res.result[i])
+        }
+      }
+
+      this.setData({
+          footPrintsGoods:tmp
+      })
+ 
+    })
+  }else{
+    //等于0查询完毕
+    this.setData({
+      count:that.data.times
+    })
+  }
 }
 
 })

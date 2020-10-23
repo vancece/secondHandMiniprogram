@@ -676,6 +676,7 @@ Page({
 
     //测试发送订阅
     subscribeSend(){
+
         wx.cloud.callFunction({
             name: 'loadMessage',
             data: {
