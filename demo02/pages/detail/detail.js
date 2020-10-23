@@ -44,11 +44,11 @@ Page({
             name: 'addFootPrint',
             // 传给云函数的参数
             data: {
-              goodsId: option,
+                goodsId: option,
             },
             // 成功回调
             complete: console.log
-          })
+        })
 
 
         //原本存在的
@@ -68,7 +68,7 @@ Page({
                 processedLastLoginTime: this.data.processedLastLoginTime
             });
 
-           
+
             //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
             //查看当前用户是否是售主，如果是的话，隐藏掉聊天信息按钮\
             // if(app.globalData.userData.openid === this.data.goodsData.ownerWxid) {
@@ -76,7 +76,7 @@ Page({
             //     that.hideChatButton();
             // }
         });
-        
+
     },
     onReady() {
         // var height = wx.getSystemInfoSync().windowHeight;
@@ -87,7 +87,7 @@ Page({
     },
     // 底部组件
     //父组件处理子组件按钮点击函数
-    parentButtonTap: function (e) {
+    parentButtonTap: async function (e) {
         //禁用发送按钮
         //如果消息为空，设置聚焦
         if (!e.detail.message) {
@@ -460,7 +460,7 @@ Page({
                     data: {
                         arrayData: targetData
                     }
-                }).then((res)=>{
+                }).then((res) => {
                     console.log("获取到的数据是");
                     console.log(res.result.targetUserData.data[0]);
                     that.data.ownerUserData = res.result.targetUserData.data[0];
@@ -635,18 +635,19 @@ Page({
     //     }).exec();
     // },
 
-    showUser(){
+    showUser() {
         console.log(this.data.goodsData);
     },
-    toChat(){
+    goToChat() {
         //let goodsData=JSON.stringify(this.data.goodsData);
-        let tmp={
-            ownerWxid:this.data.goodsData.ownerWxid
-          }
-        let goodsData=JSON.stringify(tmp);
+        let tmp = {
+            ownerWxid: this.data.goodsData.ownerWxid
+        }
+        let goodsData = JSON.stringify(tmp);
         wx.navigateTo({
-            url: '../../pages/chatting/index?goodsData='+goodsData
+            url: '../../pages/chatting/index?goodsData=' + goodsData
         });
+        this.hideModal();
     },
     //聊天按钮被点下时
     parentChatButtonTap() {
@@ -681,9 +682,9 @@ Page({
     },
 
     createOrder() {
-        let goodsData=JSON.stringify(this.data.goodsData);
+        let goodsData = JSON.stringify(this.data.goodsData);
         wx.navigateTo({
-            url: '/pages/order/order?goodsData='+goodsData
+            url: '/pages/order/order?goodsData=' + goodsData
         });
         this.hideModal();
     }
