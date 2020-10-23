@@ -167,6 +167,23 @@ Page({
         });
         let checkResult = await this.formCheck();
         console.log(checkResult);
+        if (!checkResult) {
+            this.setData({
+                buttonIsDisable: false,
+                isShowLoading: false,
+            });
+            return;
+        }
+        //进行数据的上传
+        console.log("调用函数！！！！！！！！！")
+        // const databaseOrderAdd = require("../../moudles/database/order/add.js");
+        // await databaseOrderAdd.add('ownerOpenid', 'thingId', 'goodsOwnerOpenid', 'ownerName', 'ownerWechatName', 'ownerTelephone',
+        //     'ownerClass', 'ownerLeaveMessage', 'type', 'address');
+        //
+        const getTimeStamp = require("../../moudles/time/getTimeStamp/getTimeStamp.js")
+        console.log(await getTimeStamp.getFormatTime());
+        console.log(await getTimeStamp.getTimeStamp());
+
 
         //收尾工作
         this.setData({
