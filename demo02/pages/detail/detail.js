@@ -29,6 +29,9 @@ Page({
         startSecondComment: false,
         //记录窗口的高度
         windowHeight: 0,
+
+        //显示的模态框的名字，用来控制是否显示模态框
+        modalName: ''
     },
     onLoad(option) {
         wx.setNavigationBarTitle({
@@ -41,11 +44,11 @@ Page({
             name: 'addFootPrint',
             // 传给云函数的参数
             data: {
-              goodsId: option,
+                goodsId: option,
             },
             // 成功回调
             complete: console.log
-          })
+        })
 
 
         //原本存在的
@@ -65,7 +68,7 @@ Page({
                 processedLastLoginTime: this.data.processedLastLoginTime
             });
 
-           
+
             //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
             //查看当前用户是否是售主，如果是的话，隐藏掉聊天信息按钮\
             // if(app.globalData.userData.openid === this.data.goodsData.ownerWxid) {
@@ -73,7 +76,7 @@ Page({
             //     that.hideChatButton();
             // }
         });
-        
+
     },
     onReady() {
         // var height = wx.getSystemInfoSync().windowHeight;
@@ -84,7 +87,7 @@ Page({
     },
     // 底部组件
     //父组件处理子组件按钮点击函数
-    parentButtonTap: function (e) {
+    parentButtonTap: async function (e) {
         //禁用发送按钮
         //如果消息为空，设置聚焦
         if (!e.detail.message) {
@@ -92,6 +95,21 @@ Page({
             return
         }
         this.disableButton();
+
+        //在这里检查留言的信息是否合法
+        console.log("在这里检查留言的信息是否合法");
+        const evilTextCheck = require("../../moudles/evilTextCheck/evilTextCheck.js");
+        let result = await evilTextCheck.evilTextCheck(e.detail.message);
+        //如果含有敏感词汇的话
+        if (!result.result) {
+            wx.showToast({
+                title: '请改敏感词汇' + result.evilWord,
+                icon: 'none',
+                duration: 2000
+            });
+            this.ableButton();
+            return;
+        }
 
         //发送到数据库
 
@@ -442,7 +460,7 @@ Page({
                     data: {
                         arrayData: targetData
                     }
-                }).then((res)=>{
+                }).then((res) => {
                     console.log("获取到的数据是");
                     console.log(res.result.targetUserData.data[0]);
                     that.data.ownerUserData = res.result.targetUserData.data[0];
@@ -617,18 +635,24 @@ Page({
     //     }).exec();
     // },
 
+<<<<<<< HEAD
     showUser(){
         console.log("share");
+=======
+    showUser() {
+        console.log(this.data.goodsData);
+>>>>>>> dacb3d4a3d606cfab829aa18aff9d3e6ffbe767a
     },
-    toChat(){
+    goToChat() {
         //let goodsData=JSON.stringify(this.data.goodsData);
-        let tmp={
-            ownerWxid:this.data.goodsData.ownerWxid
-          }
-        let goodsData=JSON.stringify(tmp);
+        let tmp = {
+            ownerWxid: this.data.goodsData.ownerWxid
+        }
+        let goodsData = JSON.stringify(tmp);
         wx.navigateTo({
-            url: '../../pages/chatting/index?goodsData='+goodsData
+            url: '../../pages/chatting/index?goodsData=' + goodsData
         });
+        this.hideModal();
     },
     //聊天按钮被点下时
     parentChatButtonTap() {
@@ -639,5 +663,34 @@ Page({
     hideChatButton() {
         // console.log("隐藏按钮");
         this.selectComponent('#top-message-bar').hideButton();
+    },
+
+    //开启模块框1
+    showModal1() {
+        this.setData({
+            modalName: 'modal1'
+        })
+    },
+
+    //{
+    // 模态框1处理部分
+    //隐藏所有的模态框
+    hideModal() {
+        this.setData({
+            modalName: ''
+        })
+    },
+
+    //我想要按钮被按下
+    iWantIt() {
+        this.showModal1();
+    },
+
+    createOrder() {
+        let goodsData = JSON.stringify(this.data.goodsData);
+        wx.navigateTo({
+            url: '/pages/order/order?goodsData=' + goodsData
+        });
+        this.hideModal();
     }
 })

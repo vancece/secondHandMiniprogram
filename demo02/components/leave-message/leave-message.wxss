@@ -48,3 +48,7 @@
     display: inline-block;
     margin-left: 5rpx;
 }
+
+.cuIcon-messagefill {
+    font-size: 1rem;
+}

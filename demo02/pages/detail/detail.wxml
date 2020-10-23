@@ -4,20 +4,58 @@
 * @Author: vancece
 * @Email: vancece@outlook.com
 * @CreatedTime: 2020/8/14 20:23
-* @LastChangeTime: 2020年8月22日17:16:30
+* @LastChangeTime: 2020年10月22日22:51:26
 * @Declaration: 商品详情页面
 * @Par: 传入参数_id=发布商品的_id
 -->
-        <!--<scroll-view id="page" style='height: {{windowHeight - 60}}px' scroll-y="true" scroll-top="{{scrollTop}}">-->
         <!--等待加载框-->
 <modal-loading id="modal-loading"></modal-loading>
 
+<<<<<<< HEAD
         <!-- <navigator url="../../pages/chatting/index?userData={{userData}}" >
             去到聊天
         </navigator> -->
         <button bindtap="showUser" open-type="share">分享</button>
         <button bindtap="toChat">点我跳转到聊天</button>
+=======
+        <!--提示模态框-->
+<view class="cu-modal {{modalName=='modal1'?'show':''}}">
+    <view class="cu-dialog">
+        <view class="cu-bar bg-white justify-end">
+            <view class="content">我想要</view>
+            <view class="action" bindtap="hideModal">
+                <text class="cuIcon-close text-red"></text>
+            </view>
+        </view>
+        <view class="padding-xl">
+            Modal 内容。
+        </view>
+        <view class="cu-bar bg-white">
+            <view class="action margin-0 flex-sub  solid-left" bindtap="goToChat">
+                <text class="cuIcon-community"></text>与Ta发起聊天
+            </view>
+            <view class="action margin-0 flex-sub text-green " bindtap="createOrder">
+                <text class="cuIcon-present"></text>下订单
+            </view>
+        </view>
+    </view>
+</view>
 
+        <!--顶部聊天购买模块-->
+<view class="buy-box">
+    <!--    <button class="cu-btn round bg-olive shadow">发起聊天</button>-->
+    <view class="buy-box-left">
+        <text>{{goodsData.title}}</text>
+        <view class="buy-box-left-view text-gray">
+            <text class="cuIcon-attentionfill margin-lr-xs"></text>
+            {{goodsData.view}}
+        </view>
+    </view>
+>>>>>>> dacb3d4a3d606cfab829aa18aff9d3e6ffbe767a
+
+
+    <button class="cu-btn round bg-orange shadow" bindtap="iWantIt">我想要</button>
+</view>
 
         <!--用户顶部信息栏-->
 <user-top-message-bar user-name="{{ownerUserData.username}}" student-identifying="{{ownerUserData.identified}}"
@@ -66,4 +104,5 @@
 ></send-message-bar-with-emoji>
 
 <view id="bottom"></view>
-        <!--</scroll-view>-->
+
+        <!--<image src="/static/img/buy.png" class="buy-button"></image>-->

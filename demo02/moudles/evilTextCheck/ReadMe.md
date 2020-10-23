@@ -1,5 +1,4 @@
 **罪恶文字检测**
-!!!实际上，这个还不能用，直接复制粘贴吧！
 如果文字包含：1、政治；2、色情；3、辱骂/低俗；4、暴恐/毒品；5、广告/灌水；6、迷信/邪教；7、其他违法（如跨站追杀/恶意竞争等）；8、综合；的话
 
 返回一个对象
@@ -23,11 +22,13 @@
 
 ##js函数方法中写上相对路径
 ```javascript
-var evilTextCheck = require("../../../moudles/evilTextCheck/evilTextCheck.js")
+const evilTextCheck = require("../../moudles/evilTextCheck/evilTextCheck.js");
 ```
 
-##调用方法
+##调用的方法必须是异步方法，包含关键字async
 ```javascript
-console.log(evilTextCheck.evilTextCheck("test content"));
+console.log(await evilTextCheck.evilTextCheck("test content"));
 ```
 
+by: vancece
+2020年10月22日 16点31分
