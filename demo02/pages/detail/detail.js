@@ -662,6 +662,30 @@ Page({
         });
         this.hideModal();
     },
+
+
+    //测试拉起订阅
+    subscribe(){
+        wx.requestSubscribeMessage({
+            tmplIds: ['kCAVFpTBTw6B2r2dm8Hx6JEDr1jGOD5meJqOIhLR8ew'],
+            success (res) { 
+                console.log(res);
+            }
+          })
+    },
+
+    //测试发送订阅
+    subscribeSend(){
+        wx.cloud.callFunction({
+            name: 'loadMessage',
+            data: {
+              status: 3,
+              toUser: app.globalData.userData.openid
+            }
+          }).then(console.log)
+
+    },
+
     //聊天按钮被点下时
     parentChatButtonTap() {
         console.log("父，按钮被点下");

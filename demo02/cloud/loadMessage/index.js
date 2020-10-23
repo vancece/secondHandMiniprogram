@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-10-22 14:11:07
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-22 14:17:56
+ * @LastEditTime: 2020-10-23 20:00:44
  */
 // 云函数入口文件
 const cloud = require('wx-server-sdk')
@@ -17,6 +17,7 @@ const MAX_LIMIT = 100
 exports.main = async (event, context) => {
   const wxContext = cloud.getWXContext()
 
+  //设置为已读
   if(event.status==1)
   {
     return await db.collection('chat').where({
@@ -30,6 +31,7 @@ exports.main = async (event, context) => {
   
   }
 
+  //获取未读
   if(event.status==2)
   {
     const countResult = await db.collection('chat').where({
@@ -58,6 +60,28 @@ exports.main = async (event, context) => {
         errMsg: acc.errMsg,
       }
     })
+  }
+
+
+  //发送消息推送
+  if(event.status == 3)
+  {
+      const result = await cloud.openapi.subscribeMessage.send({
+      touser: event.toUser,
+      page: '/pages/home/index',//要跳转的页面
+      lang: 'zh_CN',
+      data: {
+        thing1: {
+          value: '商品的名称'
+        },
+        thing8: {
+          value: '商品的备注'
+        },
+      },
+      templateId: 'kCAVFpTBTw6B2r2dm8Hx6JEDr1jGOD5meJqOIhLR8ew',
+      miniprogramState: 'developer'
+    })
+  return result
   }
  
   // return {

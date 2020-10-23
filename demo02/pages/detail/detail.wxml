@@ -15,7 +15,8 @@
             去到聊天
         </navigator> -->
         <button bindtap="showUser" open-type="share">分享</button>
-        <button bindtap="toChat">点我跳转到聊天</button>
+        <button bindtap="subscribe">拉起订阅</button>
+        <button bindtap="subscribeSend">发送订阅</button>
         <!--提示模态框-->
 <view class="cu-modal {{modalName=='modal1'?'show':''}}">
     <view class="cu-dialog">
