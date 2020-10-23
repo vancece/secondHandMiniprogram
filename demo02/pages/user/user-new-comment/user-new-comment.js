@@ -16,6 +16,9 @@ Page({
      */
     onLoad: function (options) {
         this.initCommentData();
+        wx.setNavigationBarTitle({
+            title: '新留言'
+        });
     },
 
     /**
