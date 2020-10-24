@@ -283,9 +283,15 @@
 				},
 				{
 					"id": -1,
-					"name": "订单",
-					"pathName": "pages/order/order",
+					"name": "user-我发起的订单",
+					"pathName": "pages/user/user-my-order/user-my-order",
 					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "user-我接收到的订单",
+					"pathName": "pages/user/user-my-receive-order/user-my-receive-order",
 					"scene": null
 				},
 				{

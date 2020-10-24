@@ -32,8 +32,20 @@ const getFormatTimeOnlyDate = async function () {
     return String(Y + M + D);
 }
 
+const getFormatTimeByUnixTimestamp = function (unixTimestamp) {
+    let date = new Date(unixTimestamp);
+    const h = date.getHours() < 10 ? '0' + date.getHours() + ':' : date.getHours() + ':';
+    const m = date.getMinutes() < 10 ? '0' + date.getMinutes() + ':' : date.getMinutes() + ':';
+    const s = date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds();
+    const Y = date.getFullYear() + '年';
+    const M = (date.getMonth() + 1) + '月';
+    const D = date.getDate() + '日';
+    return String(Y + M + D + " " + h + m + s);
+}
+
 module.exports = {
     getTimeStamp: getTimeStamp,
     getFormatTime: getFormatTime,
-    getFormatTimeOnlyDate:getFormatTimeOnlyDate
+    getFormatTimeOnlyDate:getFormatTimeOnlyDate,
+    getFormatTimeByUnixTimestamp: getFormatTimeByUnixTimestamp
 }

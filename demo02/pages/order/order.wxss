@@ -8,7 +8,8 @@
     bottom: 10rpx;
     width: 100%;
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
+    align-items: center;
     padding: 15rpx;
     background-color: white;
     box-shadow: 0 -4rpx 8rpx #dfdfdf;
@@ -21,4 +22,12 @@
 
 .buttonDisableStyle {
     background-color: #dfdfdf!important;
+}
+
+.submit-button-box-left {
+    max-width: 70%;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    margin-left: 10rpx;
 }

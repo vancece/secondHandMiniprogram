@@ -723,6 +723,7 @@ Page({
 
     createOrder() {
         let goodsData = JSON.stringify(this.data.goodsData);
+        console.log(goodsData);
         wx.navigateTo({
             url: '/pages/order/order?goodsData=' + goodsData
         });

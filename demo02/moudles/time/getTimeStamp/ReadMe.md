@@ -18,3 +18,8 @@ console.log(await getTimeStamp.getTimeStamp());
 console.log(await getTimeStamp.getFormatTime());
 ```
 
+将时间戳转为正规时间
+```javascript
+console.log(getTimeStamp.getFormatTimeByUnixTimestamp(xxxxxxxxxx));
+```
+

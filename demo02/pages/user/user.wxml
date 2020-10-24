@@ -48,8 +48,33 @@
     </view>
     <!--列表模块-->
     <view class="cu-list menu">
-    
 
+        <!-- 我发起的订单 -->
+        <view class="cu-item arrow border-buttom" bindtap="toUserMyOrder">
+            <view class="content">
+                <text class="cuIcon-edit text-pink"></text>
+                <text class="text-grey">我发起的订单</text>
+            </view>
+
+            <view class="action">
+                <view class="cu-avatar-group">
+                    <text></text>
+                </view>
+            </view>
+        </view>
+        <!-- 我收到的订单 -->
+        <view class="cu-item arrow border-buttom" bindtap="toUserMyReceiveOrder">
+            <view class="content">
+                <text class="cuIcon-list text-blue"></text>
+                <text class="text-grey">我收到的订单</text>
+            </view>
+
+            <view class="action">
+                <view class="cu-avatar-group">
+                    <text></text>
+                </view>
+            </view>
+        </view>
         <!-- 个人资料 -->
         <view class="cu-item arrow border-buttom" bindtap="toUserInfo">
             <view class="content">
@@ -75,22 +100,6 @@
                 <view class="cu-tag round bg-blue light" wx:if="{{myInfo.identified==true}}">已认证</view>
             </view>
         </view>
-   
-
-        <!-- 所在地 -->
-       <!-- <view class="cu-item {{menuArrow?'arrow':''}} border-buttom">
-            <view class="content">
-                <text class="cuIcon-location text-green"></text>
-                <text class="text-grey">所在地</text>
-            </view>
-
-            <view class="action">
-                <view class="">
-                   <text>{{myInfo.province}} </text>
-                   <text>{{myInfo.city}}</text>
-                </view>
-            </view>
-        </view>-->
 
         <!-- 年龄 -->
         <view class="cu-item {{menuArrow?'arrow':''}} border-buttom">
@@ -121,18 +130,5 @@
                 <text class="text-grey">联系客服</text>
             </button>
         </view>
-
-        <!-- <view class="cu-item {{menuArrow?'arrow':''}}">
-            <view class="content">
-                <text class="cuIcon-btn text-green"></text>
-                <text class="text-grey">按钮</text>
-            </view>
-            <view class="action">
-                <button class="cu-btn round bg-green shadow" bindtap="tauch">
-                    <text class="cuIcon-upload"></text>
-                    上传
-                </button>
-            </view>
-        </view> -->
     </view>
 </scroll-view>
