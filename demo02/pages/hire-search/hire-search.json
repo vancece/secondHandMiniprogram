@@ -2,5 +2,6 @@
   "usingComponents": {
     "hire-searchbar-real": "/components/hire-searchbar-real/hire-searchbar-real",
     "goods": "/components/goods/goods"
-  }
+  },
+  "navigationBarTitleText": "超值租搜索"
 }

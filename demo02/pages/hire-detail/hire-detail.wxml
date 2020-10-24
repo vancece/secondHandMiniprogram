@@ -1,0 +1,94 @@
+        <!--等待加载框-->
+<modal-loading id="modal-loading"></modal-loading>
+
+        <!-- <navigator url="../../pages/chatting/index?userData={{userData}}" >
+            去到聊天
+        </navigator> -->
+        <button bindtap="showUser" open-type="share">分享</button>
+        <button bindtap="subscribe">拉起订阅</button>
+        <button bindtap="subscribeSend">发送订阅</button>
+        <!--提示模态框-->
+<view class="cu-modal {{modalName=='modal1'?'show':''}}">
+    <view class="cu-dialog">
+        <view class="cu-bar bg-white justify-end">
+            <view class="content">我想要</view>
+            <view class="action" bindtap="hideModal">
+                <text class="cuIcon-close text-red"></text>
+            </view>
+        </view>
+        <view class="padding-xl">
+            Modal 内容。
+        </view>
+        <view class="cu-bar bg-white">
+            <view class="action margin-0 flex-sub  solid-left" bindtap="goToChat">
+                <text class="cuIcon-community"></text>与Ta发起聊天
+            </view>
+            <view class="action margin-0 flex-sub text-green " bindtap="createOrder">
+                <text class="cuIcon-present"></text>下订单
+            </view>
+        </view>
+    </view>
+</view>
+
+        <!--顶部聊天购买模块-->
+<view class="buy-box">
+    <!--    <button class="cu-btn round bg-olive shadow">发起聊天</button>-->
+    <view class="buy-box-left">
+        <text>{{goodsData.title}}</text>
+        <view class="buy-box-left-view text-gray">
+            <text class="cuIcon-attentionfill margin-lr-xs"></text>
+            {{goodsData.view}}
+        </view>
+    </view>
+
+
+    <button class="cu-btn round bg-orange shadow" bindtap="iWantIt">我想要</button>
+</view>
+
+        <!--用户顶部信息栏-->
+<user-top-message-bar user-name="{{ownerUserData.username}}" student-identifying="{{ownerUserData.identified}}"
+                      bottom-message="最后登录时间 {{processedLastLoginTime}}"
+                      user-head-image-url="{{ownerUserData.imageUrl}}"
+                      bind:parentChatButtonTap="parentChatButtonTap"
+                      id="top-message-bar"
+></user-top-message-bar>
+<title-bar color="green">商品属性</title-bar>
+<view class="describe-box">
+    <text class="describe">类别：{{goodsData.sort}}</text>
+    <text class="describe color-red">购买价格：{{goodsData.purchasePrice}} ￥</text>
+    <text class="describe color-red">售出价格：{{goodsData.sellingPrice}} ￥</text>
+    <text class="describe color-red">是否可还价：{{goodsData.bargain ? '是' : '否'}}</text>
+    <text class="describe color-red">是否全新：{{goodsData.new ? '是' : '否'}}</text>
+</view>
+
+        <!--标题-->
+<title-bar color="blue">售主留言</title-bar>
+<view class="saler-message">{{goodsData.describe}}</view>
+        <!--图片展示-->
+<view wx:if="{{photoDisplayExit}}" class="animation-{{animation}} animation-reverse">
+    <!--        标题-->
+    <title-bar color="orange">{{goodsData.title}}</title-bar>
+    <!--图片展示块-->
+    <photo-display-normal-swiper class="box" swiperList="{{swiperList}}"></photo-display-normal-swiper>
+</view>
+
+        <!--标题-->
+<title-bar color="orange">留言板块</title-bar>
+        <!--留言板块-->
+<leave-message id="leave-message-box" bind:parentOneComment="parentOneComment"
+               bind:parentSecondComment="parentSecondComment"
+               bind:parentStartSecondComment="parentStartSecondComment"
+></leave-message>
+        <!--        底部评论组件-->
+        <!--遮罩，点击的时候让子组件收起emoji菜单-->
+<view class="cf-bg" catchtap="tapBg" style="display:{{cfBg ? 'block' : 'none'}}"></view>
+        <!--<button bindtap="clearInput">父组件的clearInput</button>-->
+<send-message-bar-with-emoji bind:cemojiCfBg="cemojiCfBg"
+                             bind:parentButtonTap="parentButtonTap" id="send-message-bar"
+                             bind:parentChangeBg="parentChangeBg" left-icon="favor"
+                             bind:parentLeftIconPassed="parentLeftIconPassed" left-icon-changed="favorfill"
+                             bind:parentHideLeftTips="parentHideLeftTips"
+                             left-icon-changed-color="orange"
+></send-message-bar-with-emoji>
+
+<view id="bottom"></view>

@@ -1,0 +1,105 @@
+/* pages/hire-detail/hire-detail.wxss */
+/*引入动画css*/
+@import "/colorUI/animation.wxss";
+/* pages/detail/detail.wxss */
+/*用户信息模块*/
+page {
+    padding-top: 104rpx;
+}
+
+user-top-message-bar {
+    display: block;
+    margin: 0 0 10rpx 0;
+}
+
+/*图片展示块*/
+photo-display-normal-swiper {
+    display: block;
+    margin-bottom: 10rpx;
+    width: 100%;
+}
+
+/*标题*/
+title-bar {
+    margin-top: 10rpx;
+}
+
+leave-message-bottom-menu {
+    width: 100%;
+    display: block;
+    position: fixed;
+    bottom: 0;
+}
+/*售主留言*/
+saler-leave-message-box {
+    margin-bottom: 10rpx;
+    width: 100%;
+}
+/*底部评论组件*/
+page{
+    padding-bottom: 100rpx;
+}
+.cf-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-color: transparent;
+    z-index: 99;
+}
+.saler-message {
+    background-color: white;
+    padding: 10rpx 30rpx 20rpx;
+    font-size: 30rpx;
+    margin-bottom: 10rpx;
+}
+.describe-box {
+    margin-bottom: 10rpx;
+    background-color: white;
+}
+
+.describe {
+    color: #454545;
+    padding: 20rpx 60rpx;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.buy-button {
+    width: 100rpx;
+    height: 66rpx;
+    position: fixed;
+    bottom: 120rpx;
+    right: 40rpx;
+}
+
+.buy-box {
+    z-index: 100;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    background-color: white;
+    padding: 15rpx;
+    margin: 0 0 10rpx 0;
+    box-shadow: 0 4rpx 8rpx #dfdfdf;
+}
+.buy-box text {
+    margin-left: 20rpx;
+}
+
+.buy-box .cu-btn {
+    margin: 0 15rpx;
+    width: 180rpx!important;
+}
+
+.buy-box-left-view {
+    margin-left: 15rpx;
+    display: inline-block;
+}

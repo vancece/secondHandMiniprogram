@@ -38,7 +38,8 @@
     "pages/hire-release/hire-release",
     "pages/user/user-my-order/user-my-order",
     "pages/user/user-my-receive-order/user-my-receive-order",
-    "pages/user/user-my-order/order-detail/order-detail"
+    "pages/user/user-my-order/order-detail/order-detail",
+    "pages/hire-detail/hire-detail"
   ],
   "window": {
     "backgroundTextStyle": "light",
