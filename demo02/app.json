@@ -33,7 +33,9 @@
     "pages/test/securityContent/index",
     "pages/test/securityImgCheck/index",
     "pages/test/evilTextCheckModule/index",
-    "pages/order/order"
+    "pages/order/order",
+    "pages/hire-search/hire-search",
+    "pages/hire-release/hire-release"
   ],
   "window": {
     "backgroundTextStyle": "light",

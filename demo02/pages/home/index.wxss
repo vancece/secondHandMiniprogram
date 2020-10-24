@@ -37,6 +37,7 @@ page{
 	overflow: hidden;
 	border-radius: 5px;
 	width: 48%;
+	height: 500rpx;
 	margin-bottom: 10rpx;
 	margin-top: 10rpx;
 }
@@ -93,4 +94,8 @@ page{
 	color: grey;
 	letter-spacing: 2rpx;
 	font-size: .9rem;
+}
+.position{
+	width: 100%;
+	height: 500rpx;
 }

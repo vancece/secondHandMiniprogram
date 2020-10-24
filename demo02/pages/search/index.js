@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 18:17:39
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-11 13:20:53
+ * @LastEditTime: 2020-10-24 15:40:20
  */
 // pages/search/index.js
 Page({
@@ -67,22 +67,6 @@ Page({
       good:e.detail.data.result.data
     })
 
-    //下载图片
-    // for(let i=0;i<this.data.good.length;i++)
-    // {
-    //   var tmp=[]
-    //   for(let j=0;j<this.data.good[i].picturesUrl.length;j++)
-    //   {
-    //     var tmpUrl=await wx.cloud.downloadFile({
-    //       fileID: this.data.good[i].picturesUrl[j], // 文件 ID
-    //     })
-    //     tmp.push(tmpUrl)
-    //   }
-    //   let good = "good["+i+"].picturesUrl";
-    //   this.setData({
-    //     [good]:tmp
-    //   })
-    // }
     console.log(this.data.good);
     if(this.data.good==undefined)
     {

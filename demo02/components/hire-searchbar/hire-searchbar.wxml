@@ -1,0 +1,22 @@
+<!--components/hire-searchbar/hire-searchbar.wxml-->
+<view class="weui-search-bar {{extClass}}">
+    <navigator class="weui-search-bar__form" url="/pages/hire-search/hire-search">
+        <view class="weui-search-bar__box">
+            <icon class="weui-icon-search_in-box" type="search" size="18"></icon>
+            <input disabled="{{true}}" type="text" class="weui-search-bar__input" placeholder="{{placeholder}}" value="{{value}}" focus="{{focus}}" bindblur="inputBlur" bindfocus="inputFocus" bindinput="inputChange" />
+            <view class="weui-icon-clear" wx:if="{{value.length > 0}}" bindtap="clearInput">
+                <icon type="clear" size="18"></icon>
+            </view>
+        </view>
+        <label class="weui-search-bar__label" hidden="{{searchState}}" bindtap="showInput">
+            <icon class="weui-icon-search" type="search" size="18"></icon>
+            <view class="weui-search-bar__text">搜索</view>
+        </label>
+    </navigator>
+    <view wx:if="{{cancel && searchState}}" class="weui-search-bar__cancel-btn" bindtap="hideInput">{{cancelText}}</view>
+</view>
+<mp-cells class="searchbar-result  {{extClass}}" wx:if="{{searchState && result.length > 0}}">
+    <mp-cell bindtap="selectResult" data-index="{{index}}" wx:for="{{result}}" hover>
+        <view>{{item.text}}</view>
+    </mp-cell>
+</mp-cells>

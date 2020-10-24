@@ -1,7 +1,7 @@
 /* pages/chat/index.wxss */
-.time{
+/* .time{
     width: 250rpx !important;
-}
+} */
 .box-message{
     width: 350rpx !important;
 }
@@ -24,6 +24,6 @@
 .toady{
   width: 50rpx !important;
 }
-.notToday{
+.notoday{
   width: 200rpx !important;
 }

@@ -287,6 +287,12 @@
 					"pathName": "pages/order/order",
 					"query": "",
 					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "超值租",
+					"pathName": "pages/hire/hire",
+					"scene": null
 				}
 			]
 		}

@@ -235,7 +235,8 @@ Component({
                             name: 'search',
                             // 传给云函数的参数
                             data: {
-                                search: this.data.input
+                                search: this.data.input,
+                                status:1//出售商品的搜索
                             },
                             // success: function(res) {
                             //   console.log(res)

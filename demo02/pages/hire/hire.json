@@ -1,4 +1,8 @@
 {
   "usingComponents": {
-  }
+    "hire-searchbar": "/components/hire-searchbar/hire-searchbar",
+    "title-bar": "/components/title-bar/title-bar",
+    "goods": "/components/goods/goods"
+  },
+  "navigationBarTitleText": "超值租"
 }
