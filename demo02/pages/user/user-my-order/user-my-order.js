@@ -132,8 +132,7 @@ Page({
     async loadOrderData() {
         const get = require("../../../moudles/database/order/get.js");
         let result = await get.getByOwnerOpenid(app.globalData.userData.openid, 10);
-        console.log("结果是");
-        console.log(result);
+
         if (result.status !== 'ok') {
             this.showModal('modal1', '错误', result.errMsg);
             this.hideLoadingModal();

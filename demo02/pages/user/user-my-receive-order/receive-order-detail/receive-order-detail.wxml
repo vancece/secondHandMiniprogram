@@ -1,0 +1,97 @@
+<!--pages/user/user-my-order/order-detail/order-detail.wxml-->
+        <!--/*-->
+        <!--* @Author: vancece-->
+        <!--* @Time: 2020年10月23日20:13:57-->
+        <!--* @ChangeTime: 2020年10月23日20:13:50-->
+        <!--* @Declaration: 订单详情-->
+        <!--*/-->
+        <!--当数据为空时，显示图片-->
+        <!--模态框1 modal1-->
+<view class="cu-modal {{modalName=='modal1'?'show':''}}">
+    <view class="cu-dialog">
+        <view class="cu-bar bg-white justify-end">
+            <view class="content">{{modalTitle}}</view>
+            <view class="action" bindtap="hideModal">
+                <text class="cuIcon-close text-red"></text>
+            </view>
+        </view>
+        <view class="padding-xl">
+            {{modalContent}}
+        </view>
+    </view>
+</view>
+
+<!--模块框2 modal2-->
+<view class="cu-modal {{modalName=='modal2'?'show':''}}">
+    <view class="cu-dialog">
+        <view class="cu-bar bg-white justify-end">
+            <view class="content">{{modalTitle}}</view>
+            <view class="action" bindtap="hideModal">
+                <text class="cuIcon-close text-red"></text>
+            </view>
+        </view>
+        <view class="padding-xl">
+            {{modalContent}}
+        </view>
+        <view class="cu-bar bg-white">
+            <view class="action margin-0 flex-sub solid-left" data-status="1" data-thing-id="{{orderData._id}}" wx:if="{{!isFinished}}" bindtap="changeOrderStatus">交易完成，不下架</view>
+            <view class="action margin-0 flex-sub text-green solid-left" data-status="1" data-thing-id="{{orderData._id}}" data-goods-id="{{orderData.thingId}}" bindtap="downloadGoods">交易完成，下架</view>
+        </view>
+    </view>
+</view>
+
+<image src="/static/img/empty.jpg" style="display: block;margin: 200rpx auto 0 auto;"
+       wx:if="{{goodsData.length === 0}}"></image>
+        <!--加载框-->
+<modal-loading id="modal-loading"></modal-loading>
+        <!--内容主体-->
+<view class="order-list">
+    <view>
+        <view class="line-content">
+            <text class="line-content-left order-list-create-time">创建时间：</text>
+            <text class="line-content-right">{{orderData.createTime}}</text>
+        </view>
+
+        <text class="line-grey"></text>
+
+        <view class="line-content">
+            <text class="line-content-left">期望交易地址：</text>
+            <text class="line-content-right">{{orderData.address}}</text>
+        </view>
+
+        <view class="line-content">
+            <text class="line-content-left">期望交易时间：</text>
+            <text class="line-content-right">{{orderData.expectTimeStamp}}</text>
+        </view>
+
+        <view class="line-content">
+            <text class="line-content-left">名字：</text>
+            <text class="line-content-right">{{orderData.thingName}}</text>
+        </view>
+
+        <view class="line-content">
+            <text class="line-content-left">状态：</text>
+            <text class="line-content-right text-yellow" wx:if="{{orderData.status === 0}}">未交易</text>
+            <text class="line-content-right text-blue" wx:if="{{orderData.status === 1}}">已交易</text>
+            <text class="line-content-right text-red" wx:if="{{orderData.status === 2}}">已超时</text>
+        </view>
+
+        <view class="line-content">
+            <text class="line-content-left">类型：</text>
+            <text class="line-content-right">{{orderData.type === 'goods' ? '二手商品' : '其它'}}</text>
+        </view>
+
+        <view class="line-content">
+            <text class="line-content-left">留言：</text>
+            <text class="line-content-right">{{orderData.ownerLeaveMessage}}</text>
+        </view>
+    </view>
+</view>
+
+<view class="bottom-content">
+    <button class="cu-btn round bg-blue shadow" bindtap="showModal2" disabled="{{buttonIsDisable}}">
+        <text class="cuIcon-loading2 iconfont-spin" wx:if="{{isLoading}}"></text><text wx:if="{{isLoading}}"> 交易设置</text>
+        <text class="cuIcon-settings" wx:if="{{!isLoading}}"> 交易设置</text>
+    </button>
+
+</view>

@@ -34,7 +34,7 @@ exports.main = async (event, context) => {
 
     //1.9如果是自己给自己留言的话，就不发送
     if(wxContext.OPENID === event.toOpenid) {
-        console.log("自己给自己回复，不进行消息的通知");
+        // console.log("自己给自己回复，不进行消息的通知");
         return "ok"
     }
     //2.进行留言通知的发送
@@ -49,7 +49,7 @@ exports.main = async (event, context) => {
         const detailPageSrc = '/pages/detail/detail' + '?' + '_id=' + event.goods_id;
         let messageTitle = "给你回复";
         let messageBody = event.message;
-        console.log("插入通知");
+        // console.log("插入通知");
         // console.log(time);
         let fromOpenid = wxContext.OPENID;
         cloud.callFunction({

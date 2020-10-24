@@ -21,8 +21,6 @@
     </view>
 </view>
 
-<image src="/static/img/empty.jpg" style="display: block;margin: 200rpx auto 0 auto;"
-       wx:if="{{goodsData.length === 0}}"></image>
         <!--加载框-->
 <modal-loading id="modal-loading"></modal-loading>
         <!--内容主体-->
@@ -52,9 +50,9 @@
 
         <view class="line-content">
             <text class="line-content-left">状态：</text>
-            <text class="line-content-right text-yellow" wx:if="{{orderData.status === 0}}">状态：未交易</text>
-            <text class="line-content-right text-blue" wx:if="{{orderData.status === 1}}">状态：已交易</text>
-            <text class="line-content-right text-red" wx:if="{{orderData.status === 2}}">状态：已超时</text>
+            <text class="line-content-right text-yellow" wx:if="{{orderData.status === 0}}">未交易</text>
+            <text class="line-content-right text-blue" wx:if="{{orderData.status === 1}}">已交易</text>
+            <text class="line-content-right text-red" wx:if="{{orderData.status === 2}}">已超时</text>
         </view>
 
         <view class="line-content">
@@ -70,6 +68,9 @@
 </view>
 
 <view class="bottom-content">
-    <button class="cu-btn round bg-blue shadow">已交易</button>
-    <button class="cu-btn round bg-red shadow">删除</button>
+    <button class="cu-btn round bg-blue shadow" data-thing-id="{{orderData._id}}" data-status="1" bindtap="changeStatus" disabled="{{buttonIsDisable}}">
+        <text class="cuIcon-loading2 iconfont-spin" wx:if="{{isLoading}}"></text><text wx:if="{{isLoading}}"> 已交易</text>
+        <text class="cuIcon-emoji" wx:if="{{!isLoading}}"> 已交易</text>
+        </button>
+
 </view>

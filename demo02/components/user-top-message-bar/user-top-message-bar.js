@@ -30,7 +30,7 @@ Component({
 
         //隐藏按钮
         hideButton(){
-            console.log("子： 隐藏按钮");
+            // console.log("子： 隐藏按钮");
             this.setData({
                 hideButton: true
             });

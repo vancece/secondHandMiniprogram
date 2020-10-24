@@ -1,2 +1,43 @@
-<!--pages/user/user-my-receive-order/user-my-receive-order.wxml-->
-<text>pages/user/user-my-receive-order/user-my-receive-order.wxml</text>
+<!--/*-->
+        <!--* @Author: vancece-->
+        <!--* @Time: 2020年10月23日20:13:57-->
+        <!--* @ChangeTime: 2020年10月23日20:13:50-->
+        <!--* @Declaration: 用户首页已经发布订单的页面-->
+        <!--*/-->
+        <!--当数据为空时，显示图片-->
+        <!--模态框1 modal1-->
+<view class="cu-modal {{modalName=='modal1'?'show':''}}">
+    <view class="cu-dialog">
+        <view class="cu-bar bg-white justify-end">
+            <view class="content">{{modalTitle}}</view>
+            <view class="action" bindtap="hideModal">
+                <text class="cuIcon-close text-red"></text>
+            </view>
+        </view>
+        <view class="padding-xl">
+            {{modalContent}}
+        </view>
+    </view>
+</view>
+
+<image src="/static/img/empty.jpg" style="display: block;margin: 200rpx auto 0 auto;"
+       wx:if="{{orderData.length === 0}}"></image>
+        <!--加载框-->
+<modal-loading id="modal-loading"></modal-loading>
+        <!--内容主体-->
+<view class="order-list" wx:for="{{orderData}}" >
+    <view data-order-id="{{item._id}}" bindtap="jumpToOrderDetail">
+        <text class="order-list-create-time">创建时间：{{item.createTime}}</text>
+        <text class="line-grey"></text>
+        <text class="order-list-item">期望交易地址：{{item.address}}</text>
+        <text class="order-list-item">期望交易时间：{{item.expectTimeStamp}}</text>
+        <text class="order-list-item">名字：{{item.thingName}}</text>
+        <view class="order-list-item" wx:if="{{item.status === 0}}">状态：<text class="text-yellow" style="display: inline;">未交易</text></view>
+        <view class="order-list-item" wx:if="{{item.status === 1}}">状态：<text class="text-blue" style="display: inline;">已交易</text></view>
+        <view class="order-list-item" wx:if="{{item.status === 2}}">状态：<text class="text-red" style="display: inline;">已超时</text></view>
+        <text class="order-list-item">类型：{{item.type === 'goods' ? '二手商品' : '其它'}}</text>
+    </view>
+    <view wx:if="{{item.type === 'goods'}}" class="order-list-bottom">
+        <button class="my-button cu-btn round bg-olive shadow" data-goods-id="{{item.thingId}}" bindtap="jumpToGoodsDetail">查看商品</button>
+    </view>
+</view>

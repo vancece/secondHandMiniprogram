@@ -1,10 +1,10 @@
 const add = async function (ownerOpenid, thingId, goodsOwnerOpenid, ownerName, ownerWechatName, ownerTelephone,
                             ownerLeaveMessage, type, address, expectDate, expectTime, thingName) {
-    console.log("*********************add**********************");
+    // console.log("*********************add**********************");
     //1.获取服务器时间戳
     const getTimeStamp = require("../../time/getTimeStamp/getTimeStamp.js")
     let nowTimeStamp = await getTimeStamp.getTimeStamp();
-    console.log(nowTimeStamp);
+    // console.log(nowTimeStamp);
 
     // console.log("ownerOpenid");
     // console.log(ownerOpenid);
