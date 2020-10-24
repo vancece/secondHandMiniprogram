@@ -37,7 +37,6 @@ page{
 	overflow: hidden;
 	border-radius: 5px;
 	width: 48%;
-	height: 500rpx;
 	margin-bottom: 10rpx;
 	margin-top: 10rpx;
 }
