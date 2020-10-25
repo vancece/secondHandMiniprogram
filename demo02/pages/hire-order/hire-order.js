@@ -176,6 +176,11 @@ async submit() {
       icon: 'success',
       duration: 2000
   });
+
+   //倒数2秒跳转页面
+   setTimeout(() => {
+    this.success();
+}, 2000);
 },
 // }
 
@@ -193,7 +198,32 @@ hideModal() {
   this.setData({
       modalName: ''
   });
-}
+},
 
+
+
+//如果订单提交成功
+success() {
+    wx.redirectTo({
+        url: "/pages/user/user-my-order/user-my-order"
+    });
+    console.log("消息订阅");
+    this.subscribeSend();
+},
+
+// //消息订阅
+subscribeSend(){
+    let sequence = "用户 " + this.data.name + "向您提交了订单，点击查看详情。"
+    wx.cloud.callFunction({
+        name: 'loadMessage',
+        data: {
+            status: 3,
+            toUser: this.data.goodsData.ownerWxid,
+            goodsTitle:"新订单提醒",
+            remark: sequence
+        }
+    }).then();
+
+},
   
 })

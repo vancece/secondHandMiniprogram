@@ -1,8 +1,9 @@
-       <!-- <button bindtap="showUser" open-type="share">分享</button>
-        <button bindtap="subscribe">拉起订阅</button>
-        <button bindtap="subscribeSend">发送订阅</button> -->
+          <!--分享按钮-->
+<button open-type="share">
+    <image class="share-button" src="/static/img/share.png"></image>
+</button>
 
-               <!--提示模态框-->
+        <!--提示模态框-->
 <view class="cu-modal {{modalName=='modal1'?'show':''}}">
     <view class="cu-dialog">
         <view class="cu-bar bg-white justify-end">
@@ -12,20 +13,52 @@
             </view>
         </view>
         <view class="padding-xl">
-            Modal 内容。
+            <text class="text-gray" style="display: block;margin: 5rpx 0;letter-spacing: 2rpx;"
+                  wx:if="{{goodsData.publicName}}">售主公开姓名：{{goodsData.publicName}}
+            </text>
+            <text class="text-gray" style="display: block;margin: 5rpx 0;letter-spacing: 2rpx;"
+                  wx:if="{{goodsData.publicWechatName}}">售主公开微信号：{{goodsData.publicWechatName}}
+            </text>
+            <text class="text-gray" style="display: block;margin: 5rpx 0;letter-spacing: 2rpx;"
+                  wx:if="{{goodsData.publicTelephone}}">售主公开手机号：{{goodsData.publicTelephone}}
+            </text>
         </view>
         <view class="cu-bar bg-white">
             <view class="action margin-0 flex-sub  solid-left" bindtap="goToChat">
                 <text class="cuIcon-community"></text>与Ta发起聊天
             </view>
             <view class="action margin-0 flex-sub text-green " bindtap="createOrder">
-                <text class="cuIcon-present"></text>下订单
+                <text class="cuIcon-present"></text>
+                下订单
             </view>
         </view>
     </view>
 </view>
 
-       <!--顶部聊天购买模块-->
+        <!--提示模态框2-->
+<view class="cu-modal {{modalName=='modal2'?'show':''}}">
+    <view class="cu-dialog">
+        <view class="cu-bar bg-white justify-end">
+            <view class="content">订阅消息</view>
+            <view class="action" bindtap="hideModal">
+                <text class="cuIcon-close text-red"></text>
+            </view>
+        </view>
+        <view class="padding-xl">
+            建议在下一步弹出来的消息页面中选中“总是保持以上选择，不再询问”，就不用多次点击~
+        </view>
+        <view class="cu-bar bg-white">
+            <view class="action margin-0 flex-sub  solid-left" bindtap="hideModal">
+                取消
+            </view>
+            <view class="action margin-0 flex-sub text-green " bindtap="orderNotice">
+                订阅新订单消息
+            </view>
+        </view>
+    </view>
+</view>
+
+        <!--顶部聊天购买模块-->
 <view class="buy-box">
     <!--    <button class="cu-btn round bg-olive shadow">发起聊天</button>-->
     <view class="buy-box-left">
@@ -37,11 +70,11 @@
     </view>
 
 
-    <button class="cu-btn round bg-orange shadow" bindtap="iWantIt">我想要</button>
+    <button class="cu-btn round bg-orange shadow" bindtap="iWantIt" wx:if="{{!isAuthorize}}">我想要</button>
+    <button class="cu-btn round bg-olive shadow" bindtap="showModal2" wx:if="{{isAuthorize}}">订阅消息</button>
 </view>
 
-
-       <!--用户顶部信息栏-->
+        <!--用户顶部信息栏-->
 <user-top-message-bar user-name="{{ownerUserData.username}}" student-identifying="{{ownerUserData.identified}}"
                       bottom-message="最后登录时间 {{ownerUserData.lastLoginTime}}"
                       user-head-image-url="{{ownerUserData.imageUrl}}"
