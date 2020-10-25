@@ -664,7 +664,7 @@ Page({
 
 
     goToChat() {
-        //let goodsData=JSON.stringify(this.data.goodsData);
+        this.hideModal();
         let tmp = {
             ownerWxid: this.data.goodsData.ownerWxid
         }
@@ -723,6 +723,7 @@ Page({
 
     //点击订阅消息按钮
     orderNotice() {
+        this.hideModal();
         let tmplIds = 'kCAVFpTBTw6B2r2dm8Hx6JEDr1jGOD5meJqOIhLR8ew'
         wx.requestSubscribeMessage({
             tmplIds: [tmplIds],
@@ -734,6 +735,5 @@ Page({
                 }
             }
         });
-        this.hideModal();
     }
 })
