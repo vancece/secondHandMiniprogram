@@ -93,7 +93,7 @@
 
 <view class="cu-form-group">
     <view class="title">租赁价</view>
-    <input type="text" bindinput="hirePrice" placeholder="租赁价格"></input>
+    <input type="text" bindinput="hirePrice" placeholder="租赁价格，例：100/天"></input>
 </view>
 
 

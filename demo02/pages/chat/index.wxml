@@ -75,14 +75,14 @@
               bindtap="navigateTo"
               data-set="{{item.openid}}">
             <!-- <view class="text-grey text-xs">{{item.chat[item.chat.length-1].time}}</view> -->
-            <view class="text-grey text-xs notToday">{{tools.subSecond(item.chat[item.chat.length - 1].time)}}</view>
+            <view class="text-grey text-xs notToday">{{tools.subYear(item.chat[item.chat.length - 1].time)}}</view>
             <view class="cu-tag round bg-red sm" wx:if="{{item.isRead == false}}"></view>
         </view>
 
 
         <view class="move">
-            <view class="bg-grey" bindtap="toTop">置顶</view>
-            <view class="bg-red">删除</view>
+            <view class="bg-grey" bindtap="toTop" data-set="{{item}}" data-openid="{{item.openid}}">置顶</view>
+            <view class="bg-red" bindtap="delete" data-set="{{item.openid}}">删除</view>
         </view>
         <!-- </navigator> -->
         <!-- </view> -->

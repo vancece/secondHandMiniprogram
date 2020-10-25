@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-10-23 13:42:42
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-23 13:57:49
+ * @LastEditTime: 2020-10-25 13:10:10
  */
 var sub = function(val){
     if(val.length==0 || val==undefined)
@@ -32,6 +32,17 @@ var subDate = function(val){
     //截取只剩下日期
     return val.substring(0,11)
 }
+
+
+var subYear = function(val){
+    if(val.length==0 || val==undefined)
+    {
+        return;
+    }
+    //截取只剩下日期和时分，去掉年和秒
+    return val.substring(5,17)
+}
 module.exports.sub=sub;
 module.exports.subSecond=subSecond;
 module.exports.subDate=subDate;
+module.exports.subYear=subYear;

@@ -6,23 +6,23 @@
 
 <title-bar color="orange">推荐好物</title-bar>
 
-<!--商品-->
-<view class="goods-box">
-    <view class="good" wx:for="{{goods}}" wx:key="goods" data-target-goods-id="{{item._id}}"
-          bindtap="navigatorToDetail">
-        <image src="{{item.picturesUrl[0]}}"></image>
-        <text class="good-title">{{item.title}}</text>
-        <view class="information-box">
-            <text class="good-prize">￥{{item.hirePrice}}</text>
-            <text class="good-tag good-tag-hot" wx:if="{{100 < item.hot}}">热销</text>
-            <text class="good-tag good-tag-new" wx:if="{{item.isnew==true}}">新品</text>
-            <text class="good-hot" wx:if="{{0 <= item.hot && item.hot < 999}}">热度：{{item.hot}}</text>
-            <text class="good-hot" wx:else>热度：999+</text>
+        <!--商品-->
+        <view class="goods-box">
+            <view class="good" wx:for="{{goods}}" wx:key="goods" data-target-goods-id="{{item._id}}"
+                  bindtap="navigatorToDetail">
+                <image src="{{item.picturesUrl[0]}}"></image>
+                <text class="good-title">{{item.title}}</text>
+                <view class="information-box">
+                    <text class="good-prize">￥{{item.hirePrice}}</text>
+                    <text class="good-tag good-tag-hot" wx:if="{{100 < item.hot}}">热销</text>
+                    <text class="good-tag good-tag-new" wx:if="{{item.isnew==true}}">新品</text>
+                    <text class="good-hot" wx:if="{{0 <= item.hot && item.hot < 999}}">热度：{{item.hot}}</text>
+                    <text class="good-hot" wx:else>热度：999+</text>
+                </view>
+            </view>
+            <!--占位，如果有奇数个商品的话，再生成一个空白的商品来进行占位，以此来统一布局-->
+            <view class="good" wx:if="{{goods.length %2 !== 0}}" style="background: none"></view>
         </view>
-    </view>
-    <!--占位，如果有奇数个商品的话，再生成一个空白的商品来进行占位，以此来统一布局-->
-    <view class="good" wx:if="{{goods.length %2 !== 0}}" style="background: none"></view>
-</view>
 
 
   <view class="solids-bottom padding-xs flex align-center" wx:if="{{finish}}">
