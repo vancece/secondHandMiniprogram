@@ -45,7 +45,7 @@ exports.main = async (event, context) => {
     const firstRandomIndex = parseInt(Math.random() * (firstNameData.length), 10);
     const secondRandomIndex = parseInt(Math.random() * (secondNameData.length), 10);
     const name = firstNameData[firstRandomIndex] + '的' + secondNameData[secondRandomIndex];
-    console.log("生成的名字为", name);
+    // console.log("生成的名字为", name);
     //3.获取当前时间
     const n = Date.now() + 8 * 3600000;
     const date = new Date(n);
@@ -61,7 +61,7 @@ exports.main = async (event, context) => {
     // const h = date.getHours() + ':';
     // const m = date.getMinutes() + ':';
     // const s = date.getSeconds();
-    console.log("当前时间", (Y + M + D + " " + h + m + s));
+    // console.log("当前时间", (Y + M + D + " " + h + m + s));
     // const unionid = cloud.getWXContext().UNIONID;
 
     await db.collection('footPrint')

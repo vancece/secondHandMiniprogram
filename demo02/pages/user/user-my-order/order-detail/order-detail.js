@@ -5,6 +5,11 @@ Page({
      * 页面的初始数据
      */
     data: {
+        //控制按钮
+        // {
+        buttonIsDisable: false,
+        isLoading: false,
+        // }
         orderData: {},
     },
 
@@ -14,10 +19,16 @@ Page({
     onLoad: function (options) {
         this.data.orderData = JSON.parse(options.orderData);
         this.setData({
-           orderData: this.data.orderData
+            orderData: this.data.orderData
         });
-        console.log("接收到数据");
-        console.log(this.data.orderData);
+
+        //如果状态为已交易2的话，那么禁用已交易按钮
+        if (this.data.orderData.status === 1) {
+            this.setData({
+                buttonIsDisable: true,
+                isLoading: false,
+            });
+        }
     },
 
     /**
@@ -67,5 +78,41 @@ Page({
      */
     onShareAppMessage: function () {
 
+    },
+
+    // 设置状态为已交易
+    async changeStatus(e) {
+        this.setData({
+            buttonIsDisable: true,
+            isLoading: true,
+        });
+        const operation = require("../../../../moudles/database/order/changeStatus.js");
+        let result = await operation.changeStatus(e.currentTarget.dataset.thingId, e.currentTarget.dataset.status)
+        if (result.status === 'ok') {
+            wx.showToast({
+                title: '成功',
+                icon: 'success',
+                duration: 2000
+            });
+            //如果状态为已交易1的话，那么禁用已交易按钮
+            this.data.orderData.status = 1;
+            this.setData({
+                buttonIsDisable: true,
+                isLoading: false,
+                orderData: this.data.orderData
+            });
+            return;
+        } else {
+            wx.showToast({
+                title: '失败',
+                icon: 'none',
+                duration: 2000
+            })
+        }
+
+        this.setData({
+            buttonIsDisable: false,
+            isLoading: false,
+        });
     }
 })

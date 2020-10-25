@@ -11,8 +11,8 @@ cloud.init()
 exports.main = async (event, context) => {
     const wxContext = cloud.getWXContext();
     const db = cloud.database();
-    console.log("gid");
-    console.log(event.gid);
+    // console.log("gid");
+    // console.log(event.gid);
     try {
         //1.获取用户的favor
         let favorData = await db.collection('user').where({

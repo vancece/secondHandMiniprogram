@@ -7,7 +7,7 @@
     box-shadow: 0 4rpx 8rpx #dfdfdf;
 }
 
-.order-list view text{
+text, .order-list-item{
     color: gray;
     display: block;
     font: 1rem;

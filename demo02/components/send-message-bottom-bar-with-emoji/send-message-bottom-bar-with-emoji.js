@@ -57,11 +57,11 @@ Component({
     lifetimes: {
         created: function () {
             var em = {}, that = this, emChar = that.data.emojiChar.split("-");
-            console.log("emChar");
-            console.log(emChar);
+            // console.log("emChar");
+            // console.log(emChar);
             this.data.newEmojisArray = emChar;
-            console.log("newEmojiArray");
-            console.log(this.data.newEmojisArray);
+            // console.log("newEmojiArray");
+            // console.log(this.data.newEmojisArray);
             this.setData({
                 newEmojisArray: this.data.newEmojisArray
             })
