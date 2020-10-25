@@ -1,0 +1,2 @@
+<!--pages/goods404/goods404.wxml-->
+<image style="width: 100%;margin-top: 300rpx" src="/static/img/goodsAlreadyBeDeleted.png"></image>

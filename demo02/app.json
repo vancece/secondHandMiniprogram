@@ -40,8 +40,9 @@
     "pages/user/user-my-receive-order/user-my-receive-order",
     "pages/user/user-my-order/order-detail/order-detail",
     "pages/user/user-my-receive-order/receive-order-detail/receive-order-detail",
+    "pages/hire-order/hire-order",
     "pages/hire-detail/hire-detail",
-    "pages/hire-order/hire-order"
+    "pages/goods404/goods404"
   ],
   "window": {
     "backgroundTextStyle": "light",

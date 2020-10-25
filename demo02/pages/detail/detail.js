@@ -97,7 +97,6 @@ Page({
         this.disableButton();
 
         //在这里检查留言的信息是否合法
-        console.log("在这里检查留言的信息是否合法");
         const evilTextCheck = require("../../moudles/evilTextCheck/evilTextCheck.js");
         let result = await evilTextCheck.evilTextCheck(e.detail.message);
         //如果含有敏感词汇的话
@@ -423,8 +422,16 @@ Page({
             }
         }).then((res) => {
             //商品数据查询完毕
-            // console.log("getProcessedGoodsDataByDefaultGoodsId获取到数据", res)
+            console.log("getProcessedGoodsDataByDefaultGoodsId获取到数据", res)
             that.data.goodsData = res.result;
+
+            //如果找不到指定的商品的话，显示404页面
+            if (that.data.goodsData === null) {
+                wx.redirectTo({
+                    url: "/pages/goods404/goods404"
+                });
+                return;
+            }
             that.data.swiperList = res.result.picturesUrl
             //二。查询商品留言被加工后的数据
             that.commentData = res.result.comment;
