@@ -640,10 +640,6 @@ Page({
     //     }).exec();
     // },
 
-    showUser(){
-        console.log("share");
-    },
-
     //点击分享
     onShareAppMessage: function () {
         let tmpTitle=this.data.goodsData.title

@@ -102,3 +102,13 @@ page{
     margin-left: 15rpx;
     display: inline-block;
 }
+
+.share-button {
+    /*position: flex;*/
+    z-index: 100;
+    position: fixed;
+    bottom: 120rpx;
+    left: 10rpx;
+    width: 80rpx;
+    height: 80rpx;
+}
