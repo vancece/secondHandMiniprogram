@@ -96,7 +96,6 @@ image{
 	overflow: hidden;
 	text-overflow:ellipsis;
 }
-
 .padding {
 	color: grey;
 	letter-spacing: 2rpx;

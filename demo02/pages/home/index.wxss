@@ -94,7 +94,7 @@ page{
 	letter-spacing: 2rpx;
 	font-size: .9rem;
 }
-.position{
+/* .position{
 	width: 100%;
 	height: 500rpx;
-}
+} */
