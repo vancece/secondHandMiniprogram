@@ -109,6 +109,14 @@ page{
     position: fixed;
     bottom: 120rpx;
     left: 10rpx;
+    margin: 0!important;
+    width: 80rpx!important;
+    height: 80rpx!important;
+    padding: 0!important;
+    background: none;
+}
+
+.share-button image{
     width: 80rpx;
     height: 80rpx;
 }

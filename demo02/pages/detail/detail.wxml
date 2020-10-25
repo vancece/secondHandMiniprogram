@@ -12,8 +12,8 @@
 <modal-loading id="modal-loading"></modal-loading>
 
         <!--分享按钮-->
-<button open-type="share">
-    <image class="share-button" src="/static/img/share.png"></image>
+<button open-type="share" class="share-button">
+    <image src="/static/img/share.png"></image>
 </button>
 
         <!--提示模态框-->

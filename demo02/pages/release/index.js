@@ -63,17 +63,15 @@ Page({
 
     },
 
-    onShow(){
-        for(let i=0;i<app.globalData.chatting.length;i++)
-        {
-            if(app.globalData.chatting[i].isRead==false)
-            {
-                    //显示小红点
-                    wx.showTabBarRedDot({
+    onShow() {
+        for (let i = 0; i < app.globalData.chatting.length; i++) {
+            if (app.globalData.chatting[i].isRead == false) {
+                //显示小红点
+                wx.showTabBarRedDot({
 
-                        index: 3,
-                
-                    });
+                    index: 3,
+
+                });
             }
         }
     },
@@ -380,7 +378,7 @@ Page({
             //压缩图片
             tmp = await wx.compressImage({
                 src: this.data.imgList[i], // 图片路径
-                quality: 80 // 压缩质量
+                quality: 20 // 压缩质量
             })
             //随机路径
             var tmpUrl = randomName.wxuuid() + ".png";
@@ -390,12 +388,10 @@ Page({
                 filePath: tmp.tempFilePath, // 小程序临时文件路径
             })
             this.data.goods.picturesUrl.push(tmp1.fileID);
-        }
 
-        //检查图片是否含有敏感的信息
-        for (let i = 0; i < this.data.imgList.length; i++) {
-            let res = await this.checkImg(this.data.imgList[i]);
-            console.log(res);
+            //检查图片是否含有敏感的信息
+            //^^^^^^^^^^这个代码可能会超时！！！！！！！！！！
+            let res = await this.checkImg(tmp.tempFilePath);
             if (!res) {
                 wx.showToast({
                     title: '图片' + i + '包含敏感信息',
@@ -417,6 +413,8 @@ Page({
                 });
             }
         }
+
+
         //进行上传
         console.log("进行上传");
         // 如果已经是最后一个的话，那么就进行上传
