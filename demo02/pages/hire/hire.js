@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-09-20 16:50:14
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-24 16:55:37
+ * @LastEditTime: 2020-10-25 13:53:50
  */
 Page({
     data: {
@@ -23,7 +23,7 @@ Page({
           .get({
             success: function(res) {
               // res.data 是包含以上定义的两条记录的数组
-              console.log(res)
+              console.log("+++++++++++++++++++++++++++",res)
               that.setData({
                   goods:res.data
               })
@@ -76,11 +76,13 @@ Page({
         });
     },
 
-    //进入详情页面
-    navigatorToDetail(){
+     //跳转到detail页面
+     navigatorToDetail(e) {
+      console.log("进行跳转");
+      console.log(e.currentTarget.dataset.targetGoodsId);
       wx.navigateTo({
-        url: '../../pages/hire-detail/hire-detail'
-    });
-    }
+          url: '/pages/hire-detail/hire-detail?_id=' + e.currentTarget.dataset.targetGoodsId
+      });
+  },
     
 });

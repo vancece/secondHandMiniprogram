@@ -1,0 +1,78 @@
+        <!--模态框1 modal1-->
+<view class="cu-modal {{modalName=='modal1'?'show':''}}">
+    <view class="cu-dialog">
+        <view class="cu-bar bg-white justify-end">
+            <view class="content">{{modalTitle}}</view>
+            <view class="action" bindtap="hideModal">
+                <text class="cuIcon-close text-red"></text>
+            </view>
+        </view>
+        <view class="padding-xl">
+            {{modalContent}}
+        </view>
+    </view>
+</view>
+        <!--表单内容-->
+<form>
+    <view class="cu-form-group">
+        <view class="title">名字</view>
+        <input placeholder="名字" value="{{name}}" maxlength="20" bindinput="inputChange" data-input-name="name"></input>
+    </view>
+    <view class="cu-form-group">
+        <view class="title">微信号</view>
+        <input placeholder="微信号和手机号码必填一项" value="{{wechatName}}" maxlength="30" bindinput="inputChange"
+               data-input-name="wechatName"></input>
+    </view>
+    <view class="cu-form-group">
+        <view class="title">手机号码</view>
+        <input placeholder="真实手机号码" maxlength="12" type="digit" value="{{telephone}}" bindinput="inputChange"
+               data-input-name="telephone"></input>
+        <view class="cu-capsule radius">
+            <view class="cu-tag bg-blue">
+                +86
+            </view>
+            <view class="cu-tag line-blue">
+                中国大陆
+            </view>
+        </view>
+    </view>
+
+    <view class="cu-form-group margin-top">
+        <view class="title">期望日期</view>
+        <picker mode="date" value="{{date}}" start="{{startDate}}" end="{{endDate}}" bindchange="inputChange"
+                data-input-name="date">
+            <view class="picker">
+                {{date}}
+            </view>
+        </picker>
+    </view>
+    <view class="cu-form-group">
+        <view class="title">期望时间</view>
+        <picker mode="time" value="{{time}}" start="{{startTime}}" end="{{endTime}}" bindchange="inputChange"
+                data-input-name="time">
+            <view class="picker">
+                {{time}}
+            </view>
+        </picker>
+    </view>
+    <view class="cu-form-group">
+        <view class="title">期望收获地址</view>
+        <input placeholder="想要交易的地点" maxlength="50" value="{{address}}" bindinput="inputChange"
+               data-input-name="address"></input>
+    </view>
+
+    <view class="cu-form-group align-start margin-top">
+        <view class="title">其他留言</view>
+        <textarea maxlength="200" disabled="{{modalName!== ''}}" bindinput="inputChange" placeholder="可以指明注意事项，想要的数量等等"
+                  value="{{leaveMessage}}" data-input-name="leaveMessage"></textarea>
+    </view>
+</form>
+
+<view class="submit-button-box">
+    <text class="submit-button-box-left">{{goodsData.title}}</text>
+    <button class="cu-btn round bg-green shadow {{buttonIsDisable?'buttonDisableStyle':''}}" bindtap="submit" disabled="{{buttonIsDisable}}">
+        <text class="cuIcon-loading2 iconfont-spin" wx:if="{{isShowLoading}}"></text>
+        <text class="cuIcon-check" wx:if="{{!isShowLoading}}"></text>
+        <text style="margin-left: 5rpx;">提交</text>
+    </button>
+</view>

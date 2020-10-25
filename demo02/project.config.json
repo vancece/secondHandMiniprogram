@@ -292,12 +292,20 @@
 					"id": -1,
 					"name": "user-我接收到的订单",
 					"pathName": "pages/user/user-my-receive-order/user-my-receive-order",
+					"query": "",
 					"scene": null
 				},
 				{
 					"id": -1,
 					"name": "超值租",
 					"pathName": "pages/hire/hire",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "超值租详情",
+					"pathName": "pages/hire-detail/hire-detail",
 					"scene": null
 				}
 			]
