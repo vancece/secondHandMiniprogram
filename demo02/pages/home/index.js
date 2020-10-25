@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-25 16:55:04
+ * @LastEditTime: 2020-10-25 23:12:08
  */
 // @Author: vancece
 // @Time: 2020/9/20 12:48
@@ -131,12 +131,13 @@ Page({
 
         //推荐的物品每一分类都先筛选一次，那样第一次点击就不会跳到顶部
         // let that = this
-        let tmp = "menus[0].count"
+        // let tmp = "menus[0].count"
+        // this.search()
+        // this.setData({
+        //    [tmp]:2
+        // })
+        // console.log(this.data.menus)
         this.search()
-        this.setData({
-           [tmp]:2
-        })
-        console.log(this.data.menus)
     },
 
     /**
@@ -166,40 +167,316 @@ Page({
         }
     },
 
-    /**
-     * 生命周期函数--监听页面隐藏
-     */
-    onHide: function () {
 
+    search(){
+        let that = this
+        if (this.data.showData.search == false) return;//不执行搜索
+        let type = "";
+            switch (this.data.showData.target) {
+                case 1:
+                    type = "手机";
+                    break;
+                case 2:
+                    type = "衣服鞋包";
+                    break;
+                case 3:
+                    type = "票券";
+                    break;
+                case 4:
+                    type = "电器";
+                    break;
+                case 5:
+                    type = "外设";
+                    break;
+                case 6:
+                    type = "其他";
+                    break;
+            }
+        wx.cloud.callFunction({
+                    name: 'recommend',
+                    data: {
+                        type: type,
+                        count: this.data.showData.count
+                    }
+                }).then(res=>{
+                    //当没有时，说明已经搜索完毕
+                    if(res.result.data.length==0)
+                    {
+                        //let count = "menus[" + (this.data.showData.target - 1) + "].count";
+                        let bottom = "menus[" + (this.data.showData.target - 1) + "].bottom";
+                        this.setData({
+                         //   [count]:that.data.menus[(that.data.showData.target - 1)].count - 1,
+                            [bottom]:true,
+                            show:true
+                        })
+                        let target = this.data.showData.target;
+
+                        switch (target) {
+                            case 1: {
+                                this.setData({
+                                    goods: that.data.goods1
+                                })
+                            }
+                                ;
+                                break;
+                            case 2: {
+                                this.setData({
+                                    goods: that.data.goods2
+                                })
+                            }
+                                ;
+                                break;
+                            case 3: {
+                                this.setData({
+                                    goods: that.data.goods3
+                                })
+                            }
+                                ;
+                                break;
+                            case 4: {
+                                this.setData({
+                                    goods: that.data.goods4
+                                })
+                            }
+                                ;
+                                break;
+                            case 5: {
+                                this.setData({
+                                    goods: that.data.goods5
+                                })
+                            }
+                                ;
+                                break;
+                            case 6: {
+                                this.setData({
+                                    goods: that.data.goods6
+                                })
+                            }
+                                ;
+                                break;
+                        }
+                    }
+                    else{
+                            //搜索成功加一
+                            let count = "menus[" + (this.data.showData.target - 1) + "].count";
+                            this.setData({
+                                [count]:that.data.menus[(that.data.showData.target - 1)].count + 1,
+                            })
+                            console.log("++++",this.data.menus);
+
+
+                            let tmp = "goods" + this.data.showData.target
+                            let good = this.data[tmp];
+                            //循环push进去已有的good数组
+                            for (let i = 0; i < res.result.data.length; i++) {
+                                good.push(res.result.data[i]);
+                            }
+                            this.setData({
+                                [tmp]: good
+                            })
+                               //             // 赋值渲染
+                            let target = this.data.showData.target;
+
+                            switch (target) {
+                                case 1: {
+                                    this.setData({
+                                        goods: that.data.goods1
+                                    })
+                                }
+                                    ;
+                                    break;
+                                case 2: {
+                                    this.setData({
+                                        goods: that.data.goods2
+                                    })
+                                }
+                                    ;
+                                    break;
+                                case 3: {
+                                    this.setData({
+                                        goods: that.data.goods3
+                                    })
+                                }
+                                    ;
+                                    break;
+                                case 4: {
+                                    this.setData({
+                                        goods: that.data.goods4
+                                    })
+                                }
+                                    ;
+                                    break;
+                                case 5: {
+                                    this.setData({
+                                        goods: that.data.goods5
+                                    })
+                                }
+                                    ;
+                                    break;
+                                case 6: {
+                                    this.setData({
+                                        goods: that.data.goods6
+                                    })
+                                }
+                                    ;
+                                    break;
+                            }
+                            //改变showData的值
+                            this.setData({
+                                ["showData.count"]:that.data.showData.count+1,
+                            })
+                        }
+                })
+
+
+        //console.log(type);
     },
 
-    /**
-     * 生命周期函数--监听页面卸载
-     */
-    onUnload: function () {
+    tap(e){
+        console.log(e);
+        console.log(this.data.menus);
+        let that = this
+        //获取当前的次数
+        let currentCount;
+        for (let i = 0; i < this.data.menus.length; i++)
+        {
+            if (e.detail.target == this.data.menus[i].id) 
+            {
+                currentCount=this.data.menus[i].count
+            }
+        }
 
+        if(currentCount==1)
+        {
+            this.setData({
+                ["showData.target"]:e.detail.target,
+                ["showData.count"]:1,
+                ["showData.search"]:true
+            })
+            this.search()
+        }
+        else{
+
+
+            //设置showData的值
+            this.setData({
+                ["showData.target"]:e.detail.target,
+                ["showData.count"]:that.data.menus[e.detail.target-1].count,
+                ["showData.search"]:!that.data.menus[e.detail.target-1].bottom
+            })
+            console.log(this.data.showData);
+
+            //不是第一次点击，直接渲染
+            switch (e.detail.target) {
+                case 1: {
+                    this.setData({
+                        goods: that.data.goods1
+                    })
+                }
+                    ;
+                    break;
+                case 2: {
+                    this.setData({
+                        goods: that.data.goods2
+                    })
+                }
+                    ;
+                    break;
+                case 3: {
+                    this.setData({
+                        goods: that.data.goods3
+                    })
+                }
+                    ;
+                    break;
+                case 4: {
+                    this.setData({
+                        goods: that.data.goods4
+                    })
+                }
+                    ;
+                    break;
+                case 5: {
+                    this.setData({
+                        goods: that.data.goods5
+                    })
+                }
+                    ;
+                    break;
+                case 6: {
+                    this.setData({
+                        goods: that.data.goods6
+                    })
+                }
+                    ;
+                    break;
+            }
+
+        
+            this.setData({
+                show: that.data.menus[(e.detail.target - 1)].bottom
+            })
+        }
     },
 
-    /**
-     * 页面相关事件处理函数--监听用户下拉动作
-     */
-    onPullDownRefresh: function () {
+    //触底加载下一页
+    onReachBottom(){
+        let that = this
+        let target = this.data.showData.target;
+        this.search()
+              // 赋值渲染
+        switch (target) {
+            case 1: {
+                this.setData({
+                    goods: that.data.goods1
+                })
+            }
+                ;
+                break;
+            case 2: {
+                this.setData({
+                    goods: that.data.goods2
+                })
+            }
+                ;
+                break;
+            case 3: {
+                this.setData({
+                    goods: that.data.goods3
+                })
+            }
+                ;
+                break;
+            case 4: {
+                this.setData({
+                    goods: that.data.goods4
+                })
+            }
+                ;
+                break;
+            case 5: {
+                this.setData({
+                    goods: that.data.goods5
+                })
+            }
+                ;
+                break;
+            case 6: {
+                this.setData({
+                    goods: that.data.goods6
+                })
+            }
+                ;
+                break;
+        }
 
+     
+        this.setData({
+            show: that.data.menus[(target - 1)].bottom
+        })
     },
 
-    /**
-     * 页面上拉触底事件的处理函数
-     */
-    onReachBottom: function () {
 
-    },
-
-    /**
-     * 用户点击右上角分享
-     */
-    onShareAppMessage: function () {
-
-    },
     // * @FileName: index
     // * @FilePath: I:\WeiXin\ershougou\demo02\pages\home\index.js
     // * @Author: vancece
@@ -207,278 +484,284 @@ Page({
     // * @CreatedTime: 2020/8/16 16:21
     // * @LastChangeTime: 16:21
     // * @Declaration: 用户点击顶部导航分类栏的触发函数，由子组件nav-bar触发
-    tap: function (e) {
-        console.log(e);
-        var target = e.detail.target;
-        // this.setData({
-        //   ["showData.target"]:target
-        // })
+    // tap: function (e) {
+    //     console.log(e);
+    //     var target = e.detail.target;//第几个
+    //     // this.setData({
+    //     //   ["showData.target"]:target
+    //     // })
 
-        var tmp = {
-            target: target,
-            count: 1,
-            search: false,//是否进行搜索
-            bottom: false//是否搜索完毕
-        };
-        //获取当前的次数
-        for (var i = 0; i < this.data.menus.length; i++) {
-            if (target == this.data.menus[i].id) {
+    //     var tmp = {
+    //         target: target,
+    //         count: 1,
+    //         search: false,//是否进行搜索
+    //         bottom: false//是否搜索完毕
+    //     };
+    //     //获取当前的次数
+    //     for (var i = 0; i < this.data.menus.length; i++) {
+    //         if (target == this.data.menus[i].id) {
 
-                tmp.count = this.data.menus[i].count;
-                tmp.bottom = this.data.menus[i].bottom;
-                if (tmp.count == 1) {
-                    tmp.search = true;
-                }//第一次点击的时候就加载
-                else {
-                    tmp.search = false;
-                }//不是第一次点击的时候就不加载
-                this.setData({
-                    showData: tmp
-                })
-                if (this.data.menus[i].count == 1) this.data.menus[i].count++;
-                break;
-            }
-        }
+    //             tmp.count = this.data.menus[i].count;
+    //             tmp.bottom = this.data.menus[i].bottom;
+    //             if (tmp.count == 1) {
+    //                 tmp.search = true;
+    //             }//第一次点击的时候就加载
+    //             else {
+    //                 tmp.search = false;
+    //             }//不是第一次点击的时候就不加载
+    //             this.setData({
+    //                 showData: tmp
+    //             })
+    //             if (this.data.menus[i].count == 1) this.data.menus[i].count++;
+    //             break;
+    //         }
+    //     }
 
-        console.log(this.data.showData);
+    //     console.log(this.data.showData);
 
 
-        this.search();
+    //     this.search();
+    //     let that = this;
 
-        // 赋值渲染
-        switch (target) {
-            case 1: {
-                this.setData({
-                    goods: this.data.goods1
-                })
-            }
-                ;
-                break;
-            case 2: {
-                this.setData({
-                    goods: this.data.goods2
-                })
-            }
-                ;
-                break;
-            case 3: {
-                this.setData({
-                    goods: this.data.goods3
-                })
-            }
-                ;
-                break;
-            case 4: {
-                this.setData({
-                    goods: this.data.goods4
-                })
-            }
-                ;
-                break;
-            case 5: {
-                this.setData({
-                    goods: this.data.goods5
-                })
-            }
-                ;
-                break;
-            case 6: {
-                this.setData({
-                    goods: this.data.goods6
-                })
-            }
-                ;
-                break;
-        }
+    //     // 赋值渲染
+    //     switch (target) {
+    //         case 1: {
+    //             this.setData({
+    //                 goods: that.data.goods1
+    //             })
+    //         }
+    //             ;
+    //             break;
+    //         case 2: {
+    //             this.setData({
+    //                 goods: that.data.goods2
+    //             })
+    //         }
+    //             ;
+    //             break;
+    //         case 3: {
+    //             this.setData({
+    //                 goods: that.data.goods3
+    //             })
+    //         }
+    //             ;
+    //             break;
+    //         case 4: {
+    //             this.setData({
+    //                 goods: that.data.goods4
+    //             })
+    //         }
+    //             ;
+    //             break;
+    //         case 5: {
+    //             this.setData({
+    //                 goods: that.data.goods5
+    //             })
+    //         }
+    //             ;
+    //             break;
+    //         case 6: {
+    //             this.setData({
+    //                 goods: that.data.goods6
+    //             })
+    //         }
+    //             ;
+    //             break;
+    //     }
 
-        let that = this;
-        this.setData({
-            show: that.data.menus[(target - 1)].bottom
-        })
-    },
+     
+    //     this.setData({
+    //         show: that.data.menus[(target - 1)].bottom
+    //     })
+    // },
 
-    //触底加载下一页
-    onReachBottom() {
-        //console.log("触底了");
-        //修改当前的次数
-        var target = this.data.showData.target;
-        for (var i = 0; i < this.data.menus.length; i++) {
-            if (target == this.data.menus[i].id) {
-                let count = this.data.menus[i].count;
-                this.setData({
+    // //触底加载下一页
+    // onReachBottom() {
+    //     //console.log("触底了");
+    //     //修改当前的次数
+    //     let that = this
+    //     var target = this.data.showData.target;
+    //     for (var i = 0; i < this.data.menus.length; i++) {
+    //         if (target == this.data.menus[i].id) {
+    //             let count = this.data.menus[i].count;
+    //            // let count = "menus["+i+"].count"
+    //             this.setData({
 
-                    ["showData.count"]: this.data.menus[i].count,
-                    ["showData.search"]: true, //触底就加载
-                    [count]: this.data.menus[i].count++,
-                })
-                break;
-            }
-        }
-        ;
+    //                 ["showData.count"]: this.data.menus[i].count,
+    //                 ["showData.search"]: true, //触底就加载
+    //                 [count]: that.data.menus[i].count++,
+    //             })
+    //             break;
+    //         }
+    //     }
+    //     ;
 
-        this.search();
+    //     this.search();
 
-        // 赋值渲染
-        switch (target) {
-            case 1: {
-                this.setData({
-                    goods: this.data.goods1
-                })
-            }
-                ;
-                break;
-            case 2: {
-                this.setData({
-                    goods: this.data.goods2
-                })
-            }
-                ;
-                break;
-            case 3: {
-                this.setData({
-                    goods: this.data.goods3
-                })
-            }
-                ;
-                break;
-            case 4: {
-                this.setData({
-                    goods: this.data.goods4
-                })
-            }
-                ;
-                break;
-            case 5: {
-                this.setData({
-                    goods: this.data.goods5
-                })
-            }
-                ;
-                break;
-            case 6: {
-                this.setData({
-                    goods: this.data.goods6
-                })
-            }
-                ;
-                break;
-        }
-    },
+    //     // 赋值渲染
+    //     switch (target) {
+    //         case 1: {
+    //             this.setData({
+    //                 goods: that.data.goods1
+    //             })
+    //         }
+    //             ;
+    //             break;
+    //         case 2: {
+    //             this.setData({
+    //                 goods: that.data.goods2
+    //             })
+    //         }
+    //             ;
+    //             break;
+    //         case 3: {
+    //             this.setData({
+    //                 goods: that.data.goods3
+    //             })
+    //         }
+    //             ;
+    //             break;
+    //         case 4: {
+    //             this.setData({
+    //                 goods: that.data.goods4
+    //             })
+    //         }
+    //             ;
+    //             break;
+    //         case 5: {
+    //             this.setData({
+    //                 goods: that.data.goods5
+    //             })
+    //         }
+    //             ;
+    //             break;
+    //         case 6: {
+    //             this.setData({
+    //                 goods: that.data.goods6
+    //             })
+    //         }
+    //             ;
+    //             break;
+    //     }
+    // },
 
-    //执行查询
-    search() {
-        if (this.data.showData.search == false) return;//不执行搜索
+    // //执行查询
+    // search() {
+    //     if (this.data.showData.search == false) return;//不执行搜索
 
-        let type = "";
-        switch (this.data.showData.target) {
-            case 1:
-                type = "手机";
-                break;
-            case 2:
-                type = "衣服鞋包";
-                break;
-            case 3:
-                type = "票券";
-                break;
-            case 4:
-                type = "电器";
-                break;
-            case 5:
-                type = "外设";
-                break;
-            case 6:
-                type = "其他";
-                break;
-        }
+    //     let type = "";
+    //     switch (this.data.showData.target) {
+    //         case 1:
+    //             type = "手机";
+    //             break;
+    //         case 2:
+    //             type = "衣服鞋包";
+    //             break;
+    //         case 3:
+    //             type = "票券";
+    //             break;
+    //         case 4:
+    //             type = "电器";
+    //             break;
+    //         case 5:
+    //             type = "外设";
+    //             break;
+    //         case 6:
+    //             type = "其他";
+    //             break;
+    //     }
 
-        //console.log(type);
-        //console.log(this.data.showData.count);
+    //     //console.log(type);
+    //     //console.log(this.data.showData.count);
+    //     let that = this
 
-        wx.cloud.callFunction({
-            name: 'recommend',
-            data: {
-                type: type,
-                count: this.data.showData.count
-            }
-        })
-            .then(res => {
-                //console.log(res.result.data);
+    //     wx.cloud.callFunction({
+    //         name: 'recommend',
+    //         data: {
+    //             type: type,
+    //             count: this.data.showData.count
+    //         }
+    //     })
+    //         .then(res => {
+    //             //console.log(res.result.data);
 
-                //如果已经搜索完毕没有新的数据，已经触底了
-                if (res.result.data.length == 0) {
-                    let count = "menus[" + (this.data.showData.target - 1) + "].count";
-                    let bottom = "menus[" + (this.data.showData.target - 1) + "].bottom";
-                    this.setData({
-                        [count]: this.data.menus[(this.data.showData.target - 1)].count - 1,
-                        [bottom]: true
-                    });
-                    this.setData({
-                        show: true
-                    })
-                }
+    //             //如果已经搜索完毕没有新的数据，已经触底了
+    //             if (res.result.data.length == 0) {
+    //                 let count = "menus[" + (this.data.showData.target - 1) + "].count";
+    //                 let bottom = "menus[" + (this.data.showData.target - 1) + "].bottom";
+    //                 this.setData({
+    //                     [count]: that.data.menus[(that.data.showData.target - 1)].count - 1,
+    //                     [bottom]: true
+    //                 });
+    //                 this.setData({
+    //                     show: true
+    //                 })
+    //             }
+    //             else{
+    //             let tmp = "goods" + this.data.showData.target
+    //             let good = this.data[tmp];
+    //             //循环push进去已有的good数组
+    //             for (var i = 0; i < res.result.data.length; i++) {
+    //                 good.push(res.result.data[i]);
+    //             }
+    //             this.setData({
+    //                 [tmp]: good
+    //             })
+    //             //console.log(this.data.goods1);
+    //             //console.log(this.data.goods2);
+    //             //console.log(this.data.menus);
+    //             // 赋值渲染
+    //             var target = this.data.showData.target;
 
-                let tmp = "goods" + this.data.showData.target
-                let good = this.data[tmp];
-                //循环push进去已有的good数组
-                for (var i = 0; i < res.result.data.length; i++) {
-                    good.push(res.result.data[i]);
-                }
-                this.setData({
-                    [tmp]: good
-                })
-                //console.log(this.data.goods1);
-                //console.log(this.data.goods2);
-                //console.log(this.data.menus);
-                // 赋值渲染
-                var target = this.data.showData.target;
+    //             switch (target) {
+    //                 case 1: {
+    //                     this.setData({
+    //                         goods: that.data.goods1
+    //                     })
+    //                 }
+    //                     ;
+    //                     break;
+    //                 case 2: {
+    //                     this.setData({
+    //                         goods: that.data.goods2
+    //                     })
+    //                 }
+    //                     ;
+    //                     break;
+    //                 case 3: {
+    //                     this.setData({
+    //                         goods: that.data.goods3
+    //                     })
+    //                 }
+    //                     ;
+    //                     break;
+    //                 case 4: {
+    //                     this.setData({
+    //                         goods: that.data.goods4
+    //                     })
+    //                 }
+    //                     ;
+    //                     break;
+    //                 case 5: {
+    //                     this.setData({
+    //                         goods: that.data.goods5
+    //                     })
+    //                 }
+    //                     ;
+    //                     break;
+    //                 case 6: {
+    //                     this.setData({
+    //                         goods: that.data.goods6
+    //                     })
+    //                 }
+    //                     ;
+    //                     break;
+    //             }
+    //         }
+    //         });
+            
 
-                switch (target) {
-                    case 1: {
-                        this.setData({
-                            goods: this.data.goods1
-                        })
-                    }
-                        ;
-                        break;
-                    case 2: {
-                        this.setData({
-                            goods: this.data.goods2
-                        })
-                    }
-                        ;
-                        break;
-                    case 3: {
-                        this.setData({
-                            goods: this.data.goods3
-                        })
-                    }
-                        ;
-                        break;
-                    case 4: {
-                        this.setData({
-                            goods: this.data.goods4
-                        })
-                    }
-                        ;
-                        break;
-                    case 5: {
-                        this.setData({
-                            goods: this.data.goods5
-                        })
-                    }
-                        ;
-                        break;
-                    case 6: {
-                        this.setData({
-                            goods: this.data.goods6
-                        })
-                    }
-                        ;
-                        break;
-                }
-            });
-
-    },
+    // },
     //跳转到detail页面
     navigatorToDetail(e) {
         console.log("进行跳转");
