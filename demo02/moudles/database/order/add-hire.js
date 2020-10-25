@@ -45,7 +45,7 @@ console.log(paramTimeStamp);
 if (nowTimeStamp > paramTimeStamp) {
 return {
 status: 'err',
-errMsg: '请检查设定的时间'
+errMsg: '请检查设定的时间，需要晚于当前时间'
 }
 }
 
