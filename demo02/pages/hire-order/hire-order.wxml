@@ -12,6 +12,27 @@
         </view>
     </view>
 </view>
+
+
+       <!--模块框2 modal2-->
+<view class="cu-modal {{modalName=='modal2'?'show':''}}">
+    <view class="cu-dialog">
+        <view class="cu-bar bg-white justify-end">
+            <view class="content">{{modalTitle}}</view>
+            <view class="action" bindtap="hideModal">
+                <text class="cuIcon-close text-red"></text>
+            </view>
+        </view>
+        <view class="padding-xl">
+            {{modalContent}}
+        </view>
+        <view class="cu-bar bg-white">
+            <view class="action margin-0 flex-sub solid-left" bindtap="subscribeSend">订阅消息</view>
+            <view class="action margin-0 flex-sub text-green solid-left" bindtap="hideModal">取消</view>
+        </view>
+    </view>
+</view>
+
         <!--表单内容-->
 <form>
     <view class="cu-form-group">
