@@ -7,20 +7,20 @@
  * @LastEditTime: 2020-08-16 11:37:27
  */ -->
 
-<!--        /*-->
-<!--        * @Author: vancece-->
-<!--        * @Time: 2020/9/11 21:17-->
-<!--        * @ChangeTime: 2020/9/11 21:17-->
-<!--        * @Declaration: 添加等待模态框-->
-<!--        */-->
+        <!--        /*-->
+        <!--        * @Author: vancece-->
+        <!--        * @Time: 2020/9/11 21:17-->
+        <!--        * @ChangeTime: 2020/9/11 21:17-->
+        <!--        * @Declaration: 添加等待模态框-->
+        <!--        */-->
 <modal-loading id="modal-loading"></modal-loading>
-<!--
-/*
-* @Author: vancece
-* @Time: 2020/10/21 19:02
-* @ChangeTime: 2020/10/21 19:02
-* @Declaration: 提示模态窗口
-*/-->
+        <!--
+        /*
+        * @Author: vancece
+        * @Time: 2020/10/21 19:02
+        * @ChangeTime: 2020/10/21 19:02
+        * @Declaration: 提示模态窗口
+        */-->
 <view class="cu-modal {{modalName=='ModalOne'?'show':''}}">
     <view class="cu-dialog">
         <view class="cu-bar bg-white justify-end">
@@ -102,8 +102,8 @@
 </view>
 
 <view class="content-box">
-<!--    顶部栏目-->
-    <view class="cu-bar bg-white solid-bottom">
+    <!--    顶部栏目-->
+    <view class="cu-bar bg-white">
         <view class='action'>
             公开信息
             <image class="icon" src="/static/icon32/question.png" bindtap="questionButtonClick"></image>
@@ -112,15 +112,17 @@
 
     <view class="cu-form-group">
         <view class="title">姓名</view>
-        <input type="digit"  bindinput="publicName" value="{{goods.publicName}}" placeholder="您的真实姓名"></input>
+        <input type="digit" bindinput="publicName" value="{{goods.publicName}}" placeholder="您的真实姓名"></input>
     </view>
     <view class="cu-form-group">
         <view class="title">手机</view>
-        <input type="digit" bindinput="publicTelephone" value="{{goods.publicTelephone}}" placeholder="手机和微信号可只填一项"></input>
+        <input type="digit" bindinput="publicTelephone" value="{{goods.publicTelephone === 0?'':goods.publicTelephone}}"
+               placeholder="手机和微信号可只填一项"></input>
     </view>
     <view class="cu-form-group">
         <view class="title">微信号</view>
-        <input type="digit" bindinput="publicWechatName" value="{{goods.publicWechatName}}" placeholder="手机和微信号可只填一项"></input>
+        <input bindinput="publicWechatName" value="{{goods.publicWechatName === 0?'':goods.publicWechatName}}"
+               placeholder="手机和微信号可只填一项"></input>
     </view>
 
 </view>
