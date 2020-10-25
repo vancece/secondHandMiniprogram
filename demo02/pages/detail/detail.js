@@ -31,7 +31,10 @@ Page({
         windowHeight: 0,
 
         //显示的模态框的名字，用来控制是否显示模态框
-        modalName: ''
+        modalName: '',
+
+        //記錄是否是售主
+        isAuthorize: false,
     },
     onLoad(option) {
         wx.setNavigationBarTitle({
@@ -432,6 +435,14 @@ Page({
                 });
                 return;
             }
+
+            //檢查是否是售主
+            if (that.data.goodsData.ownerWxid === app.globalData.userData.openid) {
+                this.setData({
+                    isAuthorize: true
+                });
+            }
+
             that.data.swiperList = res.result.picturesUrl
             //二。查询商品留言被加工后的数据
             that.commentData = res.result.comment;
@@ -642,14 +653,14 @@ Page({
 
     //点击分享
     onShareAppMessage: function () {
-        let tmpTitle=this.data.goodsData.title
-        let tmpImageUrl=this.data.goodsData.picturesUrl[0]
+        let tmpTitle = this.data.goodsData.title
+        let tmpImageUrl = this.data.goodsData.picturesUrl[0]
         return {
-          title: tmpTitle,
-          //path: '/pages/pregnantClass/detail/index?id='+id,    //分享的页面所需要的id
-          imageUrl: tmpImageUrl   //分享界面的图片
+            title: tmpTitle,
+            //path: '/pages/pregnantClass/detail/index?id='+id,    //分享的页面所需要的id
+            imageUrl: tmpImageUrl   //分享界面的图片
         }
-      },
+    },
 
 
     goToChat() {
@@ -662,32 +673,6 @@ Page({
             url: '../../pages/chatting/index?goodsData=' + goodsData
         });
         this.hideModal();
-    },
-
-
-    //测试拉起订阅
-    subscribe(){
-        wx.requestSubscribeMessage({
-            tmplIds: ['kCAVFpTBTw6B2r2dm8Hx6JEDr1jGOD5meJqOIhLR8ew'],
-            success (res) { 
-                console.log(res);
-            }
-          })
-    },
-
-    //测试发送订阅
-    subscribeSend(){
-
-        wx.cloud.callFunction({
-            name: 'loadMessage',
-            data: {
-              status: 3,
-              toUser: app.globalData.userData.openid,//消息的接收人的openid（即卖家）
-              goodsTitle:"填入商品标题",
-              remark:"填入备注信息"//暂时用别人的模板，等自己模板审核
-            }
-          }).then(console.log)
-
     },
 
     //聊天按钮被点下时
@@ -705,9 +690,15 @@ Page({
     showModal1() {
         this.setData({
             modalName: 'modal1'
-        })
+        });
     },
 
+    //开启模态框2
+    showModal2() {
+        this.setData({
+            modalName: 'modal2'
+        });
+    },
     //{
     // 模态框1处理部分
     //隐藏所有的模态框
@@ -726,6 +717,22 @@ Page({
         let goodsData = JSON.stringify(this.data.goodsData);
         wx.navigateTo({
             url: '/pages/order/order?goodsData=' + goodsData
+        });
+        this.hideModal();
+    },
+
+    //点击订阅消息按钮
+    orderNotice() {
+        let tmplIds = 'kCAVFpTBTw6B2r2dm8Hx6JEDr1jGOD5meJqOIhLR8ew'
+        wx.requestSubscribeMessage({
+            tmplIds: [tmplIds],
+            success(res) {
+                if (res[tmplIds] === 'accept') {
+                    console.log("用户同意了订阅");
+                } else {
+                    console.log("用户拒绝了订阅");
+                }
+            }
         });
         this.hideModal();
     }

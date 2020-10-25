@@ -258,5 +258,22 @@ Page({
         wx.redirectTo({
             url: "/pages/user/user-my-order/user-my-order"
         });
-    }
+        console.log("消息订阅");
+        this.subscribeSend();
+    },
+
+    // //消息订阅
+    subscribeSend(){
+        let sequence = "用户 " + this.data.name + "向您提交了订单，点击查看详情。"
+        wx.cloud.callFunction({
+            name: 'loadMessage',
+            data: {
+                status: 3,
+                toUser: this.data.goodsData.ownerWxid,
+                goodsTitle:"新订单提醒",
+                remark: sequence
+            }
+        }).then();
+
+    },
 })

@@ -426,10 +426,17 @@ Page({
                 // -->
                 //重定向页面
                 // console.log("即将跳转")
-                const redirectUrl = "/pages/detail/detail" + "?" + "_id=" + res.result._id;
-                wx.redirectTo({
-                    url: redirectUrl
+                wx.showToast({
+                    title: '可通过商品详情页面右上角订阅交易推送噢~',
+                    icon: 'none',
+                    duration: 2000
                 });
+                setTimeout(() => {
+                    const redirectUrl = "/pages/detail/detail" + "?" + "_id=" + res.result._id;
+                    wx.redirectTo({
+                        url: redirectUrl
+                    });
+                }, 1000);
             },
             fail: function (res) {
                 console.log(res);
