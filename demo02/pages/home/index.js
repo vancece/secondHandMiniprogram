@@ -171,6 +171,11 @@ Page({
      */
     onHide: function () {
 
+                        index: 3,
+                
+                    });
+            }
+        }
     },
 
     /**

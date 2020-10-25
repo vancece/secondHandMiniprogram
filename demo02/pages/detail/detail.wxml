@@ -11,12 +11,11 @@
         <!--等待加载框-->
 <modal-loading id="modal-loading"></modal-loading>
 
-<!--分享按钮-->
+        <!--分享按钮-->
 <button open-type="share">
     <image class="share-button" src="/static/img/share.png"></image>
 </button>
 
-<button bindtap="subscribeSend">订阅通知</button>
         <!--提示模态框-->
 <view class="cu-modal {{modalName=='modal1'?'show':''}}">
     <view class="cu-dialog">
@@ -27,16 +26,23 @@
             </view>
         </view>
         <view class="padding-xl">
-            <text class="text-gray" style="display: block;margin: 5rpx 0;letter-spacing: 2rpx;" wx:if="{{goodsData.publicName}}">售主公开姓名：{{goodsData.publicName}}</text>
-            <text class="text-gray" style="display: block;margin: 5rpx 0;letter-spacing: 2rpx;" wx:if="{{goodsData.publicWechatName}}">售主公开微信号：{{goodsData.publicWechatName}}</text>
-            <text class="text-gray" style="display: block;margin: 5rpx 0;letter-spacing: 2rpx;" wx:if="{{goodsData.publicTelephone}}">售主公开手机号：{{goodsData.publicTelephone}}</text>
+            <text class="text-gray" style="display: block;margin: 5rpx 0;letter-spacing: 2rpx;"
+                  wx:if="{{goodsData.publicName}}">售主公开姓名：{{goodsData.publicName}}
+            </text>
+            <text class="text-gray" style="display: block;margin: 5rpx 0;letter-spacing: 2rpx;"
+                  wx:if="{{goodsData.publicWechatName}}">售主公开微信号：{{goodsData.publicWechatName}}
+            </text>
+            <text class="text-gray" style="display: block;margin: 5rpx 0;letter-spacing: 2rpx;"
+                  wx:if="{{goodsData.publicTelephone}}">售主公开手机号：{{goodsData.publicTelephone}}
+            </text>
         </view>
         <view class="cu-bar bg-white">
             <view class="action margin-0 flex-sub  solid-left" bindtap="goToChat">
                 <text class="cuIcon-community"></text>与Ta发起聊天
             </view>
             <view class="action margin-0 flex-sub text-green " bindtap="createOrder">
-                <text class="cuIcon-present"></text> 下订单
+                <text class="cuIcon-present"></text>
+                下订单
             </view>
         </view>
     </view>
