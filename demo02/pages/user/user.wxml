@@ -29,9 +29,9 @@
                 <text class="text-grey">{{myInfo.username}}</text>
             </view>
             <view class="action">
-                <view class="cu-tag round bg-orange light">音乐</view>
-                <view class="cu-tag round bg-olive light">电影</view>
-                <view class="cu-tag round bg-blue light">旅行</view>
+<!--                <view class="cu-tag round bg-orange light">音乐</view>-->
+<!--                <view class="cu-tag round bg-olive light">电影</view>-->
+<!--                <view class="cu-tag round bg-blue light">旅行</view>-->
             </view>
         </view>
     </view>

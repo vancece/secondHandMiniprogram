@@ -27,3 +27,7 @@
 .notoday{
   width: 200rpx !important;
 }
+
+.bg-white {
+    background-color: white;
+}

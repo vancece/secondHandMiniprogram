@@ -1,1 +1,4 @@
 /* pages/user-information/index.wxss */
+page{
+    padding-bottom: 20rpx;
+}

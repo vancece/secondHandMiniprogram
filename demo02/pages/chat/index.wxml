@@ -15,7 +15,6 @@
 
 <view class="cu-bar bg-white solid-bottom ">
     <view class="action">
-        <text class="cuIcon-title text-orange "></text>
         消息列表
     </view>
 </view>
