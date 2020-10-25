@@ -63,16 +63,16 @@
         "selectedIconPath": "static/icon32/tarBar/homeSelected.png"
       },
       {
-        "pagePath": "pages/release/index",
-        "text": "发布",
-        "iconPath": "static/icon32/tarBar/plus.png",
-        "selectedIconPath": "static/icon32/tarBar/plusSelected.png"
-      },
-      {
         "pagePath": "pages/sort/sort",
         "text": "分类",
         "iconPath": "static/icon32/tarBar/sort.png",
         "selectedIconPath": "static/icon32/tarBar/sortSelected.png"
+      },
+      {
+        "pagePath": "pages/release/index",
+        "text": "发布",
+        "iconPath": "static/icon32/tarBar/plus.png",
+        "selectedIconPath": "static/icon32/tarBar/plusSelected.png"
       },
       {
         "pagePath": "pages/chat/index",

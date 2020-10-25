@@ -35,7 +35,8 @@
         <view class="order-list-item" wx:if="{{item.status === 0}}">状态：<text class="text-yellow" style="display: inline;">未交易</text></view>
         <view class="order-list-item" wx:if="{{item.status === 1}}">状态：<text class="text-blue" style="display: inline;">已交易</text></view>
         <view class="order-list-item" wx:if="{{item.status === 2}}">状态：<text class="text-red" style="display: inline;">已超时</text></view>
-        <text class="order-list-item">类型：{{item.type === 'goods' ? '二手商品' : '其它'}}</text>
+        <text class="order-list-item" wx:if="{{item.type === 'goods'}}">类型：二手商品</text>
+        <text class="order-list-item" wx:if="{{item.type === 'hire-goods'}}">类型：租借商品</text>
     </view>
     <view wx:if="{{item.type === 'goods'}}" class="order-list-bottom">
         <button class="my-button cu-btn round bg-olive shadow" data-goods-id="{{item.thingId}}" bindtap="jumpToGoodsDetail">查看商品</button>

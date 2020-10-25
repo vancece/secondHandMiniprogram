@@ -6,7 +6,6 @@
 
 .submit-button-box {
     position: fixed;
-    bottom: 10rpx;
     width: 100%;
     display: flex;
     justify-content: space-between;
@@ -14,6 +13,7 @@
     padding: 15rpx;
     background-color: white;
     box-shadow: 0 -4rpx 8rpx #dfdfdf;
+    bottom: 0;
 }
 
 .submit-button-box button {

@@ -151,7 +151,7 @@ Page({
         })
     },
 
-  
+
     publicName(e) {
         //console.log(e);
         let publicName = "goods.publicName";
@@ -217,14 +217,14 @@ Page({
         }
 
         if (this.data.goods.hirePrice === "") {
-          wx.showToast({
-              title: '租赁价格无效',
-              icon: 'none',
-              duration: 2000
-          });
-          this.changeButtonActive(true);
-          return;
-      }
+            wx.showToast({
+                title: '租赁价格无效',
+                icon: 'none',
+                duration: 2000
+            });
+            this.changeButtonActive(true);
+            return;
+        }
 
         // /*
         // * @Author: vancece
@@ -403,7 +403,7 @@ Page({
         //上传到租赁物品数据库
 
         //获取时间
-        
+
         let publishTime = "goods.publishTime";
         this.setData({
             [publishTime]: await getTimeStamp.getFormatTime()
@@ -411,36 +411,36 @@ Page({
 
         const db = wx.cloud.database()
         await db.collection('hire-goods').add({
-          data: {
-              ownerWxid: app.globalData.userData.openid,
-              title: this.data.goods.title,
-              describe: this.data.goods.describe,
-              sort: this.data.goods.sort,
-              hot: this.data.goods.hot,
-              new: this.data.goods.new,
-              bargain: this.data.goods.bargain,
-              hirePrice: this.data.goods.hirePrice,
-              picturesUrl: this.data.goods.picturesUrl,
-              status: 1,
-              publishTime: this.data.goods.publishTime,
-              beOverdueTime: this.data.goods.beOverdueTime,
-              view: 1,
-              comment: [],
-  
-              publicWechatName: this.data.goods.publicWechatName,
-              publicTelephone: this.data.goods.publicTelephone,
-              publicName: this.data.goods.publicName,
-          },
-          success: res => {
-            // 在返回结果中会包含新创建的记录的 _id
-                // const redirectUrl = "/pages/detail/detail" + "?" + "_id=" + res.result._id;
-                // wx.redirectTo({
-                //     url: redirectUrl
-                // });
-                console.log("success",res);
+            data: {
+                ownerWxid: app.globalData.userData.openid,
+                title: this.data.goods.title,
+                describe: this.data.goods.describe,
+                sort: this.data.goods.sort,
+                hot: this.data.goods.hot,
+                new: this.data.goods.new,
+                bargain: this.data.goods.bargain,
+                hirePrice: this.data.goods.hirePrice,
+                picturesUrl: this.data.goods.picturesUrl,
+                status: 1,
+                publishTime: this.data.goods.publishTime,
+                beOverdueTime: this.data.goods.beOverdueTime,
+                view: 1,
+                comment: [],
+
+                publicWechatName: this.data.goods.publicWechatName,
+                publicTelephone: this.data.goods.publicTelephone,
+                publicName: this.data.goods.publicName,
+            },
+            success: res => {
+                // 在返回结果中会包含新创建的记录的 _id
+                const redirectUrl = "/pages/hire-detail/hire-detail?_id=" + res._id;
+                wx.redirectTo({
+                    url: redirectUrl
+                });
+                // console.log("success", res);
                 this.hideLoadingModal();
-          }, 
-          fail: err => {
+            },
+            fail: err => {
                 this.hideLoadingModal();
                 this.changeButtonActive(true);
                 wx.showToast({
@@ -448,8 +448,8 @@ Page({
                     icon: 'fail',
                     duration: 1000
                 });
-          }
-      })
+            }
+        })
     },
     // @Author: vancece
     // @Time: 2020/9/11 21:18

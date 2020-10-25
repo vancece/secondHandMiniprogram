@@ -57,7 +57,8 @@
 
         <view class="line-content">
             <text class="line-content-left">类型：</text>
-            <text class="line-content-right">{{orderData.type === 'goods' ? '二手商品' : '其它'}}</text>
+            <text class="line-content-right" wx:if="{{orderData.type === 'goods'}}">二手商品</text>
+            <text class="line-content-right" wx:if="{{orderData.type === 'hire-goods'}}">租借商品</text>
         </view>
 
         <view class="line-content">

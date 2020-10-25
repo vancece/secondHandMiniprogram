@@ -1,8 +1,7 @@
-          <!--分享按钮-->
-<button open-type="share">
-    <image class="share-button" src="/static/img/share.png"></image>
+<!--分享按钮-->
+<button open-type="share" class="share-button">
+    <image src="/static/img/share.png"></image>
 </button>
-
         <!--提示模态框-->
 <view class="cu-modal {{modalName=='modal1'?'show':''}}">
     <view class="cu-dialog">
@@ -84,10 +83,8 @@
 <title-bar color="green">商品属性</title-bar>
 <view class="describe-box">
     <text class="describe">类别：{{goodsData.sort}}</text>
-    <text class="describe color-red">购买价格：{{goodsData.purchasePrice}} ￥</text>
-    <text class="describe color-red">售出价格：{{goodsData.sellingPrice}} ￥</text>
+    <text class="describe color-red">租借价格：{{goodsData.hirePrice}} ￥</text>
     <text class="describe color-red">是否可还价：{{goodsData.bargain ? '是' : '否'}}</text>
-    <text class="describe color-red">是否全新：{{goodsData.new ? '是' : '否'}}</text>
 </view>
 
         <!--标题-->

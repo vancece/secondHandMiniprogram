@@ -98,3 +98,11 @@ image{
 	overflow: hidden;
 	text-overflow:ellipsis;
 }
+
+.bg-white {
+	background-color: white;
+}
+
+.bottom-menu {
+	box-shadow: 0 -4rpx 8rpx #dfdfdf;
+}
