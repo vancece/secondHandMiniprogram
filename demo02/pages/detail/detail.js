@@ -479,13 +479,29 @@ Page({
                         arrayData: targetData
                     }
                 }).then((res) => {
+                    console.log("resssssss");
+                    console.log(res);
+                    //如果找不到数据，说明用户不存在数据库中
+                    if(res.result.targetUserData.data.length === 0) {
+                        this.data.processedLastLoginTime = '未知'
+                        this.setData({
+                            processedLastLoginTime: this.data.processedLastLoginTime
+                        });
+                        return;
+                    }
+
                     that.data.ownerUserData = res.result.targetUserData.data[0];
                     that.setData({
                         ownerUserData: that.data.ownerUserData
                     });
                     let tempTime = that.data.ownerUserData.lastLoginTime;
                     tempTime = tempTime.substring(0, that.data.ownerUserData.lastLoginTime.length - 8);
-                    this.data.processedLastLoginTime = tempTime
+                    if(!this.data.processedLastLoginTime) {
+                        this.data.processedLastLoginTime = '未知'
+                    }
+                    this.setData({
+                        processedLastLoginTime: this.data.processedLastLoginTime
+                    })
                 });
             }
         });

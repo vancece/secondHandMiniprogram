@@ -103,10 +103,10 @@ Page({
     },
     DelImg(e) {
         wx.showModal({
-            title: '亲爱的同学',
-            content: '确定要删除这段回忆吗？',
-            cancelText: '再看看',
-            confirmText: '再见',
+            title: '确认',
+            content: '确定这张图片吗',
+            cancelText: '取消',
+            confirmText: '确定',
             success: res => {
                 if (res.confirm) {
                     this.data.imgList.splice(e.currentTarget.dataset.index, 1);
