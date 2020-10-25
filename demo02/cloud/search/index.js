@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-24 16:17:04
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-24 16:13:28
+ * @LastEditTime: 2020-10-25 11:04:53
  */
 // 云函数入口文件
 const cloud = require('wx-server-sdk')
@@ -21,7 +21,8 @@ exports.main = async (event, context) => {
 if(event.status==1)//搜索出售的商品
 {
     // 先取出集合记录总数
-    const countResult = await db.collection('goods').where(_.or([{
+    const countResult = await db.collection('goods')
+    .where(_.or([{
       title: db.RegExp({
       regexp: event.search,
       options: 'i',
@@ -39,7 +40,7 @@ if(event.status==1)//搜索出售的商品
       options: 'i',
       })
     },
-    ])).count()
+    ]).and([{status:1}])).count()
     const total = countResult.total
     if(total==0) return {}
     // 计算需分几次取
@@ -65,7 +66,7 @@ if(event.status==1)//搜索出售的商品
         options: 'i',
         })
     },
-    ])).skip(i * MAX_LIMIT).limit(MAX_LIMIT).get()
+    ]).and([{status:1}])).skip(i * MAX_LIMIT).limit(MAX_LIMIT).get()
       tasks.push(promise)
     }
     // 等待所有
@@ -97,7 +98,7 @@ else if(event.status==2)//搜索租赁的商品
         options: 'i',
         })
       },
-      ])).count()
+      ]).and([{status:1}])).count()
       const total = countResult.total
       if(total==0) return {}
       // 计算需分几次取
@@ -123,7 +124,7 @@ else if(event.status==2)//搜索租赁的商品
           options: 'i',
           })
       },
-      ])).skip(i * MAX_LIMIT).limit(MAX_LIMIT).get()
+      ]).and([{status:1}])).skip(i * MAX_LIMIT).limit(MAX_LIMIT).get()
         tasks.push(promise)
       }
       // 等待所有
