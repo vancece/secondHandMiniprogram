@@ -55,3 +55,19 @@ padding-top: 10rpx!important;
     white-space: nowrap;
 }
 
+.VerticalNav {
+    background-color: white;
+}
+
+.VerticalNav.nav .cu-item.cur {
+    background-color: white;
+}
+
+.bg-white{
+    background-color: white;
+}
+
+.my-box {
+    border-radius: 10rpx;
+    overflow: hidden;
+}

@@ -1,6 +1,6 @@
 <view class="VerticalBox">
     <scroll-view class="VerticalNav nav" scroll-y scroll-with-animation scroll-top="{{VerticalNavTop}}"
-                 style="height:calc(100vh)">
+                 style="height:calc(100vh);">
         <view class="cu-item {{index==TabCur?'text-green cur':''}}" wx:for="{{sortData}}" wx:key="fuck"
               bindtap='tabSelect'
               data-id="{{index}}">
@@ -9,7 +9,7 @@
     </scroll-view>
     <scroll-view class="VerticalMain" scroll-y scroll-with-animation style="height:calc(100vh)"
                  scroll-into-view="main-{{MainCur}}" bindscroll="VerticalMain">
-        <view class="padding-top padding-lr" wx:for="{{sortData}}" wx:key="what" wx:for-item="item1"
+        <view class="padding-top padding-lr my-box" wx:for="{{sortData}}" wx:key="what" wx:for-item="item1"
               wx:for-index="index1" id="main-{{index1}}">
             <view class='cu-bar solid-bottom bg-white'>
                 <view class='action'>
