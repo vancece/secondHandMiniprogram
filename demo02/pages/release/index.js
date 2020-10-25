@@ -46,12 +46,22 @@ Page({
         buttonActive: true,
     },
 
-//   onReady() {
-//     this.setData({
-//         myInfo: app.globalData.userData
-//     })
-
 // },
+    //頁面加載生命週期函數
+    onLoad: async function () {
+        //如果用户已经修改了个人资料，存在手机号的话，公开信息自动填写手机号
+        if (app.globalData.userDataInitFinished) {
+            let publicWechatName = "goods.publicWechatName";
+            let publicTelephone = "goods.publicTelephone";
+            let publicName = "goods.publicName";
+            this.setData({
+                [publicName]: app.globalData.userData.username,
+                [publicTelephone]: Number(app.globalData.userData.telephone),
+                [publicWechatName]: Number(app.globalData.userData.telephone),
+            });
+        }
+
+    },
 
     //处理图片
     ChooseImage(format, data) {

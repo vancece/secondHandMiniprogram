@@ -30,14 +30,17 @@ const add = async function (ownerOpenid, thingId, goodsOwnerOpenid, ownerName, o
     // console.log(expectTime);
 
     //2.将单当前的时候转为时间戳
-    let paramTimeStamp = new Date(expectDate + ' ' + expectTime).getTime();
-    console.log(paramTimeStamp);
+    let time = expectDate + ' ' + expectTime;
+    //解决ios时间转化不兼容问题
+    time = time.replace(/-/g,"/");
+    let paramTimeStamp = new Date(time).getTime();
 
     //3.如果设定的交货时间戳早于现在的时间的话
     if (nowTimeStamp > paramTimeStamp) {
         return {
             status: 'err',
-            errMsg: '请检查设定的时间'
+            errMsg: '请检查设定的时间',
+            content: ''
         }
     }
 
@@ -61,6 +64,28 @@ const add = async function (ownerOpenid, thingId, goodsOwnerOpenid, ownerName, o
   */
 
     const db = wx.cloud.database();
+    //一。增加订单页面不能30分钟内提交同一订单的功能
+    //1.进行数据库查询，查询用户是否有发布过针对相同商品的订单，按照时间排序，取出时间最后的那一个
+    let result = await db.collection('order').where({
+        _openid: ownerOpenid,
+        thingId: thingId
+    }).orderBy('createTime', 'desc').limit(1).get();
+    console.log("RESULT");
+    console.log(result);
+
+    //如果用户对该商品下过订单的话
+
+    //下订单的最小时间长度是
+    // let limitUnixTime = 1000 * 60 * 30; //30分钟
+    let limitUnixTime = 1800000; //30分钟
+    if(result.data.length !== 0 && nowTimeStamp - result.data[0].createTime < limitUnixTime) {
+        return {
+            status: 'err',
+            errMsg: '您已经有相同的订单了，在30分钟之内只能对同一商品提交一次订单哦~',
+            content: ''
+        }
+    }
+
     await db.collection('order').add({
         data: {
             ownerOpenid: ownerOpenid,

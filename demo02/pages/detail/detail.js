@@ -461,8 +461,6 @@ Page({
                         arrayData: targetData
                     }
                 }).then((res) => {
-                    console.log("获取到的数据是");
-                    console.log(res.result.targetUserData.data[0]);
                     that.data.ownerUserData = res.result.targetUserData.data[0];
                     that.setData({
                         ownerUserData: that.data.ownerUserData
@@ -723,7 +721,6 @@ Page({
 
     createOrder() {
         let goodsData = JSON.stringify(this.data.goodsData);
-        console.log(goodsData);
         wx.navigateTo({
             url: '/pages/order/order?goodsData=' + goodsData
         });

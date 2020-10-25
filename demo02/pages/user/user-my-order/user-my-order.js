@@ -22,7 +22,7 @@ Page({
      */
     onLoad: function (options) {
         wx.setNavigationBarTitle({
-            title: '我发布的订单'
+            title: '我提交的订单'
         });
     },
 

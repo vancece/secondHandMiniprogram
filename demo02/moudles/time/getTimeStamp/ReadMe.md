@@ -23,3 +23,5 @@ console.log(await getTimeStamp.getFormatTime());
 console.log(getTimeStamp.getFormatTimeByUnixTimestamp(xxxxxxxxxx));
 ```
 
+獲取時間對象
+getFormatTimeObject
