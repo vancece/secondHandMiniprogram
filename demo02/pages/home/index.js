@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-25 15:32:55
+ * @LastEditTime: 2020-10-25 16:55:04
  */
 // @Author: vancece
 // @Time: 2020/9/20 12:48
@@ -171,11 +171,6 @@ Page({
      */
     onHide: function () {
 
-                        index: 3,
-                
-                    });
-            }
-        }
     },
 
     /**
