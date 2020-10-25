@@ -6,84 +6,91 @@
  * @LastEditors: Ghont
  * @LastEditTime: 2020-08-16 11:35:47
  */ -->
- <!-- <button bindtap="show">点击显示当前chatting</button>
-  <button bindtap="test">点击显示当前</button> -->
+        <!-- <button bindtap="show">点击显示当前chatting</button>
+         <button bindtap="test">点击显示当前</button> -->
 
 
-  <!-- 引入字符串截取脚本 -->
-  <wxs src="../../wxs/sub.wxs" module="tools" />
-  
-  <view class="cu-bar bg-white solid-bottom ">
+        <!-- 引入字符串截取脚本 -->
+<wxs src="../../wxs/sub.wxs" module="tools"/>
+
+<view class="cu-bar bg-white solid-bottom ">
     <view class="action">
-      <text class="cuIcon-title text-orange "></text> 消息列表
+        <text class="cuIcon-title text-orange "></text>
+        消息列表
     </view>
-  </view>
-  <!-- <view class="cu-list menu-avatar">
-    <view class="cu-item {{modalName=='move-box-'+ index?'move-cur':''}}" wx:for="{{chat}}" wx:key bindtouchstart="ListTouchStart" bindtouchmove="ListTouchMove" bindtouchend="ListTouchEnd" data-target="move-box-{{index}}">
-      <view class="cu-avatar round lg" style="background-image:url(https://ossweb-img.qq.com/images/lol/web201310/skin/big2100{{index+1}}.jpg);"></view>
-      <view class="content">
-        <view class="text-grey">{{item.openid}}</view>
-        <view class="text-gray text-sm">
-          <text class="cuIcon-infofill text-red"></text> 消息未送达</view>
-      </view>
-      <view class="action">
-        <view class="text-grey text-xs">22:20</view>
-        <view class="cu-tag round bg-grey sm">5</view>
-      </view>
-      <view class="move">
-        <view class="bg-grey">置顶</view>
-        <view class="bg-red">删除</view>
-      </view>
-    </view>
-  </view> -->
-  <!-- <button bindtap="show">点击显示当前chatting</button>
-    <button bindtap="show1">点击显示全局chatting</button> -->
-    
+</view>
+        <!-- <view class="cu-list menu-avatar">
+          <view class="cu-item {{modalName=='move-box-'+ index?'move-cur':''}}" wx:for="{{chat}}" wx:key bindtouchstart="ListTouchStart" bindtouchmove="ListTouchMove" bindtouchend="ListTouchEnd" data-target="move-box-{{index}}">
+            <view class="cu-avatar round lg" style="background-image:url(https://ossweb-img.qq.com/images/lol/web201310/skin/big2100{{index+1}}.jpg);"></view>
+            <view class="content">
+              <view class="text-grey">{{item.openid}}</view>
+              <view class="text-gray text-sm">
+                <text class="cuIcon-infofill text-red"></text> 消息未送达</view>
+            </view>
+            <view class="action">
+              <view class="text-grey text-xs">22:20</view>
+              <view class="cu-tag round bg-grey sm">5</view>
+            </view>
+            <view class="move">
+              <view class="bg-grey">置顶</view>
+              <view class="bg-red">删除</view>
+            </view>
+          </view>
+        </view> -->
+        <!-- <button bindtap="show">点击显示当前chatting</button>
+          <button bindtap="show1">点击显示全局chatting</button> -->
 
-  <view class="cu-list menu-avatar left">
-      <view class="cu-item {{modalName=='move-box-'+ index?'move-cur':''}}" wx:for="{{chat}}" 
-      wx:key bindtouchstart="ListTouchStart"
-      bindtouchmove="ListTouchMove" 
-      bindtouchend="ListTouchEnd"
-        data-target="move-box-{{index}}"
-        bindtap="navigateTo" 
-        data-set="{{item.openid}}"
-        wx:if="{{item.openid !=userData.openid}}">
+
+<view class="cu-list menu-avatar left">
+    <view class="cu-item {{modalName=='move-box-'+ index?'move-cur':''}}" wx:for="{{chat}}"
+          wx:key bindtouchstart="ListTouchStart"
+          bindtouchmove="ListTouchMove"
+          bindtouchend="ListTouchEnd"
+          data-target="move-box-{{index}}"
+          wx:if="{{item.openid !=userData.openid}}">
         <!-- <navigator class="" target="" url="../../pages/chatting/index?goodsData={{item.openid}}"> -->
         <!-- <view wx:if="{{item.openid!= app.globalData.userData.openid}}"> -->
-      
-          
-          <view class="cu-avatar round lg" style="background-image:url({{item.imageUrl}});"></view>
-          <view class="content box-message">
+
+
+        <view class="cu-avatar round lg" style="background-image:url({{item.imageUrl}});"
+              bindtap="navigateTo"
+              data-set="{{item.openid}}"></view>
+        <view class="content box-message" bindtap="navigateTo"
+              data-set="{{item.openid}}">
             <view class="text-grey username">{{item.username}}</view>
             <view class="text-gray text-sm message">
-              <text class=" text-red"></text> {{item.chat[item.chat.length-1].message}}</view>
-          </view>
-          <view class="action today" wx:if="{{tools.subDate(item.chat[item.chat.length-1].time) == today}}">
+                <text class=" text-red"></text>
+                {{item.chat[item.chat.length - 1].message}}
+            </view>
+        </view>
+        <view class="action today" wx:if="{{tools.subDate(item.chat[item.chat.length-1].time) == today}}"
+              bindtap="navigateTo"
+              data-set="{{item.openid}}">
             <!-- <view class="text-grey text-xs">{{item.chat[item.chat.length-1].time}}</view> -->
-             <view class="text-grey text-xs today" >{{tools.sub(item.chat[item.chat.length-1].time)}}</view>
-            <view class="cu-tag round bg-red sm" wx:if="{{item.isRead == false}}"> </view>
-          </view>
+            <view class="text-grey text-xs today">{{tools.sub(item.chat[item.chat.length - 1].time)}}</view>
+            <view class="cu-tag round bg-red sm" wx:if="{{item.isRead == false}}"></view>
+        </view>
 
-          <view class="action notoday" wx:if="{{tools.subDate(item.chat[item.chat.length-1].time) != today}}">
+        <view class="action notoday" wx:if="{{tools.subDate(item.chat[item.chat.length-1].time) != today}}"
+              bindtap="navigateTo"
+              data-set="{{item.openid}}">
             <!-- <view class="text-grey text-xs">{{item.chat[item.chat.length-1].time}}</view> -->
-             <view class="text-grey text-xs notToday" >{{tools.subSecond(item.chat[item.chat.length-1].time)}}</view>
-            <view class="cu-tag round bg-red sm" wx:if="{{item.isRead == false}}"> </view>
-          </view>
+            <view class="text-grey text-xs notToday">{{tools.subSecond(item.chat[item.chat.length - 1].time)}}</view>
+            <view class="cu-tag round bg-red sm" wx:if="{{item.isRead == false}}"></view>
+        </view>
 
 
-
-          <view class="move">
-            <view class="bg-grey"  bindtap="toTop" >置顶</view>
+        <view class="move">
+            <view class="bg-grey" bindtap="toTop">置顶</view>
             <view class="bg-red">删除</view>
-          </view>
-          <!-- </navigator> -->
+        </view>
+        <!-- </navigator> -->
         <!-- </view> -->
-        
-    
-      </view>
-     
-     
+
+
     </view>
+
+
+</view>
 
        
