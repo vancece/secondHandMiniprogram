@@ -5,7 +5,7 @@
 
 .submit-button-box {
     position: fixed;
-    bottom: 10rpx;
+    bottom: 0;
     width: 100%;
     display: flex;
     justify-content: space-between;

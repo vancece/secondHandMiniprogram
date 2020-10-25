@@ -41,13 +41,26 @@ Page({
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function (options) {
+    onLoad: async function (options) {
         //初始化商品数据
         this.data.goodsData = JSON.parse(options.goodsData);
         this.setData({
             goodsData: this.data.goodsData
         });
-        console.log(this.data.goodsData);
+        const getTimeStamp = require("../../moudles/time/getTimeStamp/getTimeStamp.js")
+        let timeObject = await getTimeStamp.getFormatTimeObject();
+        //30天的時間毫秒數
+        let in30DayMileSecond = 2592000000;
+        let futureTimeStamp = Number(timeObject.timestamp) + in30DayMileSecond;
+        let futureTimeObject = getTimeStamp.getTimeObjectByUnixTimestamp(futureTimeStamp);
+        this.setData({
+            date: timeObject.Y + '-' + timeObject.M + '-' + timeObject.D,
+            time: timeObject.h + ':' + timeObject.m,
+            startDate: timeObject.Y + '-' + timeObject.M + '-' + timeObject.D,
+            startTime: '00:00',
+            endTime: '23:59',
+            endDate: futureTimeObject.Y + '-' + futureTimeObject.M + '-' + futureTimeObject.D,
+        });
     },
 
     /**
@@ -175,7 +188,6 @@ Page({
             isShowLoading: true,
         });
         let checkResult = await this.formCheck();
-        console.log(checkResult);
         if (!checkResult) {
             this.setData({
                 buttonIsDisable: false,
@@ -185,7 +197,6 @@ Page({
         }
 
         //2.进行数据的上传
-        console.log("调用函数！！！！！！！！！")
         const databaseOrderAdd = require("../../moudles/database/order/add.js");
         // name: '',           //名字
         //     wechatName: '',     //微信号
@@ -196,9 +207,9 @@ Page({
         //     leaveMessage: '',   //留言信息
         let addResult = await databaseOrderAdd.add(app.globalData.userData.openid, this.data.goodsData._id, this.data.goodsData.ownerWxid, this.data.name, this.data.wechatName, this.data.telephone,
             this.data.leaveMessage, 'goods', this.data.address, this.data.date, this.data.time, this.data.goodsData.title);
-        console.log(addResult);
+
         //  如果上传失败的话
-        if(addResult.status !== 'ok') {
+        if (addResult.status !== 'ok') {
             this.showModal('modal1', '错误', addResult.errMsg);
             this.setData({
                 buttonIsDisable: false,

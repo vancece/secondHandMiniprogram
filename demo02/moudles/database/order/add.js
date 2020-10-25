@@ -30,8 +30,10 @@ const add = async function (ownerOpenid, thingId, goodsOwnerOpenid, ownerName, o
     // console.log(expectTime);
 
     //2.将单当前的时候转为时间戳
-    let paramTimeStamp = new Date(expectDate + ' ' + expectTime).getTime();
-    console.log(paramTimeStamp);
+    let time = expectDate + ' ' + expectTime;
+    //解决ios时间转化不兼容问题
+    time = time.replace(/-/g,"/");
+    let paramTimeStamp = new Date(time).getTime();
 
     //3.如果设定的交货时间戳早于现在的时间的话
     if (nowTimeStamp > paramTimeStamp) {
