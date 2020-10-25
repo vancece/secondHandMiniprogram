@@ -81,8 +81,8 @@
 
 
         <view class="move">
-            <view class="bg-grey" bindtap="toTop">置顶</view>
-            <view class="bg-red">删除</view>
+            <view class="bg-grey" bindtap="toTop" data-set="{{item}}" data-openid="{{item.openid}}">置顶</view>
+            <view class="bg-red" bindtap="delete" data-set="{{item.openid}}">删除</view>
         </view>
         <!-- </navigator> -->
         <!-- </view> -->

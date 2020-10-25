@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 11:55:02
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-23 20:39:28
+ * @LastEditTime: 2020-10-25 11:53:58
  */
 // pages/chat/index.js
 const app = getApp();
@@ -333,8 +333,37 @@ navigateTo(e){
 },
 
 //置顶
-toTop()
+toTop(e)
 {
-  console.log("top");
-}
+  console.log(e);
+  for(let i=0;i<app.globalData.chatting.length;i++)
+  {
+    if(e.target.dataset.openid==app.globalData.chatting[i].openid)
+    {
+      app.globalData.chatting.splice(i, 1);
+      break;
+    }
+  }
+  app.globalData.chatting.unshift(e.target.dataset.set);
+   this.setData({
+    chat:JSON.parse(JSON.stringify(app.globalData.chatting))
+  })
+},
+
+//删除该聊天
+delete(e){
+  console.log("delete");
+  for(let i=0;i<app.globalData.chatting.length;i++)
+  {
+    if(e.target.dataset.set==app.globalData.chatting[i].openid)
+    {
+      app.globalData.chatting.splice(i, 1);
+      break;
+    }
+  }
+  this.setData({
+    chat:JSON.parse(JSON.stringify(app.globalData.chatting))
+  })
+},
+
 })
