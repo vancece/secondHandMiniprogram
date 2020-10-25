@@ -4,13 +4,14 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-09-19 16:00:33
+ * @LastEditTime: 2020-10-25 15:32:55
  */
 // @Author: vancece
 // @Time: 2020/9/20 12:48
 // @ChangeTime: 2020/9/20 12:48
 // @Declaration:
 // pages/home/index.js
+const app = getApp();
 Page({
     /**
      * 页面的初始数据 分类
@@ -149,7 +150,20 @@ Page({
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
+        console.log("+++++++++++++++++++++++++触发home onshow");
+        console.log(app.globalData.chatting);
+        for(let i=0;i<app.globalData.chatting.length;i++)
+        {
+            if(app.globalData.chatting[i].isRead==false)
+            {
+                    //显示小红点
+                    wx.showTabBarRedDot({
 
+                        index: 3,
+                
+                    });
+            }
+        }
     },
 
     /**

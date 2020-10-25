@@ -104,6 +104,20 @@ Page({
             myInfo:JSON.parse(JSON.stringify(app.globalData.userData)),
             iconList: newIconList
         });
+
+        //显示小红点
+        for(let i=0;i<app.globalData.chatting.length;i++)
+        {
+            if(app.globalData.chatting[i].isRead==false)
+            {
+                    //显示小红点
+                    wx.showTabBarRedDot({
+
+                        index: 3,
+                
+                    });
+            }
+        }
     },
 
     tauch() {

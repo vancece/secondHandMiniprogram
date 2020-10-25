@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-11 13:13:44
+ * @LastEditTime: 2020-10-25 15:33:24
  */
 
 const app = getApp();
@@ -63,6 +63,20 @@ Page({
 
     },
 
+    onShow(){
+        for(let i=0;i<app.globalData.chatting.length;i++)
+        {
+            if(app.globalData.chatting[i].isRead==false)
+            {
+                    //显示小红点
+                    wx.showTabBarRedDot({
+
+                        index: 3,
+                
+                    });
+            }
+        }
+    },
     //处理图片
     ChooseImage(format, data) {
         wx.chooseImage({
