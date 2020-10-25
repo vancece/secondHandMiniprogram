@@ -228,6 +228,11 @@ Page({
             icon: 'success',
             duration: 2000
         });
+
+        //倒数2秒跳转页面
+        setTimeout(() => {
+            this.success();
+        }, 2000);
     },
     // }
 
@@ -245,6 +250,13 @@ Page({
         this.setData({
             modalName: ''
         });
-    }
+    },
     // }
+
+    //如果订单提交成功
+    success() {
+        wx.redirectTo({
+            url: "/pages/user/user-my-order/user-my-order"
+        });
+    }
 })
