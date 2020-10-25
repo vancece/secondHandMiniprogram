@@ -22,7 +22,7 @@
   text-overflow: ellipsis;
 }
 .toady{
-  width: 50rpx !important;
+  width: 100rpx !important;
 }
 .notoday{
   width: 200rpx !important;

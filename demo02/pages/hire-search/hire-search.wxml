@@ -34,7 +34,7 @@
 	<!--占位，如果有奇数个商品的话，再生成一个空白的商品来进行占位，以此来统一布局-->
 	<view class="good" wx:if="{{good.length %2 !== 0}}" style="background: none"></view>
 
-	<view class="solids-bottom padding-xs flex align-center" wx:if="{{good.length!=0}}">
+	<view class="solids-bottom padding-xs flex align-center" wx:if="{{good.length!=0 && good!=null}}">
 		<view class="flex-sub text-center">
 			<view class="padding">到底啦~</view>
 		</view>
