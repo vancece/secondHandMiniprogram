@@ -4,104 +4,123 @@
  * @Author: Ghost
  * @Date: 2020-08-15 12:43:55
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-26 12:38:36
+ * @LastEditTime: 2020-10-26 21:35:33
  */
 const getTimeStamp = require("../../moudles/time/getTimeStamp/getTimeStamp.js")
 const app = getApp();
 Page({
-    data: {
-        cfBg: false,
-        InputBottom: 0,
-        goodsData: {},
-        goodsOwner: {},
-        message: {
-            sender: null,
-            senderName: null,
-            senderImg: null,
-            receiver: null,
-            message: "",
-            time: null,
-            isRead: false,
-            senderDel: false,
-            receiverDel: false
-        },
-        chat: [],
-        close: null,
-        userData: {},
-        today: null
+  data: {
+    cfBg: false,
+    InputBottom: 0,
+    goodsData:{},
+    goodsOwner:{},
+    message:{
+        sender:null,
+        senderName:null,
+        senderImg:null,
+        receiver:null,
+        message:"",
+        time:null,
+        isRead:false,
+        senderDel:false,
+        receiverDel:false
     },
-    // InputFocus(e) {
-    //   this.setData({
-    //     InputBottom: e.detail.height
-    //   })
-    // },
-    // InputBlur(e) {
-    //   this.setData({
-    //     InputBottom: 0
-    //   })
-    // }
+    chat:[],
+    close:null,
+    userData:{},
+    today:null,
+    title:null
+  },
+  // InputFocus(e) {
+  //   this.setData({
+  //     InputBottom: e.detail.height
+  //   })
+  // },
+  // InputBlur(e) {
+  //   this.setData({
+  //     InputBottom: 0
+  //   })
+  // }
 
-    onLoad: function (options) {
-        // console.log(JSON.parse(options.goodsData));
-        let tmp = JSON.parse(options.goodsData)
-        //获取对应商品的用户信息
-        this.setData({
-            goodsData: JSON.parse(options.goodsData),
-            goodsOwner: tmp.ownerWxid
-        })
-        //console.log(app.globalData.userData);
-        //console.log(this.data.goodsOwner);
-        this.setData({
-            userData: app.globalData.userData
-        })
-        //app.globalData.indexChatting = this
-        //     //先获取全局变量的值
-        // console.log(app.globalData.chatting);
-        this.setData({
-            chat: JSON.parse(JSON.stringify(app.globalData.chatting))
-        })
+  onLoad: function (options) {
+   // console.log(JSON.parse(options.goodsData));
+    let tmp=JSON.parse(options.goodsData)
+    //获取对应商品的用户信息
+    this.setData({
+        goodsData:JSON.parse(options.goodsData),
+        goodsOwner:tmp.ownerWxid
+    })
+    //console.log(app.globalData.userData);
+    //console.log(this.data.goodsOwner);
+    this.setData({
+        userData:app.globalData.userData
+    })
+    //app.globalData.indexChatting = this
+    //     //先获取全局变量的值
+    console.log(app.globalData.chatting);
+       this.setData({
+         chat:JSON.parse(JSON.stringify(app.globalData.chatting))
+       })
 
-        this.pageScrollToBottom()
-
-
-        //获取今天的时间
-        //this.getTime()
+    this.pageScrollToBottom();
 
 
-        //得到本地时间
-        var d = new Date();
+    //获取今天的时间
+    //this.getTime()
 
-        //得到1970年一月一日到现在的秒数
-        var local = d.getTime();
 
-        //本地时间与GMT时间的时间偏移差
-        var offset = d.getTimezoneOffset() * 60000;
+    //得到本地时间
+    var d = new Date();
 
-        //获取本地时区，判断如果是负的则相加得到格林尼治时间，正的则相减
-        var localUtc = new Date().getTimezoneOffset() / 60;
-        //得到现在的格林尼治时间
-        var utcTime;
-        if (localUtc > 0) {
-            utcTime = local - offset;
-        } else {
-            utcTime = local + offset;
+    //得到1970年一月一日到现在的秒数
+    var local = d.getTime();
+
+    //本地时间与GMT时间的时间偏移差
+    var offset = d.getTimezoneOffset() * 60000;
+
+    //获取本地时区，判断如果是负的则相加得到格林尼治时间，正的则相减
+    var localUtc = new Date().getTimezoneOffset() /60;
+    //得到现在的格林尼治时间
+    var utcTime ;
+    if(localUtc>0){
+        utcTime = local - offset;
+    }else{
+        utcTime = local + offset;
+    }
+
+    //得到时区的绝对值
+    var localTime = utcTime + 3600000 * Math.abs(localUtc);
+
+   var nd = new Date(localTime);
+   let YY = nd.getFullYear() + '年';
+   let MM = nd.getMonth() + 1 + '月';
+   let dd = nd.getDate() + '日';
+   let hh = nd.getHours() + ':';
+   let mm = nd.getMinutes() + ':';
+   let ss = nd.getSeconds();
+   console.log(YY + MM + dd + hh + mm + ss);
+   this.setData({
+    today:YY + MM + dd
+})
+
+const db = wx.cloud.database()
+    db.collection('user').where({
+        openid:this.data.goodsOwner
+    }).get({
+        success:res=>{
+            console.log(res.data[0].username);
+            wx.setNavigationBarTitle({
+                title: res.data[0].username
+            });
         }
+    })
 
-        //得到时区的绝对值
-        var localTime = utcTime + 3600000 * Math.abs(localUtc);
 
-        var nd = new Date(localTime);
-        let YY = nd.getFullYear() + '年';
-        let MM = nd.getMonth() + 1 + '月';
-        let dd = nd.getDate() + '日';
-        let hh = nd.getHours() + ':';
-        let mm = nd.getMinutes() + ':';
-        let ss = nd.getSeconds();
-        // console.log(YY + MM + dd + hh + mm + ss);
-        this.setData({
-            today: YY + MM + dd
-        })
-    },
+
+
+
+
+},
 
     onShow() {
 
@@ -204,7 +223,7 @@ Page({
 
 //                })
 //                }else{
-
+           
 //                //把接收到的消息放进全局的聊天变量中
 //                for(var i=0;i<that.data.chat.length;i++)
 //                {
@@ -365,7 +384,14 @@ Page({
         let MM = nd.getMonth() + 1 + '月';
         let dd = nd.getDate() + '日';
         let hh = nd.getHours() + ':';
-        let mm = nd.getMinutes() + ':';
+        if(nd.getMinutes() < 10)
+        {
+            var mm = Array(2).join(0) + nd.getMinutes().slice(-2)
+            mm = mm + ':'
+        }
+        else{
+            var mm = nd.getMinutes() + ':';
+        }
         let ss = nd.getSeconds();
         // console.log(YY + MM + dd + hh + mm + ss);
         var tmp_time = YY + MM + dd + " " + hh + mm + ss;
@@ -423,9 +449,9 @@ Page({
             }
             that.updateData();
 
-        }
+}
 
-        this.pageScrollToBottom()
+this.pageScrollToBottom()
 
         //上传到数据库
         wx.cloud.callFunction({

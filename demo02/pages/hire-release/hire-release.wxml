@@ -108,7 +108,7 @@
 
     <view class="cu-form-group">
         <view class="title">姓名</view>
-        <input bindinput="publicName" placeholder="您的真实姓名"></input>
+        <input type="text"  bindinput="publicName" placeholder="您的真实姓名"></input>
     </view>
     <view class="cu-form-group">
         <view class="title">手机</view>
@@ -116,7 +116,7 @@
     </view>
     <view class="cu-form-group">
         <view class="title">微信号</view>
-        <input bindinput="publicWechatName" placeholder="手机和微信号可只填一项"></input>
+        <input type="text" bindinput="publicWechatName" placeholder="手机和微信号可只填一项"></input>
     </view>
 
 </view>

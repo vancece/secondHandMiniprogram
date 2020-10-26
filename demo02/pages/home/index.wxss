@@ -1,6 +1,6 @@
 /* pages/home/index.wxss */
 page{
-	min-height: 1850rpx;
+	min-height: 1650rpx;
 }
 .tarbar{
 	height: 60px;

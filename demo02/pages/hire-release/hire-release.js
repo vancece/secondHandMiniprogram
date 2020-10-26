@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-26 12:47:21
+ * @LastEditTime: 2020-10-26 21:07:10
  */
 const getTimeStamp = require("../../moudles/time/getTimeStamp/getTimeStamp.js")
 
@@ -506,6 +506,10 @@ Page({
                     //2.进行图片敏感信息测试
                     // console.log('data:image/png;base64,' + res.data);
                     let base64Code = res.data;
+                     //222222222222222222222222222222222222222222222蛋疼
+                     if(base64Code.length > 188628) {
+                        return true;
+                    }
                     wx.serviceMarket.invokeService({
                         service: 'wxee446d7507c68b11',
                         api: 'imgSecCheck',
