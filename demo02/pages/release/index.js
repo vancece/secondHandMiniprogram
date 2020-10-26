@@ -517,6 +517,12 @@ Page({
                     //2.进行图片敏感信息测试
                     // console.log('data:image/png;base64,' + res.data);
                     let base64Code = res.data;
+                    console.log("长度");
+                    console.log(base64Code.length);
+                    //222222222222222222222222222222222222222222222蛋疼
+                    if(base64Code.length > 188628) {
+                        return true;
+                    }
                     wx.serviceMarket.invokeService({
                         service: 'wxee446d7507c68b11',
                         api: 'imgSecCheck',
@@ -543,6 +549,10 @@ Page({
                             resolve(true);
                         }
                     })
+                },
+                fail: res=>{
+                    console.log("fail!!!!!!!!!!!!!!!!!!!!!");
+                    console.log(res);
                 }
             });
         })
