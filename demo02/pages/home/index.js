@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-25 23:12:08
+ * @LastEditTime: 2020-10-26 12:48:50
  */
 // @Author: vancece
 // @Time: 2020/9/20 12:48
@@ -20,36 +20,42 @@ Page({
         menus: [
             {
                 id: 1,
-                value: '手机',
+                value: '电子设备',
                 count: 1,//第几次触底
                 bottom: false//是否搜索完毕
             },
             {
                 id: 2,
-                value: '衣服鞋包',
+                value: '二手书',
                 count: 1,
                 bottom: false//是否搜索完毕
             },
             {
                 id: 3,
-                value: '票券',
+                value: '衣服鞋包',
                 count: 1,
                 bottom: false//是否搜索完毕
             },
             {
                 id: 4,
-                value: '电器',
+                value: '化妆品',
                 count: 1,
                 bottom: false//是否搜索完毕
             },
             {
                 id: 5,
-                value: '外设',
+                value: '票券',
                 count: 1,
                 bottom: false//是否搜索完毕
             },
             {
                 id: 6,
+                value: '运动器材',
+                count: 1,
+                bottom: false//是否搜索完毕
+            },
+            {
+                id: 7,
                 value: '其他',
                 count: 1,
                 bottom: false//是否搜索完毕
@@ -100,6 +106,7 @@ Page({
         goods4: [],
         goods5: [],
         goods6: [],
+        goods7: [],
         //定义推荐好物点击了哪一个
         showData: {
             target: 1,
@@ -174,21 +181,24 @@ Page({
         let type = "";
             switch (this.data.showData.target) {
                 case 1:
-                    type = "手机";
+                    type = "电子设备";
                     break;
                 case 2:
-                    type = "衣服鞋包";
+                    type = "二手书";
                     break;
                 case 3:
-                    type = "票券";
+                    type = "衣服鞋包";
                     break;
                 case 4:
-                    type = "电器";
+                    type = "化妆品";
                     break;
                 case 5:
-                    type = "外设";
+                    type = "票券";
                     break;
                 case 6:
+                    type = "运动器材";
+                    break;
+                case 7:
                     type = "其他";
                     break;
             }
@@ -254,6 +264,13 @@ Page({
                             }
                                 ;
                                 break;
+                            case 7: {
+                                this.setData({
+                                    goods: that.data.goods7
+                                })
+                            }
+                                ;
+                                break;
                         }
                     }
                     else{
@@ -276,6 +293,7 @@ Page({
                             })
                                //             // 赋值渲染
                             let target = this.data.showData.target;
+
 
                             switch (target) {
                                 case 1: {
@@ -316,6 +334,13 @@ Page({
                                 case 6: {
                                     this.setData({
                                         goods: that.data.goods6
+                                    })
+                                }
+                                    ;
+                                    break;
+                                case 7: {
+                                    this.setData({
+                                        goods: that.data.goods7
                                     })
                                 }
                                     ;
@@ -366,7 +391,7 @@ Page({
             })
             console.log(this.data.showData);
 
-            //不是第一次点击，直接渲染
+
             switch (e.detail.target) {
                 case 1: {
                     this.setData({
@@ -406,6 +431,13 @@ Page({
                 case 6: {
                     this.setData({
                         goods: that.data.goods6
+                    })
+                }
+                    ;
+                    break;
+                case 7: {
+                    this.setData({
+                        goods: that.data.goods7
                     })
                 }
                     ;

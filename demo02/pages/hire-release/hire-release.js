@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-25 13:01:47
+ * @LastEditTime: 2020-10-26 12:47:21
  */
 const getTimeStamp = require("../../moudles/time/getTimeStamp/getTimeStamp.js")
 
@@ -16,7 +16,7 @@ Page({
         CustomBar: app.globalData.CustomBar,
         index: null,
         imgList: [],
-        picker: ['手机', '衣服鞋包', '票券', '电器', '外设', '其他'],
+        picker: ['电子设备', '二手书', '衣服鞋包', '化妆品', '票券', '运动器材', '其他'],
         myInfo: {},
 
         //商品对象

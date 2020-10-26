@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 12:43:55
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-23 15:16:37
+ * @LastEditTime: 2020-10-26 12:38:36
  */
 const getTimeStamp = require("../../moudles/time/getTimeStamp/getTimeStamp.js")
 const app = getApp();
@@ -451,6 +451,7 @@ this.pageScrollToBottom()
     if(!e.detail.message) {
         this.parentFocusInput();
     }
+    this.clearInput()
 },
 //父组件处理子组件要求改变遮罩状态
 parentChangeBg:function(e) {
