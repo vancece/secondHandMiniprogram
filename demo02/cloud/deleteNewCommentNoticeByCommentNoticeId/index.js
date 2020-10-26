@@ -21,8 +21,8 @@ exports.main = async (event, context) => {
         }).limit(1);
         let targetUserCommentNotice = await targetUserCursor.get();
         targetUserCommentNotice = targetUserCommentNotice.data[0].commentNotice;
-        console.log("从数据库获取的数组为");
-        console.log(targetUserCommentNotice);
+        // console.log("从数据库获取的数组为");
+        // console.log(targetUserCommentNotice);
 
         //2.进行指定数组索引的查找
         let targetIndex = -1;

@@ -120,7 +120,7 @@ Page({
             data: {}
         }).then((res) => {
             // console.log("初始化数据访问的结果是");
-            console.log(res.result.newCommentNoticeData);
+            // console.log(res.result.newCommentNoticeData);
 
             //进行数组的倒置
             let reserveArray = [];
@@ -141,8 +141,8 @@ Page({
 
     //跳转到
     navigateTo(e) {
-        console.log("准备进行跳转");
-        console.log(e.currentTarget.dataset.src);
+        // console.log("准备进行跳转");
+        // console.log(e.currentTarget.dataset.src);
         wx.navigateTo({
             url: e.currentTarget.dataset.src
         });
@@ -157,7 +157,7 @@ Page({
 
         let that = this;
         // console.log("删除");
-        console.log(e.currentTarget.dataset.id);
+        // console.log(e.currentTarget.dataset.id);
         wx.cloud.callFunction({
             name: 'deleteNewCommentNoticeByCommentNoticeId',
             data: {
@@ -169,11 +169,11 @@ Page({
             //进行本地数据的更新
             let newCommentNoticeArray = [];
             for (let i = 0; i < that.data.newCommentNoticeData.length; i++) {
-                console.log("iiiiii")
-                console.log(i);
-                console.log(parseInt(e.currentTarget.dataset.targetIndex));
+                // console.log("iiiiii")
+                // console.log(i);
+                // console.log(parseInt(e.currentTarget.dataset.targetIndex));
                 if(i !== parseInt(e.currentTarget.dataset.targetIndex)) {
-                    console.log(true);
+                    // console.log(true);
                     newCommentNoticeArray.push(that.data.newCommentNoticeData[i]);
                 }
             }

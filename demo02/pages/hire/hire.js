@@ -23,7 +23,7 @@ Page({
           .get({
             success: function(res) {
               // res.data 是包含以上定义的两条记录的数组
-              console.log("+++++++++++++++++++++++++++",res)
+              // console.log("+++++++++++++++++++++++++++",res)
               that.setData({
                   goods:res.data
               })
@@ -54,7 +54,7 @@ Page({
                   tmp.push(res.data[i])
               }
 
-              console.log(res)
+              // console.log(res)
               that.setData({
                   goods:tmp
               })
@@ -78,8 +78,8 @@ Page({
 
      //跳转到detail页面
      navigatorToDetail(e) {
-      console.log("进行跳转");
-      console.log(e.currentTarget.dataset.targetGoodsId);
+      // console.log("进行跳转");
+      // console.log(e.currentTarget.dataset.targetGoodsId);
       wx.navigateTo({
           url: '/pages/hire-detail/hire-detail?_id=' + e.currentTarget.dataset.targetGoodsId
       });

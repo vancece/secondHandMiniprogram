@@ -42,7 +42,7 @@
 
 <view class="cu-list menu-avatar left">
     <view class="cu-item {{modalName=='move-box-'+ index?'move-cur':''}}" wx:for="{{chat}}"
-          wx:key bindtouchstart="ListTouchStart"
+          wx:key="hahaha1" bindtouchstart="ListTouchStart"
           bindtouchmove="ListTouchMove"
           bindtouchend="ListTouchEnd"
           data-target="move-box-{{index}}"

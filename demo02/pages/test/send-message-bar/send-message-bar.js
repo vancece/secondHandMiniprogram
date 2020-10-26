@@ -8,7 +8,7 @@ Page({
 
     //父组件处理子组件按钮点击函数
     parentButtonTap: function (e) {
-        console.log("父：组件收到按下按钮信息" + e.detail.message);
+        // console.log("父：组件收到按下按钮信息" + e.detail.message);
         //如果消息为空，设置聚焦
         if(!e.detail.message) {
             this.parentFocusInput();
@@ -16,14 +16,14 @@ Page({
     },
     //父组件处理子组件要求改变遮罩状态
     parentChangeBg:function(e) {
-        console.log("父：收到改变遮罩信息", e.detail.value);
+        // console.log("父：收到改变遮罩信息", e.detail.value);
         this.setData({
             cfBg: e.detail.value
         })
         if(this.data.cfBg) {
-            console.log("父：遮罩开启")
+            // console.log("父：遮罩开启")
         } else {
-            console.log("父: 遮罩关闭");
+            // console.log("父: 遮罩关闭");
         }
     },
     //父组件调用id为send-message-bar的清除input方法

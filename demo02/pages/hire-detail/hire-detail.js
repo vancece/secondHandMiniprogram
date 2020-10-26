@@ -28,7 +28,7 @@ Page({
 async onLoad(option)  {
    
     let that = this
-   console.log(option._id);
+   // console.log(option._id);
    //查询该物品信息
    const db = wx.cloud.database()
    await db.collection('hire-goods').where({
@@ -41,7 +41,7 @@ async onLoad(option)  {
              goodsData:res.data[0],
              swiperList:res.data[0].picturesUrl
          })
-         console.log(that.data.goodsData);
+         // console.log(that.data.goodsData);
                 //如果找不到指定的商品的话，显示404页面
                 if (that.data.goodsData === null) {
                 wx.redirectTo({
@@ -65,7 +65,7 @@ async onLoad(option)  {
                  that.setData({
                     ownerUserData:res.data[0]
                  })
-                 console.log(that.data.ownerUserData);
+                 // console.log(that.data.ownerUserData);
              }
          })
        }
@@ -94,7 +94,7 @@ subscribe(){
     wx.requestSubscribeMessage({
         tmplIds: ['kCAVFpTBTw6B2r2dm8Hx6JEDr1jGOD5meJqOIhLR8ew'],
         success (res) { 
-            console.log(res);
+            // console.log(res);
         }
         })
 },
@@ -110,7 +110,7 @@ subscribeSend(){
             goodsTitle:"填入商品标题",
             remark:"填入备注信息"//暂时用别人的模板，等自己模板审核
         }
-        }).then(console.log)
+        }).then(()=>{})
 
 },
 
@@ -150,7 +150,7 @@ subscribeSend(){
 
     createOrder() {
         let goodsData = JSON.stringify(this.data.goodsData);
-        console.log(goodsData);
+        // console.log(goodsData);
         wx.navigateTo({
             url: '/pages/hire-order/hire-order?goodsData=' + goodsData
         });
@@ -171,9 +171,14 @@ subscribeSend(){
             tmplIds: [tmplIds],
             success(res) {
                 if (res[tmplIds] === 'accept') {
-                    console.log("用户同意了订阅");
+                    // console.log("用户同意了订阅");
+                    wx.showToast({
+                        title: '成功',
+                        icon: 'success',
+                        duration: 2000
+                    });
                 } else {
-                    console.log("用户拒绝了订阅");
+                    // console.log("用户拒绝了订阅");
                 }
             }
         });

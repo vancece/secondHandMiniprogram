@@ -33,7 +33,7 @@
 
 <modal-loading id="modal-loading"></modal-loading>
 
-<view class="cu-card dynamic card"  wx:for="{{footPrintsGoods}}" data-target-goods-id="{{item._id}}" bindtap="navigatorToDetail">
+<view class="cu-card dynamic card"  wx:for="{{footPrintsGoods}}" wx:key="iuol" data-target-goods-id="{{item._id}}" bindtap="navigatorToDetail">
   <view class="cu-item shadow">
     <view class="cu-list menu-avatar">
       <view class="cu-item">

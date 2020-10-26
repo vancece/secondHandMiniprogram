@@ -39,7 +39,7 @@ Page({
         footPrintsID:res.result.data[0].footPrints,
         times:Math.ceil(res.result.data[0].footPrints.length/10)
       })
-      console.log(this.data.footPrintsID);
+      // console.log(this.data.footPrintsID);
       //获取具体商品
       wx.cloud.callFunction({
         name: 'getFootPrintsGoods',
@@ -47,7 +47,7 @@ Page({
           goodsId:that.data.footPrintsID.slice(0,10)
         }
       }).then((res)=>{
-         console.log(res);
+         // console.log(res);
         //let res1=res.result.data.reverse();
 
         let tmp=[];
@@ -63,7 +63,7 @@ Page({
            footPrintsGoods:tmp
           //footPrintsGoods:res1
         })
-        console.log(that.data.footPrintsGoods);
+        // console.log(that.data.footPrintsGoods);
         this.hideLoadingModal();
       })
     })

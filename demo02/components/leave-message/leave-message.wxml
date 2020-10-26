@@ -10,7 +10,7 @@
 
 <view class="message-box">
     <!-- 留言块-->
-    <view class="cu-card dynamic no-card" wx:for="{{commentData}}" wx:key="{{one}}" wx:for-index="oneIndex">
+    <view class="cu-card dynamic no-card" wx:for="{{commentData}}" wx:key="one" wx:for-index="oneIndex">
         <!--留言根-->
         <view class="cu-item shadow">
             <!--包含用户信息，头像，日期盒子-->

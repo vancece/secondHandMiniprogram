@@ -11,9 +11,9 @@
   <!-- 引入字符串截取脚本 -->
   <wxs src="../../wxs/sub.wxs" module="tools" />
 
-<view wx:for="{{chat}}" id="scrollpage"><!--外层循环-->
+<view wx:for="{{chat}}" id="scrollpage" wx:key="dfds"><!--外层循环-->
   <view wx:if="{{item.openid==goodsOwner}}">
-    <view wx:for="{{item.chat}}" wx:for-item="item1"><!--内层循环-->
+    <view wx:for="{{item.chat}}" wx:for-item="item1" wx:key="gasz"><!--内层循环-->
       <view class="cu-chat">
       <view class="chat">
         <view class="cu-item self" wx:if="{{item1.sender==userData.openid}}">

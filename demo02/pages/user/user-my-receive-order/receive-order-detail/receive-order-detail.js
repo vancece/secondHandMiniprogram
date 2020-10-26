@@ -27,8 +27,8 @@ Page({
     onLoad: async function (options) {
         const get = require("../../../../moudles/database/order/get.js");
         let result = await get.getOrderById(options.orderId);
-        console.log("result");
-        console.log(result);
+        // console.log("result");
+        // console.log(result);
 
         if (result.status !== 'ok') {
             wx.showToast({
@@ -174,7 +174,7 @@ Page({
         //2.设置商品状态为已售出
         const goods = require("../../../../moudles/database/goods/changeStatus.js")
         let result = await goods.changeStatusByGoodsId(e.currentTarget.dataset.goodsId, 2);
-        console.log(result);
+        // console.log(result);
     },
 
     //模态框

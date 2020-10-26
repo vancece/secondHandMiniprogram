@@ -22,16 +22,16 @@ Page({
        //点击了同意  导航到下一页面
     }else{
        //点击了拒绝  不导航到下一页面
-       console.log("您拒绝了授权");
+       // console.log("您拒绝了授权");
     }
  },
  async btn(){
     var tmp=await this.selectComponent("#check").test();
     if(tmp==true){
        //验证通过  导航到下一页面
-       console.log("验证通过");
+       // console.log("验证通过");
     }else{
-      console.log("验证不通过");
+      // console.log("验证不通过");
    }
  }
 

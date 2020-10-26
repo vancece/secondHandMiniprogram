@@ -159,7 +159,7 @@ Page({
      */
     onShow: function () {
         // console.log("+++++++++++++++++++++++++触发home onshow");
-        console.log(app.globalData.chatting);
+        // console.log(app.globalData.chatting);
         for(let i=0;i<app.globalData.chatting.length;i++)
         {
             if(app.globalData.chatting[i].isRead==false)
@@ -279,7 +279,7 @@ Page({
                             this.setData({
                                 [count]:that.data.menus[(that.data.showData.target - 1)].count + 1,
                             })
-                            console.log("++++",this.data.menus);
+                            // console.log("++++",this.data.menus);
 
 
                             let tmp = "goods" + this.data.showData.target
@@ -358,8 +358,8 @@ Page({
     },
 
     tap(e){
-        console.log(e);
-        console.log(this.data.menus);
+        // console.log(e);
+        // console.log(this.data.menus);
         let that = this
         //获取当前的次数
         let currentCount;
@@ -390,7 +390,7 @@ Page({
                 ["showData.count"]:that.data.menus[e.detail.target-1].count,
                 ["showData.search"]:!that.data.menus[e.detail.target-1].bottom
             })
-            console.log(this.data.showData);
+            // console.log(this.data.showData);
 
 
             switch (e.detail.target) {
@@ -797,8 +797,8 @@ Page({
     // },
     //跳转到detail页面
     navigatorToDetail(e) {
-        console.log("进行跳转");
-        console.log(e.currentTarget.dataset.targetGoodsId);
+        // console.log("进行跳转");
+        // console.log(e.currentTarget.dataset.targetGoodsId);
         wx.navigateTo({
             url: '/pages/detail/detail?_id=' + e.currentTarget.dataset.targetGoodsId
         });
@@ -810,8 +810,8 @@ Page({
         const db = wx.cloud.database();
         try {
             let result = await db.collection('goods').orderBy('view', 'desc').limit(LIMIT).get();
-            console.log("从数据库获取到的结果是");
-            console.log(result);
+            // console.log("从数据库获取到的结果是");
+            // console.log(result);
             this.data.recommendGoodsData = result.data;
             this.setData({
                 recommendGoodsData: this.data.recommendGoodsData
@@ -824,8 +824,8 @@ Page({
 
     //更新子组件数据
     updateRecommendData(data) {
-        console.log("父组件，调用子组件进行更新，传入的参数是");
-        console.log(data);
+        // console.log("父组件，调用子组件进行更新，传入的参数是");
+        // console.log(data);
         this.selectComponent("#card-swiper").updateRecommendData(data);
     }
 

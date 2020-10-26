@@ -17,7 +17,7 @@ exports.main = async (event, context) => {
         let target = await db.collection('goods').doc(event.gid);
         let targetResult = await target.get();
         targetResult = targetResult.data;
-        console.log("从数据库获取的数据是");
+        // console.log("从数据库获取的数据是");
         console.log(targetResult);
         if (targetResult.ownerWxid !== wxContext.OPENID) {
             console.warn("用户试图删除不属于他的数据");

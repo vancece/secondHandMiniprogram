@@ -25,7 +25,7 @@
         <!--加载框-->
 <modal-loading id="modal-loading"></modal-loading>
         <!--内容主体-->
-<view class="order-list" wx:for="{{orderData}}" >
+<view class="order-list" wx:for="{{orderData}}" wx:key="fzcxv">
     <view data-order-id="{{item._id}}" bindtap="jumpToOrderDetail">
         <text class="order-list-create-time">创建时间：{{item.createTime}}</text>
         <text class="line-grey"></text>

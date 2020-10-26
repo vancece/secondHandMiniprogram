@@ -119,7 +119,7 @@ Component({
         },
         //点击emoji背景遮罩隐藏emoji盒子
         hideEmoji: function () {
-            console.log("子：因遮罩被触碰，隐藏表情");
+            // console.log("子：因遮罩被触碰，隐藏表情");
             this.setData({
                 isShow: false,
             })
@@ -193,7 +193,7 @@ Component({
         },
         // 调用此函数可以设置聚焦在input上
         setFocus: function () {
-            console.log("子：设置聚焦");
+            // console.log("子：设置聚焦");
             this.setData({
                 focus: true
             });
@@ -223,7 +223,7 @@ Component({
         },
         //清除inputData的内容
         childClearInputData() {
-            console.log("子组件，清除input里面的内容")
+            // console.log("子组件，清除input里面的内容")
             this.data.inputData = "";
             this.setData({
                 inputData: this.data.inputData

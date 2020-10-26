@@ -6,7 +6,7 @@ Page({
     },
     show() {
         for (var i = 0;i <100;i++) {
-            console.log(randomName.wxuuid());
+            // console.log(randomName.wxuuid());
         }
     }
 });

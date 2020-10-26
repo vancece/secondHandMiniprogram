@@ -163,7 +163,7 @@ Page({
                 userData: this.data.myInfo
             },
             success: function (res) {
-                console.log(res) // 3
+                // console.log(res) // 3
             },
             fail: console.error
         })

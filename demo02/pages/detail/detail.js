@@ -50,7 +50,7 @@ Page({
                 goodsId: option,
             },
             // 成功回调
-            complete: console.log
+            complete: ()=>{}
         })
 
 
@@ -101,7 +101,7 @@ Page({
 
         //在这里检查留言的信息是否合法
         const evilTextCheck = require("../../moudles/evilTextCheck/evilTextCheck.js");
-        console.log("await");
+        // console.log("await");
         let result = await evilTextCheck.evilTextCheck(e.detail.message);
         //如果含有敏感词汇的话
         if (!result.result) {
@@ -345,7 +345,7 @@ Page({
                     gid: this.data.goodsData._id
                 }
             }).then((res) => {
-                console.log(res);
+                // console.log(res);
             });
         }
 
@@ -426,7 +426,7 @@ Page({
             }
         }).then((res) => {
             //商品数据查询完毕
-            console.log("getProcessedGoodsDataByDefaultGoodsId获取到数据", res)
+            // console.log("getProcessedGoodsDataByDefaultGoodsId获取到数据", res)
             that.data.goodsData = res.result;
 
             //如果找不到指定的商品的话，显示404页面
@@ -461,27 +461,27 @@ Page({
             //查看当前用户是否是售主
             if (that.data.userData === that.data.goodsData.ownerWxid) {
                 //如果是的话
-                console.log("当前用户是售主");
+                // console.log("当前用户是售主");
                 that.data.ownerUserData = that.data.userData;
                 that.setData({
                     ownerUserData: that.data.userData
                 });
             } else {
                 //如果不是的话，通过云函数进行数据
-                console.log("如果不是的话，通过云函数进行数据");
+                // console.log("如果不是的话，通过云函数进行数据");
                 let targetData = [];
-                console.log(that.data.goodsData.ownerWxid);
+                // console.log(that.data.goodsData.ownerWxid);
                 targetData.push(that.data.goodsData.ownerWxid);
-                console.log("要发送的数组是");
-                console.log(targetData);
+                // console.log("要发送的数组是");
+                // console.log(targetData);
                 wx.cloud.callFunction({
                     name: 'getUserDataByArray',
                     data: {
                         arrayData: targetData
                     }
                 }).then((res) => {
-                    console.log("resssssss");
-                    console.log(res);
+                    // console.log("resssssss");
+                    // console.log(res);
                     //如果找不到数据，说明用户不存在数据库中
                     if(res.result.targetUserData.data.length === 0) {
                         this.data.processedLastLoginTime = '未知'
@@ -630,7 +630,7 @@ Page({
     },
     //禁用发送按钮
     disableButton() {
-        console.log("disable");
+        // console.log("disable");
         this.selectComponent('#send-message-bar').childDisableButton();
     },
     //启用发送按钮
@@ -694,7 +694,7 @@ Page({
 
     //聊天按钮被点下时
     parentChatButtonTap() {
-        console.log("父，按钮被点下");
+        // console.log("父，按钮被点下");
     },
 
     //隐藏开启聊天按钮函数
@@ -746,9 +746,13 @@ Page({
             tmplIds: [tmplIds],
             success(res) {
                 if (res[tmplIds] === 'accept') {
-                    console.log("用户同意了订阅");
+                    wx.showToast({
+                        title: '成功',
+                        icon: 'success',
+                        duration: 2000
+                    });
                 } else {
-                    console.log("用户拒绝了订阅");
+                    // console.log("用户拒绝了订阅");
                 }
             }
         });

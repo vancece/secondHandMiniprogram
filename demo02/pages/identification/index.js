@@ -153,8 +153,8 @@ Page({
 
   //上传
  async upload(){
-    console.log(this.data.student);
-    console.log(this.data.imgList);
+    // console.log(this.data.student);
+    // console.log(this.data.imgList);
 
     let that=this
 
@@ -273,7 +273,7 @@ Page({
      
       },
       fail: function (res) {
-        console.log(res);
+        // console.log(res);
        // this.hideLoadingModal();
        that.changeButtonActive(true);
         wx.showToast({

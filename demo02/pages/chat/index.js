@@ -90,11 +90,11 @@ Page({
    let hh = nd.getHours() + ':';
    let mm = nd.getMinutes() + ':';
    let ss = nd.getSeconds();
-   console.log(YY + MM + dd + hh + mm + ss);
+   // console.log(YY + MM + dd + hh + mm + ss);
    this.setData({
     today:YY + MM + dd
 })
-    console.log(this.data.today);
+    // console.log(this.data.today);
   },
 
   onShow(){

@@ -56,12 +56,12 @@ Page({
     },
     //解决滑动穿透问题
     emojiScroll: function (e) {
-        console.log(e)
+        // console.log(e)
     },
     //文本域失去焦点时 事件处理
     textAreaBlur: function (e) {
         //获取此时文本域值
-        console.log(e.detail.value)
+        // console.log(e.detail.value)
         this.setData({
             content: e.detail.value
         })

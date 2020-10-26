@@ -11,7 +11,7 @@
 <!--图片展示块-->
 <view class="display-box">
     <swiper class="screen-swiper square-dot" indicator-dots="true" circular="true" interval="5000" duration="500">
-        <swiper-item wx:for="{{swiperList}}" wx:key>
+        <swiper-item wx:for="{{swiperList}}" wx:key="oouj">
             <image src="{{item}}" mode="aspectFill" bindtap="previewImage" data-src="{{item}}"></image>
         </swiper-item>
     </swiper>
