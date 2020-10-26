@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 12:43:55
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-26 12:38:36
+ * @LastEditTime: 2020-10-26 21:19:09
  */
 const getTimeStamp = require("../../moudles/time/getTimeStamp/getTimeStamp.js")
 const app = getApp();
@@ -364,7 +364,14 @@ onShow(){
         let MM = nd.getMonth() + 1 + '月';
         let dd = nd.getDate() + '日';
         let hh = nd.getHours() + ':';
-        let mm = nd.getMinutes() + ':';
+        if(nd.getMinutes() < 10)
+        {
+            var mm = Array(2).join(0) + nd.getMinutes().slice(-2)
+            mm = mm + ':'
+        }
+        else{
+            var mm = nd.getMinutes() + ':';
+        }
         let ss = nd.getSeconds();
         console.log(YY + MM + dd + hh + mm + ss);
         var tmp_time = YY + MM + dd + " "+ hh + mm + ss;
