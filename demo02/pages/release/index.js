@@ -522,6 +522,7 @@ Page({
                     //222222222222222222222222222222222222222222222蛋疼
                     if(base64Code.length > 188628) {
                         resolve(true);
+                        return ;
                     }
                     wx.serviceMarket.invokeService({
                         service: 'wxee446d7507c68b11',
