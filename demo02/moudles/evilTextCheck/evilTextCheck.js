@@ -18,19 +18,28 @@ const evilTextCheck = function (content) {
                     result: true,
                     evilWord: ''
                 });
+                return ;
             }
             for (let i = 0; i < result.EvilTokens.length; ++i) {
                 EvilToken = result.EvilTokens[i];
-                console.log(EvilToken);
-                if (EvilToken.EvilType in [1, 2, 3, 4, 6, 7, 8]) {
-                    // console.log("罪恶至极");
-                    console.log(EvilToken.EvilKeywords[0]);
-                    resolve({
-                        result: false,
-                        evilWord: EvilToken.EvilKeywords[0]
-                    });
+                // console.log(EvilToken);
+                let evilArray = [1, 2, 3, 4, 6, 8];
+                for (let j = 0;j < evilArray.length;++j) {
+                    if (Number(EvilToken.EvilType) === evilArray[j] ) {
+                        // console.log("罪恶至极");
+                        // console.log(EvilToken.EvilKeywords[i]);
+                        resolve({
+                            result: false,
+                            evilWord: EvilToken.EvilKeywords[i]
+                        });
+                        return ;
+                    }
                 }
             }
+            resolve({
+                result: true,
+                evilWord: ''
+            });
         });
     })
 }

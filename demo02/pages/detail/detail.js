@@ -101,6 +101,7 @@ Page({
 
         //在这里检查留言的信息是否合法
         const evilTextCheck = require("../../moudles/evilTextCheck/evilTextCheck.js");
+        console.log("await");
         let result = await evilTextCheck.evilTextCheck(e.detail.message);
         //如果含有敏感词汇的话
         if (!result.result) {
