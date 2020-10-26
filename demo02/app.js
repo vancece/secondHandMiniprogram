@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-23 11:28:44
+ * @LastEditTime: 2020-10-26 13:37:53
  */
 //app.js
 App({
@@ -291,14 +291,14 @@ App({
         wx.setStorageSync('chatting', this.globalData.chatting)
         console.log("触发apponhide");
         //全部改为已接收
-        // wx.cloud.callFunction({
-        //     // 要调用的云函数名称
-        //     name: 'loadMessage',
-        //     // 传递给云函数的event参数
-        //     data: {
-        //       status: 1,
-        //     }
-        //   })
+        wx.cloud.callFunction({
+            // 要调用的云函数名称
+            name: 'loadMessage',
+            // 传递给云函数的event参数
+            data: {
+              status: 1,
+            }
+          })
     },
 
     loadChat(){

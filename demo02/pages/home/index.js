@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-26 12:48:50
+ * @LastEditTime: 2020-10-26 13:58:46
  */
 // @Author: vancece
 // @Time: 2020/9/20 12:48
@@ -378,6 +378,7 @@ Page({
                 ["showData.count"]:1,
                 ["showData.search"]:true
             })
+            
             this.search()
         }
         else{
