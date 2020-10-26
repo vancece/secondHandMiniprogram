@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 12:43:55
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-26 21:19:09
+ * @LastEditTime: 2020-10-26 21:35:33
  */
 const getTimeStamp = require("../../moudles/time/getTimeStamp/getTimeStamp.js")
 const app = getApp();
@@ -28,7 +28,8 @@ Page({
     chat:[],
     close:null,
     userData:{},
-    today:null
+    today:null,
+    title:null
   },
   // InputFocus(e) {
   //   this.setData({
@@ -61,7 +62,7 @@ Page({
          chat:JSON.parse(JSON.stringify(app.globalData.chatting))
        })
 
-       this.pageScrollToBottom()
+    this.pageScrollToBottom()
 
 
     //获取今天的时间
@@ -101,6 +102,24 @@ Page({
    this.setData({
     today:YY + MM + dd
 })
+
+const db = wx.cloud.database()
+    db.collection('user').where({
+        openid:this.data.goodsOwner
+    }).get({
+        success:res=>{
+            console.log(res.data[0].username);
+            wx.setNavigationBarTitle({
+                title: res.data[0].username
+            });
+        }
+    })
+
+
+
+
+
+
 },
 
 onShow(){
