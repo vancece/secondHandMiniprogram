@@ -11,8 +11,10 @@ App({
     onLaunch: function () {
         //----------------------！！！！！！！！！！！！！！！！清除本地存储！！！！！！！！！！！！！！
         try {
-            wx.clearStorageSync();
-            wx.clearStorage();
+            wx.removeStorage({
+                key: 'userData',
+                success () {}
+            })
         } catch(e) {
             console.error(e)
         }
