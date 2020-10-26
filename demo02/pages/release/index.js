@@ -378,7 +378,7 @@ Page({
             //压缩图片
             tmp = await wx.compressImage({
                 src: this.data.imgList[i], // 图片路径
-                quality: 20 // 压缩质量
+                quality: 50 // 压缩质量
             })
             //随机路径
             var tmpUrl = randomName.wxuuid() + ".png";
@@ -521,7 +521,8 @@ Page({
                     console.log(base64Code.length);
                     //222222222222222222222222222222222222222222222蛋疼
                     if(base64Code.length > 188628) {
-                        return true;
+                        resolve(true);
+                        return ;
                     }
                     wx.serviceMarket.invokeService({
                         service: 'wxee446d7507c68b11',
