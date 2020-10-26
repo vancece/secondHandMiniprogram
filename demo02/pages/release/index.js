@@ -104,7 +104,7 @@ Page({
     DelImg(e) {
         wx.showModal({
             title: '确认',
-            content: '确定这张图片吗',
+            content: '确定这删除张图片吗',
             cancelText: '取消',
             confirmText: '确定',
             success: res => {
