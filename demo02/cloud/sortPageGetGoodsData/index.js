@@ -14,7 +14,7 @@ exports.main = async (event, context) => {
 
     try {
         const $ = db.command.aggregate
-        console.log("开始")
+        // console.log("开始")
         let result = await db.collection('goods').aggregate()
             .match({status: 1})
             .sort({
@@ -31,7 +31,7 @@ exports.main = async (event, context) => {
             })
             .limit(100)
             .end()
-        console.log(result.list)
+        // console.log(result.list)
         return result.list;
     } catch (err) {
         console.error(err);

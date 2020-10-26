@@ -158,7 +158,7 @@ Page({
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
-        console.log("+++++++++++++++++++++++++触发home onshow");
+        // console.log("+++++++++++++++++++++++++触发home onshow");
         console.log(app.globalData.chatting);
         for(let i=0;i<app.globalData.chatting.length;i++)
         {

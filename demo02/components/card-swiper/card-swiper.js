@@ -34,7 +34,7 @@ Page({
 
     },
     onLoad() {
-        console.log("子组件onLoad")
+        // console.log("子组件onLoad")
         this.towerSwiper('swiperList');
         this.getRecommend().then(r => {
         });
@@ -53,7 +53,7 @@ Page({
         const db = wx.cloud.database();
         try {
             let result = await db.collection('goods').orderBy('view', 'desc').limit(LIMIT).get();
-            console.log("从数据库获取到的结果是");
+            // console.log("从数据库获取到的结果是");
             console.log(result);
             this.data.recommendGoodsData = result.data;
             this.setData({
@@ -64,16 +64,16 @@ Page({
         }
     },
     updateRecommendData(data) {
-        console.log("子组件收到传入的数据是");
-        console.log(data)
+        // console.log("子组件收到传入的数据是");
+        // console.log(data)
         this.data.recommendGoodsData = data;
         this.setData({
             recommendGoodsData: this.data.recommendGoodsData
         });
     },
     navigateTo(e) {
-        console.log("准备进行跳转");
-        console.log(e.currentTarget.dataset.gid);
+        // console.log("准备进行跳转");
+        // console.log(e.currentTarget.dataset.gid);
         wx.navigateTo({
             url: '/pages/detail/detail?_id=' + e.currentTarget.dataset.gid
         });

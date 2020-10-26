@@ -18,8 +18,8 @@ exports.main = async (event, context) => {
     const wxContext = cloud.getWXContext()
     const db = cloud.database();
     try {
-        console.log("收到传入参数");
-        console.log(event);
+        // console.log("收到传入参数");
+        // console.log(event);
 
         //1.包装数据
         let newNoticeObject = {
@@ -36,7 +36,7 @@ exports.main = async (event, context) => {
             name: 'generateId',
             data: {}
         }).then((res)=>{
-            console.log(res.result);
+            // console.log(res.result);
             newNoticeObject.id = res.result;
             //  2.包装其他数据
             newNoticeObject.jumpToScr = event.jumpToScr;
@@ -45,8 +45,8 @@ exports.main = async (event, context) => {
             newNoticeObject.time = event.time;
             newNoticeObject.fromOpenid = event.fromOpenid;
         });
-        console.log("包装后的数据是");
-        console.log(newNoticeObject);
+        // console.log("包装后的数据是");
+        // console.log(newNoticeObject);
 
         //2.获取留言目标用户的数据
         let targetUserCursor = await db.collection('user').where({
@@ -55,8 +55,8 @@ exports.main = async (event, context) => {
 
         let targetUserData = await targetUserCursor.get();
         targetUserData = targetUserData.data[0];
-        console.log("从数据库获取到该留言目标的数据是");
-        console.log(targetUserData);
+        // console.log("从数据库获取到该留言目标的数据是");
+        // console.log(targetUserData);
 
         //对该用户commentNotice进行加工
         let targetCommentNoticeData = targetUserData.commentNotice;//array类型

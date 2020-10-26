@@ -238,7 +238,7 @@ Page({
       this.setData({
       chat:JSON.parse(JSON.stringify(app.globalData.chatting))
     })
-    console.log("updatedata");
+    // console.log("updatedata");
   },
 
   // ListTouch触摸开始
@@ -272,23 +272,23 @@ Page({
   },
 
   show(){
-    console.log(this.data.chat);
+    // console.log(this.data.chat);
 },
 
 show1(){
-  console.log(app.globalData.chatting);
+  // console.log(app.globalData.chatting);
   //console.log(app.globalData.userData);
   this.updateData()
   //console.log(app.globalData.indexChat);
 },
 
 test(){
-  console.log(this.data.chat);
+  // console.log(this.data.chat);
 },
 
 navigateTo(e){
 
-  console.log(e);
+  // console.log(e);
   let that = this
   for(let i=0;i<app.globalData.chatting.length;i++)
   {
@@ -326,7 +326,7 @@ navigateTo(e){
     ownerWxid:e.currentTarget.dataset.set
   }
   let goodsData=JSON.stringify(tmp);
-  console.log(goodsData);
+  // console.log(goodsData);
   wx.navigateTo({
     url: '../../pages/chatting/index?goodsData='+goodsData
 });
@@ -335,7 +335,7 @@ navigateTo(e){
 //置顶
 toTop(e)
 {
-  console.log(e);
+  // console.log(e);
   for(let i=0;i<app.globalData.chatting.length;i++)
   {
     if(e.target.dataset.openid==app.globalData.chatting[i].openid)
@@ -352,7 +352,7 @@ toTop(e)
 
 //删除该聊天
 delete(e){
-  console.log("delete");
+  // console.log("delete");
   for(let i=0;i<app.globalData.chatting.length;i++)
   {
     if(e.target.dataset.set==app.globalData.chatting[i].openid)

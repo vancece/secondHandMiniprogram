@@ -38,7 +38,7 @@ exports.main = async (event, context) => {
     openid:event.message.receiver
   }).get(
   )
-  console.log(tmp);
+  // console.log(tmp);
 
 
    await db.collection('chat').add({
@@ -56,7 +56,7 @@ exports.main = async (event, context) => {
         receiverDel:event.message.receiverDel,
     }
 })
-console.log("chat");
+// console.log("chat");
 
   // const wxContext = cloud.getWXContext()
   // return {

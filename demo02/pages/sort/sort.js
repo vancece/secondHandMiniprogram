@@ -23,19 +23,19 @@ Page({
             list[i].name = String.fromCharCode(65 + i);
             list[i].id = i;
         }
-        console.log("进行函数的调用");
+        // console.log("进行函数的调用");
         wx.cloud.callFunction({
             name: "sortPageGetGoodsData",
             data: {}
         }).then((res) => {
-            console.log("结果是");
-            console.log(res.result);
-            console.log("进行函数的翻转");
+            // console.log("结果是");
+            // console.log(res.result);
+            // console.log("进行函数的翻转");
             let newArrayData = [];
             for (let i = 0; i < res.result.length; i++) {
                 newArrayData.push(res.result[res.result.length - i - 1]);
             }
-            console.log(newArrayData);
+            // console.log(newArrayData);
             that.data.sortData = newArrayData;
             that.setData({
                 sortData: that.data.sortData
@@ -102,8 +102,8 @@ Page({
         }
     },
     navigateTo(e) {
-        console.log("准备进行跳转");
-        console.log(e.currentTarget.dataset.gid);
+        // console.log("准备进行跳转");
+        // console.log(e.currentTarget.dataset.gid);
         wx.navigateTo({
             url: '/pages/detail/detail?_id=' + e.currentTarget.dataset.gid
         });

@@ -32,7 +32,7 @@ exports.main = async (event, context) => {
     }
 
     if (exit) {
-        console.log('用户在数据库中');
+        // console.log('用户在数据库中');
         return {
             errMessage: '用户已经在数据库中'
         }

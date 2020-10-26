@@ -91,7 +91,7 @@ Component({
 
       observers: {
          'showData': function (showData) {
-          console.log("Component下的observers监听触发", showData)
+          // console.log("Component下的observers监听触发", showData)
 
           if(showData.search==false) return;//不执行搜索
 

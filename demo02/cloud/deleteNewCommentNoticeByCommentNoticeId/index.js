@@ -13,7 +13,7 @@ exports.main = async (event, context) => {
     const db = cloud.database();
 
     try {
-        console.log("传入的参数是");
+        // console.log("传入的参数是");
         console.log(event);
         //1.获取用户的commentNotice
         let targetUserCursor = await db.collection('user').where({

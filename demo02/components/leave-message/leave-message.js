@@ -18,9 +18,9 @@ Component({
         },
         //2.改变commentData,改变留言信息
         childSetComment(newCommentData) {
-            console.log(this.data);
+            // console.log(this.data);
             this.data.commentData = newCommentData;
-            console.log(this.data.commentData);
+            // console.log(this.data.commentData);
             this.setData({
                 commentData: this.data.commentData
             })

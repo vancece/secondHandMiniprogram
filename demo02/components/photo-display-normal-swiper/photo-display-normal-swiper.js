@@ -14,8 +14,8 @@ Component({
     },
     methods: {
         previewImage: function (e) {
-            console.log("photo-display-normal-swiper组件，图片被点击");
-            console.log(e.currentTarget.dataset.src);
+            // console.log("photo-display-normal-swiper组件，图片被点击");
+            // console.log(e.currentTarget.dataset.src);
             //获取被点击的图片路径
             let src = e.currentTarget.dataset.src;
             wx.previewImage({

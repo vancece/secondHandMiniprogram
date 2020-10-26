@@ -289,7 +289,7 @@ App({
     },
     onHide(){
         wx.setStorageSync('chatting', this.globalData.chatting)
-        console.log("触发apponhide");
+        // console.log("触发apponhide");
         //全部改为已接收
         wx.cloud.callFunction({
             // 要调用的云函数名称
@@ -313,7 +313,7 @@ App({
           status: 2,
         }
       }).then(res => {
-        console.log("未读信息",res);
+        // console.log("未读信息",res);
         //放进对应的人员中
         for(let i=0;i<res.result.data.length;i++)
         {
@@ -333,7 +333,7 @@ App({
                 db.collection('user').where({
                  openid:res.result.data[i].sender
                }).get().then(res1 => {
-                 console.log(res1.data)
+                 // console.log(res1.data)
                  let tmp={
                    openid:res1.data[0].openid,
                    username:res1.data[0].username,

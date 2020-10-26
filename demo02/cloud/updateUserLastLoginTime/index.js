@@ -28,7 +28,7 @@ exports.main = async (event, context) => {
     const h =  date.getHours() + ':';
     const m =  date.getMinutes() + ':';
     const s =  date.getSeconds();
-    console.log("当前时间", (Y + M + D + " " + h + m + s));
+    // console.log("当前时间", (Y + M + D + " " + h + m + s));
     try {
         return  await db
             .collection('user')

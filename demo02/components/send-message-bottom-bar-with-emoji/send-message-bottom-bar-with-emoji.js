@@ -96,7 +96,7 @@ Component({
         },
         //点击表情显示隐藏表情盒子
         emojiShowHide: function () {
-            console.log("showandhide")
+            // console.log("showandhide")
             this.setData({
                 isShow: !this.data.isShow,
                 isLoad: false,
@@ -105,9 +105,9 @@ Component({
             // 改变遮罩
             this.triggerEvent('parentChangeBg', {value: this.data.isShow});
             if (this.data.isShow) {
-                console.log("子：遮罩开启")
+                // console.log("子：遮罩开启")
             } else {
-                console.log("子：遮罩关闭");
+                // console.log("子：遮罩关闭");
             }
         },
         //表情选择

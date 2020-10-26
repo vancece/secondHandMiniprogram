@@ -28,7 +28,7 @@ Page({
         this.setData({
             myInfo: JSON.parse(JSON.stringify(app.globalData.userData))
         })
-        console.log(this.data.myInfo);
+        // console.log(this.data.myInfo);
     },
 
 

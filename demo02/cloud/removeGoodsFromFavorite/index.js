@@ -19,8 +19,8 @@ exports.main = async (event, context) => {
             openid: wxContext.OPENID
         }).limit(1).get();
         favorData = favorData.data[0].favor;
-        console.log("favorData");
-        console.log(favorData);
+        // console.log("favorData");
+        // console.log(favorData);
 
         //2.创建一个变量用来记录要删除的商品是否在favor数组中，如果不在的话，就不用更新数据库了
         let isExit = false;
@@ -35,7 +35,7 @@ exports.main = async (event, context) => {
 
         //3.如果存在于数组中的话，从收藏数组中去除掉那个取消收藏的gid
         if (isExit) {
-            console.log("存在于数组中");
+            // console.log("存在于数组中");
             let newFavorData = [];
             let i = 0; //favorData
             let j = 0; //newFavorData
@@ -47,8 +47,8 @@ exports.main = async (event, context) => {
                 ++i;
             }
 
-            console.log("移除掉收藏后的数组是");
-            console.log(newFavorData);
+            // console.log("移除掉收藏后的数组是");
+            // console.log(newFavorData);
             //4.写入数据库中
             db.collection('user').where({
                 openid: wxContext.OPENID
