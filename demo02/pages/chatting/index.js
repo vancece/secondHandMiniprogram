@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 12:43:55
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-26 21:35:33
+ * @LastEditTime: 2020-10-27 15:11:31
  */
 const getTimeStamp = require("../../moudles/time/getTimeStamp/getTimeStamp.js")
 const app = getApp();
@@ -377,7 +377,7 @@ Page({
         let dd = nd.getDate() + '日';
         let hh = nd.getHours() + ':';
         if (nd.getMinutes() < 10) {
-            var mm = Array(2).join(0) + nd.getMinutes().slice(-2)
+            var mm = '0'+nd.getMinutes()
             mm = mm + ':'
         } else {
             var mm = nd.getMinutes() + ':';
