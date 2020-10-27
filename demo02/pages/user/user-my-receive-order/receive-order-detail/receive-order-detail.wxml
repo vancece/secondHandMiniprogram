@@ -82,7 +82,30 @@
             <text class="line-content-right" wx:if="{{orderData.type === 'hire-goods'}}">类型：租借商品</text>
         </view>
 
+        <!--        占位-->
+        <view class="line-content margin-bottom"></view>
+
         <view class="line-content">
+            <text class="line-content-left">收货人：</text>
+            <text class="line-content-right">{{orderData.ownerName}}</text>
+        </view>
+        <view class="line-content" wx:if="{{orderData.ownerWechatName !== null || orderData.ownerWechatName !== ''}}">
+            <text class="line-content-left">收货人微信号：</text>
+            <text class="line-content-right">{{orderData.ownerName}}</text>
+        </view>
+        <view class="line-content" wx:if="{{orderData.ownerWechatName !== null || orderData.ownerWechatName !== ''}}">
+            <text class="line-content-left">收货人手机号：</text>
+            <text class="line-content-right">{{orderData.ownerTelephone}}</text>
+        </view>
+        <view class="line-content">
+            <text class="line-content-left">期望收货时间：</text>
+            <text class="line-content-right">{{orderData.expectTimeStamp}}</text>
+        </view>
+        <view class="line-content">
+            <text class="line-content-left">期望收货地址：</text>
+            <text class="line-content-right">{{orderData.address}}</text>
+        </view>
+        <view class="line-content" wx:if="{{orderData.ownerLeaveMessage !== null || orderData.ownerLeaveMessage !== ''}}">
             <text class="line-content-left">留言：</text>
             <text class="line-content-right">{{orderData.ownerLeaveMessage}}</text>
         </view>

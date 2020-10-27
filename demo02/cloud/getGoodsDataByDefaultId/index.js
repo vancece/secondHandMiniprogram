@@ -16,7 +16,7 @@ const db = cloud.database();
 // 云函数入口函数
 exports.main = async (event, context) => {
     const wxContext = cloud.getWXContext()
-    console.log(event._id);
+    // console.log(event._id);
     return db.collection('goods')
         .doc(event._id).get();
 }

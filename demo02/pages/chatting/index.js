@@ -57,7 +57,7 @@ Page({
         })
         //app.globalData.indexChatting = this
         //     //先获取全局变量的值
-        console.log(app.globalData.chatting);
+        // console.log(app.globalData.chatting);
         this.setData({
             chat: JSON.parse(JSON.stringify(app.globalData.chatting))
         })
@@ -98,7 +98,7 @@ Page({
         let hh = nd.getHours() + ':';
         let mm = nd.getMinutes() + ':';
         let ss = nd.getSeconds();
-        console.log(YY + MM + dd + hh + mm + ss);
+        // console.log(YY + MM + dd + hh + mm + ss);
         this.setData({
             today: YY + MM + dd
         })
@@ -108,7 +108,7 @@ Page({
             openid: this.data.goodsOwner
         }).get({
             success: res => {
-                console.log(res.data[0].username);
+                // console.log(res.data[0].username);
                 wx.setNavigationBarTitle({
                     title: res.data[0].username
                 });
@@ -129,10 +129,10 @@ Page({
         for (let i = 0; i < app.globalData.chatting.length; i++) {
             if (app.globalData.chatting[i].openid == this.data.goodsOwner) {
                 app.globalData.chatting[i].isRead = true;
-                console.log("chatting设置为true");
+                // console.log("chatting设置为true");
             }
         }
-        console.log("赋给this chatting");
+        // console.log("赋给this chatting");
         app.globalData.indexChatting = this
     },
 
@@ -272,13 +272,13 @@ Page({
         //    app.globalData.chatting=JSON.parse(JSON.stringify(this.data.chat))
         //    console.log("触发onhide");
         //app.startChat();
-        console.log("触发chatting onhide");
+        // console.log("触发chatting onhide");
         app.globalData.indexChatting = ""
 
     },
 
     onHide() {
-        console.log("触发chatting onhide");
+        // console.log("触发chatting onhide");
         app.globalData.indexChatting = ""
     },
 
@@ -286,14 +286,14 @@ Page({
         this.setData({
             chat: JSON.parse(JSON.stringify(app.globalData.chatting))
         })
-        console.log("updatedata");
+        // console.log("updatedata");
         this.pageScrollToBottom()
 
         //如果收到的信息为自己，设置为已读
         for (let i = 0; i < app.globalData.chatting.length; i++) {
             if (app.globalData.chatting[i].openid == this.data.goodsOwner) {
                 app.globalData.chatting[i].isRead = true;
-                console.log("chatting设置为true");
+                // console.log("chatting设置为true");
             }
         }
 
@@ -318,7 +318,7 @@ Page({
             this.parentFocusInput();
             return
         }
-        console.log("父：组件收到按下按钮信息" + e.detail.message);
+        // console.log("父：组件收到按下按钮信息" + e.detail.message);
         //console.log(app.globalData.chatting);
         let that = this
 
@@ -383,7 +383,7 @@ Page({
             var mm = nd.getMinutes() + ':';
         }
         let ss = nd.getSeconds();
-        console.log(YY + MM + dd + hh + mm + ss);
+        // console.log(YY + MM + dd + hh + mm + ss);
         var tmp_time = YY + MM + dd + " " + hh + mm + ss;
 
         this.setData({
@@ -406,7 +406,7 @@ Page({
             db.collection('user').where({
                 openid: that.data.goodsOwner
             }).get().then(res => {
-                console.log(res.data)
+                // console.log(res.data)
                 let tmp = {
                     openid: that.data.goodsOwner,
                     username: res.data[0].username,
@@ -414,7 +414,7 @@ Page({
                     isRead: true,
                     chat: []
                 }
-                console.log("新增用户", tmp);
+                // console.log("新增用户", tmp);
                 app.globalData.chatting.push(tmp)
 
                 //把要发送的消息放进全局的聊天变量中
@@ -465,14 +465,14 @@ Page({
     },
 //父组件处理子组件要求改变遮罩状态
     parentChangeBg: function (e) {
-        console.log("父：收到改变遮罩信息", e.detail.value);
+        // console.log("父：收到改变遮罩信息", e.detail.value);
         this.setData({
             cfBg: e.detail.value
         })
         if (this.data.cfBg) {
-            console.log("父：遮罩开启")
+            // console.log("父：遮罩开启")
         } else {
-            console.log("父: 遮罩关闭");
+            // console.log("父: 遮罩关闭");
         }
     },
 //父组件调用id为send-message-bar的清除input方法
@@ -482,7 +482,7 @@ Page({
     },
 //当遮罩被触碰到时
     tapBg: function () {
-        console.log("父，遮罩被触碰");
+        // console.log("父，遮罩被触碰");
         this.setData({
             cfBg: false
         });
@@ -506,7 +506,7 @@ Page({
     },
 //聚焦于子组件上
     parentFocusInput: function () {
-        console.log("父：调用子组件函数设置聚焦");
+        // console.log("父：调用子组件函数设置聚焦");
         this.selectComponent("#send-message-bar").setFocus();
     },
 
@@ -514,7 +514,7 @@ Page({
         const app = getApp();
         //console.log(app.globalData.chatting);
         //console.log(this.data.goodsOwner);
-        console.log(this.data.chat);
+        // console.log(this.data.chat);
         this.pageScrollToBottom();
     },
 

@@ -182,7 +182,7 @@ App({
                                                     })
                                                 },
                                                 fail: function () {
-                                                    console.log("getUserInfo失败")
+                                                    // console.log("getUserInfo失败")
                                                 }
                                             });
                                         } else {
@@ -277,7 +277,7 @@ App({
 
     onShow(){
 
-        console.log(this.globalData.userData);
+        // console.log(this.globalData.userData);
         //如果第一次进来，创建一个聊天记录的数组
         // var value = wx.getStorageSync('chatting')
         // if(!value){
@@ -289,7 +289,7 @@ App({
     },
     onHide(){
         wx.setStorageSync('chatting', this.globalData.chatting)
-        console.log("触发apponhide");
+        // console.log("触发apponhide");
         //全部改为已接收
         wx.cloud.callFunction({
             // 要调用的云函数名称
@@ -313,7 +313,7 @@ App({
           status: 2,
         }
       }).then(async res => {
-        console.log("未读信息",res);
+        // console.log("未读信息",res);
 
         //如果返回的信息不为0条
         if(res.result.data.length!=0)
@@ -336,7 +336,7 @@ App({
                             await db.collection('user').where({
                                 openid:res.result.data[0].sender
                             }).get().then(res1 => {
-                                console.log(res1.data)
+                                // console.log(res1.data)
                                 let tmp={
                                 openid:res1.data[0].openid,
                                 username:res1.data[0].username,
@@ -345,7 +345,7 @@ App({
                                 chat:[]
                             }
                             that.globalData.chatting.push(tmp)
-                            console.log("qianmian");
+                            // console.log("qianmian");
                             })
                     }
 
@@ -358,7 +358,7 @@ App({
                             {
                                 if(that.globalData.chatting[j].openid==res.result.data[i].sender)
                                 {
-                                    console.log("app.js插入一条");
+                                    // console.log("app.js插入一条");
                                     that.globalData.chatting[j].chat.push(res.result.data[i])
                                     that.globalData.chatting[j].isRead = false
                                     break;
@@ -382,8 +382,8 @@ App({
     {
         // 监听聊天
         let that = this;
-        console.log(this.globalData);
-        console.log(this.globalData.userData);
+        // console.log(this.globalData);
+        // console.log(this.globalData.userData);
         const db = wx.cloud.database()
         this.globalData.chat = db.collection('chat')
         .where({
@@ -394,7 +394,7 @@ App({
         .orderBy('time', 'asc')
         .watch({
             onChange: function(snapshot) {
-            console.log('snapshot', snapshot)
+            // console.log('snapshot', snapshot)
 
 
 
@@ -417,12 +417,12 @@ App({
                     if(that.globalData.chatting[i].openid==snapshot.docChanges[0].doc.sender)
                     {
                         flag=1;
-                        console.log("已存在对象");
+                        // console.log("已存在对象");
                         break;
                     }
                 }
                 if(flag==0){
-                    console.log("不存在对象");
+                    // console.log("不存在对象");
                     //不存在就创建该对象
                 const db = wx.cloud.database()
                 db.collection('user').where({

@@ -25,7 +25,7 @@ const db = cloud.database()
 exports.main = async (event, context) => {
     const wxContext = cloud.getWXContext()
     try {
-        console.log("获取到数据", event.arrayData);
+        // console.log("获取到数据", event.arrayData);
         if (event.arrayData.length === 0) {
             console.warn("传入数组为空");
             return {
