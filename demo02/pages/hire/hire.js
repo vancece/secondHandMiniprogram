@@ -4,13 +4,13 @@
  * @Author: Ghost
  * @Date: 2020-09-20 16:50:14
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-27 15:34:53
+ * @LastEditTime: 2020-10-27 16:04:15
  */
 Page({
     data: {
         goods:[],
         count:1,//进行了几次分页搜索
-        finish:false//是否搜索完全部
+        finish:true//是否搜索完全部
     },
     onLoad: async function (options) {
 
@@ -64,6 +64,11 @@ Page({
                 that.setData({
                     finish:true
                 })
+              }
+              else{
+                that.setData({
+                  finish:false
+              })
               }
             }
           })
