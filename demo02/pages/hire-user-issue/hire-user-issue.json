@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "modal-loading": "/components/modal-loading/modal-loading"
+  }
+}

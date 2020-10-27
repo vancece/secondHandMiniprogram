@@ -1,0 +1,237 @@
+/*
+ * @Descripttion: 
+ * @version: 
+ * @Author: Ghost
+ * @Date: 2020-10-27 15:31:17
+ * @LastEditors: Ghost
+ * @LastEditTime: 2020-10-27 15:57:49
+ */
+// pages/hire-user-issue/hire-user-issue.js
+Page({
+
+  /**
+   * 页面的初始数据
+   */
+  data: {
+      //列表滑动方向
+      ListTouchDirection: null,
+      //商品数据
+      goodsData: [],
+      currentGid: '',
+      currentIndex: -1,
+  },
+
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad: function (options) {
+        wx.setNavigationBarTitle({
+          title: '我的发布'
+      })
+      this.showLoadingModal()
+      this.initGoodsData();
+  },
+
+
+      //!!!列表滑动部分
+        // ListTouch触摸开始
+        ListTouchStart(e) {
+          this.setData({
+              ListTouchStart: e.touches[0].pageX
+          })
+      },
+
+      // ListTouch计算方向
+      ListTouchMove(e) {
+          //这里加上30是因为如果是0的话，很容易就能滑动，容易造成误滑动
+          if (e.touches[0].pageX - this.data.ListTouchStart > 60) {
+              this.setData({
+                  ListTouchDirection: 'right'
+              });
+          } else if (e.touches[0].pageX - this.data.ListTouchStart < -70) {
+              this.setData({
+                  ListTouchDirection: 'left'
+              });
+          }
+      },
+
+      // ListTouch计算滚动
+      ListTouchEnd(e) {
+          if (this.data.ListTouchDirection === 'left') {
+              this.setData({
+                  modalName: e.currentTarget.dataset.target
+              })
+          } else {
+              this.setData({
+                  modalName: null
+              })
+          }
+          this.setData({
+              ListTouchDirection: null
+          })
+      },
+
+//初始化商品数据
+      initGoodsData() {
+          wx.cloud.callFunction({
+              name: 'userGetAllIssue',
+              data:{
+                status:2//超值租商品
+              }
+          }).then((res) => {
+              // console.log(res.result);
+              this.setData({
+                  goodsData: res.result,
+              });
+              this.hideLoadingModal();
+              //教会用户滑动页面
+              setTimeout(() => {
+                  if (this.data.goodsData.length > 0) {
+                      this.setData({
+                          modalName: 'move-box-0'
+                      })
+                      setTimeout(() => {
+                          this.setData({
+                              modalName: null
+                          })
+                      }, 1200)
+                  }
+              }, 500)
+
+          })
+      },
+
+//等待模态框
+//显示loading-modal
+      showLoadingModal() {
+          this.selectComponent("#modal-loading").showLoadingModal();
+      },
+
+//隐藏loading-modal
+      hideLoadingModal() {
+          this.selectComponent("#modal-loading").hideLoadingModal();
+      },
+
+      //更新特定goods的status为2
+      updateGoodsStatusTo2ByGid() {
+          this.hideModal();
+          wx.cloud.callFunction({
+              name: 'updateGoodsStatusTo2ByGid',
+              data: {
+                  gid: this.data.currentGid,
+                  status:2
+              }
+          }).then((res) => {
+              console.log(res);
+              wx.showToast({
+                  title: '成功',
+                  icon: 'success',
+                  duration: 1000
+              });
+              this.data.goodsData[this.data.currentIndex].status = 2;
+              this.setData({
+                  goodsData: this.data.goodsData
+              });
+              this.clearCurrentGid();
+          });
+      },
+      //删除用户所属的发布gid
+      deleteIssueAndGoods() {
+          this.toggle();
+          this.hideModal();
+          wx.cloud.callFunction({
+              name: 'userDeleteGoodsByGid',
+              data: {
+                  gid: this.data.currentGid,
+                  status:2
+              }
+          }).then((res) => {
+              //为了避免删除了动画还在执行，所以添加此代码
+              this.setData({
+                  animation: ''
+              });
+              console.log(res);
+              wx.showToast({
+                  title: '删除成功',
+                  icon: 'success',
+                  duration: 1000
+              });
+
+              //删除某一个数组
+              let newGoodsData = [];
+              for (let i = 0; i < this.data.goodsData.length; i++) {
+                  if (i !== this.data.currentIndex) {
+                      newGoodsData.push(this.data.goodsData[i]);
+                  }
+              }
+
+              this.setData({
+                  goodsData: newGoodsData
+              });
+              this.clearCurrentGid();
+          });
+      },
+      //确认删除
+      confirmDeleteIssue(e) {
+          this.data.currentGid = e.currentTarget.dataset.gid;
+          this.data.currentIndex = e.currentTarget.dataset.index;
+          this.setData({
+              modalName: 'DialogModal2'
+          })
+      },
+      //确认已经被售出
+      confirmAlreadyBeSold(e){
+          this.data.currentGid = e.currentTarget.dataset.gid;
+          this.data.currentIndex = e.currentTarget.dataset.index;
+          this.setData({
+              modalName: 'DialogModal1'
+          });
+      },
+      //清除currentGid
+      clearCurrentGid() {
+          this.data.currentGid = '';
+          this.data.currentIndex = -1;
+      },
+      hideModal() {
+          this.setData({
+              modalName: null
+          });
+      },
+      //动画
+      toggle() {
+          let that = this;
+          that.setData({
+              currentIndex: that.data.currentIndex,
+              animation: 'slide-left'
+          });
+          setTimeout(function () {
+              if (that.data.animation !== '') {
+                  wx.showToast({
+                      title: '失败',
+                      icon: 'fail',
+                      image: '/static/img/fail.png',
+                      duration: 1500
+                  });
+                  that.setData({
+                      animation: ''
+                  });
+              }
+
+          }, 5000)
+      },
+      //进行跳转函数
+      redirectToDetail(e) {
+          // console.log("准备进行条状");
+          // console.log(e);
+          wx.navigateTo({
+              url: '/pages/hire-detail/hire-detail?_id=' + e.currentTarget.dataset.gid
+          }).then(()=>{
+              this.data.goodsData[e.currentTarget.dataset.target].view += 1;
+              this.setData({
+                  goodsData: this.data.goodsData
+              });
+          });
+          this.clearCurrentGid();
+      },
+  
+})

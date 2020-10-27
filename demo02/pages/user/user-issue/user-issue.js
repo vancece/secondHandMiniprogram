@@ -59,6 +59,9 @@ Page({
         initGoodsData() {
             wx.cloud.callFunction({
                 name: 'userGetAllIssue',
+                data:{
+                    status:1//普通商品
+                  }
             }).then((res) => {
                 // console.log(res.result);
                 this.setData({
@@ -99,7 +102,8 @@ Page({
             wx.cloud.callFunction({
                 name: 'updateGoodsStatusTo2ByGid',
                 data: {
-                    gid: this.data.currentGid
+                    gid: this.data.currentGid,
+                    status:1//普通商品
                 }
             }).then((res) => {
                 console.log(res);
@@ -122,7 +126,8 @@ Page({
             wx.cloud.callFunction({
                 name: 'userDeleteGoodsByGid',
                 data: {
-                    gid: this.data.currentGid
+                    gid: this.data.currentGid,
+                    status:1//普通商品
                 }
             }).then((res) => {
                 //为了避免删除了动画还在执行，所以添加此代码

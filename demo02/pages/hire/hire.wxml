@@ -40,6 +40,9 @@
     <view class="action text-grey" bindtap="toRelease">
       <view class="cuIcon-similar"></view> 发布
     </view>
+    <view class="action text-grey" bindtap="toMyRelease">
+      <view class="cuIcon-my"></view> 我的发布
+    </view>
   </view>
 
 

@@ -42,7 +42,8 @@
     "pages/user/user-my-receive-order/receive-order-detail/receive-order-detail",
     "pages/hire-order/hire-order",
     "pages/hire-detail/hire-detail",
-    "pages/goods404/goods404"
+    "pages/goods404/goods404",
+    "pages/hire-user-issue/hire-user-issue"
   ],
   "window": {
     "backgroundTextStyle": "light",

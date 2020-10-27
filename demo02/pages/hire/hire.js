@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-09-20 16:50:14
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-25 13:53:50
+ * @LastEditTime: 2020-10-27 15:34:53
  */
 Page({
     data: {
@@ -74,6 +74,12 @@ Page({
         wx.navigateTo({
             url: '../../pages/hire-release/hire-release'
         });
+    },
+
+    toMyRelease(){
+      wx.navigateTo({
+        url: '/pages/hire-user-issue/hire-user-issue'
+    });
     },
 
      //跳转到detail页面
