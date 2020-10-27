@@ -174,6 +174,7 @@ Page({
         //2.设置商品状态为已售出
         const goods = require("../../../../moudles/database/goods/changeStatus.js")
         let result = await goods.changeStatusByGoodsId(e.currentTarget.dataset.goodsId, 2);
+        await this.changeOrderStatus(e);
         // console.log(result);
     },
 
