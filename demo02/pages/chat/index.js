@@ -103,7 +103,7 @@ Page({
       })
       app.globalData.indexChat = this
 
-      console.log("123123123",this.data.chat);
+      // console.log("123123123",this.data.chat);
 
        //如果全部都点击了，说明全部已读，取消红点
   var flag=0;
