@@ -55,11 +55,6 @@
         <text class="line-grey"></text>
 
         <view class="line-content">
-            <text class="line-content-left">期望交易地址：</text>
-            <text class="line-content-right">{{orderData.address}}</text>
-        </view>
-
-        <view class="line-content">
             <text class="line-content-left">期望交易时间：</text>
             <text class="line-content-right">{{orderData.expectTimeStamp}}</text>
         </view>
