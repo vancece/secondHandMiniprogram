@@ -1,314 +1,314 @@
 {
-  "description": "项目配置文件",
-  "cloudfunctionRoot": "cloud/",
-  "packOptions": {
-    "ignore": []
-  },
-  "setting": {
-    "urlCheck": true,
-    "es6": true,
-    "enhance": false,
-    "postcss": true,
-    "preloadBackgroundData": false,
-    "minified": true,
-    "newFeature": false,
-    "coverView": true,
-    "nodeModules": false,
-    "autoAudits": false,
-    "showShadowRootInWxmlPanel": true,
-    "scopeDataCheck": false,
-    "uglifyFileName": false,
-    "checkInvalidKey": true,
-    "checkSiteMap": true,
-    "uploadWithSourceMap": true,
-    "compileHotReLoad": false,
-    "useMultiFrameRuntime": false,
-    "useApiHook": true,
-    "babelSetting": {
-      "ignore": [],
-      "disablePlugins": [],
-      "outputPath": ""
-    },
-    "useIsolateContext": true,
-    "useCompilerModule": true,
-    "userConfirmedUseCompilerModuleSwitch": false,
-    "packNpmManually": false,
-    "packNpmRelationList": []
-  },
-  "compileType": "miniprogram",
-  "libVersion": "2.12.1",
-  "appid": "wxa75f3d4f55bb0480",
-  "projectname": "demo02",
-  "debugOptions": {
-    "hidedInDevtools": []
-  },
-  "scripts": {},
-  "isGameTourist": false,
-  "simulatorType": "wechat",
-  "simulatorPluginLibVersion": {},
-  "cloudfunctionTemplateRoot": "cloudfunctionTemplate",
-  "condition": {
-    "search": {
-      "current": -1,
-      "list": []
-    },
-    "conversation": {
-      "current": -1,
-      "list": []
-    },
-    "plugin": {
-      "current": -1,
-      "list": []
-    },
-    "game": {
-      "current": -1,
-      "list": []
-    },
-    "gamePlugin": {
-      "current": -1,
-      "list": []
-    },
-    "miniprogram": {
-      "current": -1,
-      "list": [
-        {
-          "id": -1,
-          "name": "发布",
-          "pathName": "pages/release/index",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "聊天",
-          "pathName": "pages/chat/index",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "具体聊天",
-          "pathName": "pages/chatting/index",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "个人信息",
-          "pathName": "pages/user-information/index",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "我的发布",
-          "pathName": "pages/mypost/index",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "学生认证",
-          "pathName": "pages/identification/index",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "常见问题",
-          "pathName": "pages/question/index",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": 7,
-          "name": "商品详情",
-          "pathName": "pages/detail/detail",
-          "query": "_id=8e5be7055f66fedc002c50676e5a89b3",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "收藏",
-          "pathName": "pages/collection/index",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "留言通知",
-          "pathName": "pages/notice/index",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "首页",
-          "pathName": "pages/home/index",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "其他人信息",
-          "pathName": "pages/user-information-others/index",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "检查测试",
-          "pathName": "pages/test/check/check",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "数据库测试",
-          "pathName": "pages/test/dataTest",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "图片压缩测试",
-          "pathName": "pages/test/photo-compress-test/photo-compress-test",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": 14,
-          "name": "pages/test/get-user-setting/get-user-setting",
-          "pathName": "pages/test/photo-compress-test/photo-compress-test",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": 16,
-          "name": "申请获取用户信息模态框测试页面",
-          "pathName": "pages/test/modal-dialog-to-get-user-information/modal-dialog-to-get-user-information",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": 17,
-          "name": "加载中模态框测试",
-          "pathName": "pages/test/modal-loading/modal-loading",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "我的",
-          "pathName": "pages/user/user",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "雪花算法测试",
-          "pathName": "pages/test/snow-flake-test/snow-flake-test",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": 20,
-          "name": "商品详情",
-          "pathName": "pages/detail/detail",
-          "query": "_id=33416b755f5e325a01b1fa1924b2ab54",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "promiseTest",
-          "pathName": "pages/test/promise-test/promise-test",
-          "query": "_id= 65825b355f411d0b001af80136bec092",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "user-issue用户查看发布页面",
-          "pathName": "pages/user/user-issue/user-issue",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "pages/user/user-favor/user-favor",
-          "pathName": "pages/user/user-favor/user-favor",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "pages/user/user-new-comment/user-new-comment",
-          "pathName": "pages/user/user-new-comment/user-new-comment",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "足迹",
-          "pathName": "pages/footprint/footprint",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "云函数测试",
-          "pathName": "pages/test/cloud-function-test/index",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "安全内容检查",
-          "pathName": "pages/test/securityContent/index",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "图片安全检测测试",
-          "pathName": "pages/test/securityImgCheck/index",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "罪恶语言模块测试",
-          "pathName": "pages/test/evilTextCheckModule/index",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "user-我发起的订单",
-          "pathName": "pages/user/user-my-order/user-my-order",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "user-我接收到的订单",
-          "pathName": "pages/user/user-my-receive-order/user-my-receive-order",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "超值租",
-          "pathName": "pages/hire/hire",
-          "query": "",
-          "scene": null
-        },
-        {
-          "id": -1,
-          "name": "超值租详情",
-          "pathName": "pages/hire-detail/hire-detail",
-          "scene": null
-        }
-      ]
-    }
-  }
+	"description": "项目配置文件",
+	"cloudfunctionRoot": "cloud/",
+	"packOptions": {
+		"ignore": []
+	},
+	"setting": {
+		"urlCheck": true,
+		"es6": true,
+		"enhance": false,
+		"postcss": true,
+		"preloadBackgroundData": false,
+		"minified": true,
+		"newFeature": false,
+		"coverView": true,
+		"nodeModules": false,
+		"autoAudits": false,
+		"showShadowRootInWxmlPanel": true,
+		"scopeDataCheck": false,
+		"uglifyFileName": false,
+		"checkInvalidKey": true,
+		"checkSiteMap": true,
+		"uploadWithSourceMap": true,
+		"compileHotReLoad": false,
+		"babelSetting": {
+			"ignore": [],
+			"disablePlugins": [],
+			"outputPath": ""
+		},
+		"useIsolateContext": true,
+		"useCompilerModule": true,
+		"userConfirmedUseCompilerModuleSwitch": false,
+		"useMultiFrameRuntime": false,
+		"useApiHook": true,
+		"packNpmManually": false,
+		"packNpmRelationList": []
+	},
+	"compileType": "miniprogram",
+	"libVersion": "2.12.1",
+	"appid": "wxa75f3d4f55bb0480",
+	"projectname": "demo02",
+	"debugOptions": {
+		"hidedInDevtools": []
+	},
+	"scripts": {},
+	"isGameTourist": false,
+	"simulatorType": "wechat",
+	"simulatorPluginLibVersion": {},
+	"cloudfunctionTemplateRoot": "cloudfunctionTemplate",
+	"condition": {
+		"search": {
+			"current": -1,
+			"list": []
+		},
+		"conversation": {
+			"current": -1,
+			"list": []
+		},
+		"plugin": {
+			"current": -1,
+			"list": []
+		},
+		"game": {
+			"current": -1,
+			"list": []
+		},
+		"gamePlugin": {
+			"current": -1,
+			"list": []
+		},
+		"miniprogram": {
+			"current": -1,
+			"list": [
+				{
+					"id": -1,
+					"name": "发布",
+					"pathName": "pages/release/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "聊天",
+					"pathName": "pages/chat/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "具体聊天",
+					"pathName": "pages/chatting/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "个人信息",
+					"pathName": "pages/user-information/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "我的发布",
+					"pathName": "pages/mypost/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "学生认证",
+					"pathName": "pages/identification/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "常见问题",
+					"pathName": "pages/question/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": 7,
+					"name": "商品详情",
+					"pathName": "pages/detail/detail",
+					"query": "_id=8e5be7055f66fedc002c50676e5a89b3",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "收藏",
+					"pathName": "pages/collection/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "留言通知",
+					"pathName": "pages/notice/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "首页",
+					"pathName": "pages/home/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "其他人信息",
+					"pathName": "pages/user-information-others/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "检查测试",
+					"pathName": "pages/test/check/check",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "数据库测试",
+					"pathName": "pages/test/dataTest",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "图片压缩测试",
+					"pathName": "pages/test/photo-compress-test/photo-compress-test",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": 14,
+					"name": "pages/test/get-user-setting/get-user-setting",
+					"pathName": "pages/test/photo-compress-test/photo-compress-test",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": 16,
+					"name": "申请获取用户信息模态框测试页面",
+					"pathName": "pages/test/modal-dialog-to-get-user-information/modal-dialog-to-get-user-information",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": 17,
+					"name": "加载中模态框测试",
+					"pathName": "pages/test/modal-loading/modal-loading",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "我的",
+					"pathName": "pages/user/user",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "雪花算法测试",
+					"pathName": "pages/test/snow-flake-test/snow-flake-test",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": 20,
+					"name": "商品详情",
+					"pathName": "pages/detail/detail",
+					"query": "_id=33416b755f5e325a01b1fa1924b2ab54",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "promiseTest",
+					"pathName": "pages/test/promise-test/promise-test",
+					"query": "_id= 65825b355f411d0b001af80136bec092",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "user-issue用户查看发布页面",
+					"pathName": "pages/user/user-issue/user-issue",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "pages/user/user-favor/user-favor",
+					"pathName": "pages/user/user-favor/user-favor",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "pages/user/user-new-comment/user-new-comment",
+					"pathName": "pages/user/user-new-comment/user-new-comment",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "足迹",
+					"pathName": "pages/footprint/footprint",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "云函数测试",
+					"pathName": "pages/test/cloud-function-test/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "安全内容检查",
+					"pathName": "pages/test/securityContent/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "图片安全检测测试",
+					"pathName": "pages/test/securityImgCheck/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "罪恶语言模块测试",
+					"pathName": "pages/test/evilTextCheckModule/index",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "user-我发起的订单",
+					"pathName": "pages/user/user-my-order/user-my-order",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "user-我接收到的订单",
+					"pathName": "pages/user/user-my-receive-order/user-my-receive-order",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "超值租",
+					"pathName": "pages/hire/hire",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "超值租详情",
+					"pathName": "pages/hire-detail/hire-detail",
+					"scene": null
+				}
+			]
+		}
+	}
 }
