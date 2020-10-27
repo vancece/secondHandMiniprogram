@@ -51,8 +51,8 @@ Page({
       "isnew": false
   }
   ],
-  good:[],
-  good1:[]
+  good:null,
+  good1:null
   },
 
   /**
