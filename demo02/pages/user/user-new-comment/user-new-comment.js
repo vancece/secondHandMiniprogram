@@ -141,12 +141,13 @@ Page({
 
     //跳转到
     navigateTo(e) {
-        // console.log("准备进行跳转");
         // console.log(e.currentTarget.dataset.src);
+        this.deleteNewCommentNotice(e);
+
         wx.navigateTo({
             url: e.currentTarget.dataset.src
         });
-        this.deleteNewCommentNotice(e);
+        // console.log("准备进行跳转");
     },
 
     //删除

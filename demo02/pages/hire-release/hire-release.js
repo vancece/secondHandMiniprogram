@@ -235,7 +235,7 @@ Page({
         //手机号码正则表达式
         const telephoneReq = /^(((13[0-9]{1})|(14[0-9]{1})|(15[0-9]{1})|(16[0-9]{1})|(18[0-9]{1})|(19[0-9]{1})|(17[0-9]{1}))+\d{8})$/;
         //检查手机号码的有效性
-        if (this.data.goods.publicTelephone !== '' && !telephoneReq.test(this.data.goods.publicTelephone)) {
+        if (!(this.data.goods.publicTelephone === '' || this.data.goods.publicTelephone === 0)&& !telephoneReq.test(this.data.goods.publicTelephone)) {
             wx.showToast({
                 title: '手机电话号码格式无效',
                 icon: 'none',
