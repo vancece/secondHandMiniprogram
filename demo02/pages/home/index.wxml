@@ -14,6 +14,8 @@
           <text class="tarbar-text">校园二手购</text>
         </view> -->
 
+
+
 <searchbar></searchbar>
 <card-swiper id="card-swiper"></card-swiper>
 <list-menu class="component"></list-menu>
@@ -24,6 +26,7 @@
     <block wx:if="{{true}}">
 
         <!--商品-->
+        <view class="cu-load {{'loading'}}" wx:if="{{showLoading}}"></view>
         <view class="goods-box">
             <view class="good" wx:for="{{goods}}" wx:key="goods" data-target-goods-id="{{item._id}}"
                   bindtap="navigatorToDetail">

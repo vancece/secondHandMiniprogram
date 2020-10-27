@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-10-22 14:11:07
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-23 20:05:58
+ * @LastEditTime: 2020-10-27 12:21:03
  */
 // 云函数入口文件
 const cloud = require('wx-server-sdk')
@@ -79,7 +79,7 @@ exports.main = async (event, context) => {
         },
       },
       templateId: 'kCAVFpTBTw6B2r2dm8Hx6JEDr1jGOD5meJqOIhLR8ew',
-      miniprogramState: 'developer'
+      miniprogramState: 'trial'
     })
   return result
   }
