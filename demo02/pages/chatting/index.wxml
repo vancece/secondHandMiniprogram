@@ -59,6 +59,6 @@
         <!--<button bindtap="clearInput">父组件的clearInput</button>-->
 <send-message-bar-with-emoji bind:cemojiCfBg="cemojiCfBg"
                              bind:parentButtonTap="parentButtonTap" id="send-message-bar"
-                             bind:parentChangeBg="parentChangeBg" left-icon="favor"
-                             bind:parentLeftIconPassed="parentLeftIconPassed" left-icon-changed="favor"
+                             bind:parentChangeBg="parentChangeBg" left-icon="none"
+                             bind:parentLeftIconPassed="parentLeftIconPassed" left-icon-changed="none"
                              left-icon-changed-color="grey"></send-message-bar-with-emoji>

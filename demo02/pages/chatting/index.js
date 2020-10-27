@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 12:43:55
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-26 21:35:33
+ * @LastEditTime: 2020-10-27 12:14:21
  */
 const getTimeStamp = require("../../moudles/time/getTimeStamp/getTimeStamp.js")
 const app = getApp();
@@ -385,12 +385,13 @@ onShow(){
         let hh = nd.getHours() + ':';
         if(nd.getMinutes() < 10)
         {
-            var mm = Array(2).join(0) + nd.getMinutes().slice(-2)
+            var mm = '0'+nd.getMinutes()
             mm = mm + ':'
         }
         else{
             var mm = nd.getMinutes() + ':';
         }
+     
         let ss = nd.getSeconds();
         console.log(YY + MM + dd + hh + mm + ss);
         var tmp_time = YY + MM + dd + " "+ hh + mm + ss;
@@ -458,7 +459,7 @@ onShow(){
 
 }
 
-this.pageScrollToBottom()
+
 
     //上传到数据库
     wx.cloud.callFunction({
@@ -478,6 +479,7 @@ this.pageScrollToBottom()
         this.parentFocusInput();
     }
     this.clearInput()
+    this.pageScrollToBottom()
 },
 //父组件处理子组件要求改变遮罩状态
 parentChangeBg:function(e) {

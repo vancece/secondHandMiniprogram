@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-26 13:58:46
+ * @LastEditTime: 2020-10-27 12:03:44
  */
 // @Author: vancece
 // @Time: 2020/9/20 12:48
@@ -114,7 +114,8 @@ Page({
             search: true//是否搜索
         },
         show: false,
-        recommendGoodsData: []//首页推荐商品数据
+        recommendGoodsData: [],//首页推荐商品数据
+        showLoading:false
     },
 
     /**
@@ -217,7 +218,8 @@ Page({
                         this.setData({
                          //   [count]:that.data.menus[(that.data.showData.target - 1)].count - 1,
                             [bottom]:true,
-                            show:true
+                            show:true,
+                            showLoading:false
                         })
                         let target = this.data.showData.target;
 
@@ -349,6 +351,7 @@ Page({
                             //改变showData的值
                             this.setData({
                                 ["showData.count"]:that.data.showData.count+1,
+                                showLoading:false
                             })
                         }
                 })
@@ -376,7 +379,8 @@ Page({
             this.setData({
                 ["showData.target"]:e.detail.target,
                 ["showData.count"]:1,
-                ["showData.search"]:true
+                ["showData.search"]:true,
+                showLoading:true
             })
             
             this.search()
