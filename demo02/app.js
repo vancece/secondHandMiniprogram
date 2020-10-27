@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-26 13:37:53
+ * @LastEditTime: 2020-10-27 11:48:25
  */
 //app.js
 App({
@@ -301,7 +301,7 @@ App({
           })
     },
 
-    loadChat(){
+    async loadChat(){
 
         let that =this
          //接收未接收的聊天数据
@@ -312,81 +312,68 @@ App({
         data: {
           status: 2,
         }
-      }).then(res => {
+      }).then(async res => {
         console.log("未读信息",res);
-        //放进对应的人员中
-        for(let i=0;i<res.result.data.length;i++)
+
+        //如果返回的信息不为0条
+        if(res.result.data.length!=0)
         {
-            let flag=0;//查询是否存在该对象
-            for(let j=0;j< that.globalData.chatting.length;j++)
-            {
-                if(that.globalData.chatting[j].openid == res.result.data[i].sender)
-                {
-                    flag=1;
-                    break;
-                }
-            }
-            if(flag==0)
-            {
-                //不存在
-                const db = wx.cloud.database()
-                db.collection('user').where({
-                 openid:res.result.data[i].sender
-               }).get().then(res1 => {
-                 console.log(res1.data)
-                 let tmp={
-                   openid:res1.data[0].openid,
-                   username:res1.data[0].username,
-                   imageUrl:res1.data[0].imageUrl,
-                   isRead:false,
-                   chat:[]
-               }
-               that.globalData.chatting.push(tmp)
-               console.log("qianmian");
-            
-                //把接收到的消息放进全局的聊天变量中
-                for(let j=0;j<that.globalData.chatting.length;j++)
-                {
-                    if(that.globalData.chatting[j].openid==res.result.data[i].sender)
+
+                    let flag=0;//查询是否存在该对象
+                    for(let j=0;j< that.globalData.chatting.length;j++)
                     {
-                        console.log("app.js插入一条");
-                        that.globalData.chatting[j].chat.push(res.result.data[i])
-                        that.globalData.chatting[j].isRead = false
-                        break;
+                        if(that.globalData.chatting[j].openid == res.result.data[0].sender)
+                        {
+                            flag=1;
+                            break;
+                        }
                     }
-                }
-  
-                  //显示小红点
-                  wx.showTabBarRedDot({
-  
-                      index: 3,
-              
-                  });
-              
 
-               })
-            }
-            else{
-                //存在
-                //把接收到的消息放进全局的聊天变量中
-                for(let j=0;j<that.globalData.chatting.length;j++)
-                {
-                    if(that.globalData.chatting[j].openid==res.result.data[i].sender)
+                    //不存在
+                    if(flag==0)
                     {
-                        console.log("app.js插入一条");
-                        that.globalData.chatting[j].chat.push(res.result.data[i])
-                        that.globalData.chatting[j].isRead = false
-                        break;
+                            const db = wx.cloud.database()
+                            await db.collection('user').where({
+                                openid:res.result.data[0].sender
+                            }).get().then(res1 => {
+                                console.log(res1.data)
+                                let tmp={
+                                openid:res1.data[0].openid,
+                                username:res1.data[0].username,
+                                imageUrl:res1.data[0].imageUrl,
+                                isRead:false,
+                                chat:[]
+                            }
+                            that.globalData.chatting.push(tmp)
+                            console.log("qianmian");
+                            })
                     }
-                }
 
-                //显示小红点
-                wx.showTabBarRedDot({
-
-                    index: 3,
+                    //放进对应的人员中
+                    for(let i=0;i<res.result.data.length;i++)
+                    {
+                        
+                            //把接收到的消息放进全局的聊天变量中
+                            for(let j=0;j<that.globalData.chatting.length;j++)
+                            {
+                                if(that.globalData.chatting[j].openid==res.result.data[i].sender)
+                                {
+                                    console.log("app.js插入一条");
+                                    that.globalData.chatting[j].chat.push(res.result.data[i])
+                                    that.globalData.chatting[j].isRead = false
+                                    break;
+                                }
+                            }
             
-                });
-            }
+                            //显示小红点
+                            wx.showTabBarRedDot({
+            
+                                index: 3,
+                        
+                            });
+                        
+                    }
+
         }
       })
     },

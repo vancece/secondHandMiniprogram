@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-08-15 11:55:02
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-25 11:53:58
+ * @LastEditTime: 2020-10-27 11:23:06
  */
 // pages/chat/index.js
 const app = getApp();
@@ -103,6 +103,7 @@ Page({
       })
       app.globalData.indexChat = this
 
+      console.log("123123123",this.data.chat);
 
        //如果全部都点击了，说明全部已读，取消红点
   var flag=0;
