@@ -212,6 +212,18 @@ Page({
 
 // //消息订阅
     subscribeSend(){
+        if(this.data.wechatName=='')
+        {
+            this.setData({
+                wechatName:"无"
+            })
+        }
+        if(this.data.leaveMessage=='')
+        {
+            this.setData({
+             leaveMessage:"无"
+            })
+        }
         wx.cloud.callFunction({
             name: 'loadMessage',
             data: {

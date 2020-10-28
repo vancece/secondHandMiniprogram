@@ -4,7 +4,7 @@
  * @Author: Ghost
  * @Date: 2020-10-22 14:11:07
  * @LastEditors: Ghost
- * @LastEditTime: 2020-10-27 12:21:03
+ * @LastEditTime: 2020-10-28 19:16:12
  */
 // 云函数入口文件
 const cloud = require('wx-server-sdk')
@@ -72,7 +72,7 @@ exports.main = async (event, context) => {
       lang: 'zh_CN',
       data: {
         thing1: {
-          value: event.goodsTitle
+          value: event.thing1
         },
        thing2: {
           value: event.thing2
