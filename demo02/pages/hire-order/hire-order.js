@@ -211,17 +211,20 @@ Page({
     },
 
 // //消息订阅
-    subscribeSend() {
-        let sequence = "用户 " + this.data.name + "向您提交了订单，点击查看详情。"
+    subscribeSend(){
         wx.cloud.callFunction({
             name: 'loadMessage',
             data: {
                 status: 3,
                 toUser: this.data.goodsData.ownerWxid,
-                goodsTitle: "新订单提醒",
-                remark: sequence
+                thing1: this.data.goodsData.title,
+                thing2: this.data.wechatName,
+                thing3: this.data.address,
+                time4: this.data.date + " " + this.data.time,
+                thing5: this.data.leaveMessage
             }
         }).then();
+
     },
 
 })

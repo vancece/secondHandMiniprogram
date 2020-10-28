@@ -74,11 +74,20 @@ exports.main = async (event, context) => {
         thing1: {
           value: event.goodsTitle
         },
-        thing8: {
-          value: event.remark
+       thing2: {
+          value: event.thing2
+       },
+        thing3: {
+          value: event.thing3
         },
+        time4: {
+          value: event.time4
+        },
+        thing5: {
+          value: event.thing5
+        }
       },
-      templateId: 'kCAVFpTBTw6B2r2dm8Hx6JEDr1jGOD5meJqOIhLR8ew',
+      templateId: 'bcn9jneoNPscPzjcHIqWtOY3Su0sqOfoekYBUg8Y-mo',
       miniprogramState: 'trial'
     })
   return result
