@@ -166,7 +166,7 @@ subscribeSend(){
 
      //点击订阅消息按钮
      orderNotice() {
-        let tmplIds = 'kCAVFpTBTw6B2r2dm8Hx6JEDr1jGOD5meJqOIhLR8ew'
+        let tmplIds = 'bcn9jneoNPscPzjcHIqWtOY3Su0sqOfoekYBUg8Y-mo'
         wx.requestSubscribeMessage({
             tmplIds: [tmplIds],
             success(res) {
