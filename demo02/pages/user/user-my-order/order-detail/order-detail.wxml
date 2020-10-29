@@ -62,9 +62,9 @@
         </view>
         <view class="line-content" wx:if="{{orderData.ownerWechatName !== null || orderData.ownerWechatName !== ''}}">
             <text class="line-content-left">收货人微信号：</text>
-            <text class="line-content-right">{{orderData.ownerName}}</text>
+            <text class="line-content-right">{{orderData.ownerWechatName}}</text>
         </view>
-        <view class="line-content" wx:if="{{orderData.ownerWechatName !== null || orderData.ownerWechatName !== ''}}">
+        <view class="line-content" wx:if="{{orderData.ownerTelephone !== null || orderData.ownerTelephone !== ''}}">
             <text class="line-content-left">收货人手机号：</text>
             <text class="line-content-right">{{orderData.ownerTelephone}}</text>
         </view>
