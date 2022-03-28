@@ -37,6 +37,7 @@
     "pages/hire-search/hire-search",
     "pages/hire-release/hire-release",
     "pages/user/user-my-order/user-my-order",
+    "pages/user/user-favor/user-favor",
     "pages/user/user-my-receive-order/user-my-receive-order",
     "pages/user/user-my-order/order-detail/order-detail",
     "pages/user/user-my-receive-order/receive-order-detail/receive-order-detail",
