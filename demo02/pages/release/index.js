@@ -1,6 +1,6 @@
 /*
- * @Descripttion: 
- * @version: 
+ * @Descripttion:
+ * @version:
  * @Author: Ghost
  * @Date: 2020-08-14 17:50:12
  * @LastEditors: Ghost
@@ -487,58 +487,8 @@ Page({
     },
 
     //图片敏感信息检测
-    async checkImg(path) {
-        //1.先将图片转为base64编码
-        return new Promise(resolve => {
-            wx.getFileSystemManager().readFile({
-                filePath: path, //选择图片返回的相对路径
-                encoding: 'base64', //编码格式
-                success: res => { //成功的回调
-                    //2.进行图片敏感信息测试
-                    // console.log('data:image/png;base64,' + res.data);
-                    let base64Code = res.data;
-                    console.log("长度");
-                    console.log(base64Code.length);
-                    //222222222222222222222222222222222222222222222蛋疼
-                    if(base64Code.length > 188628) {
-                        resolve(true);
-                        return ;
-                    }
-                    wx.serviceMarket.invokeService({
-                        service: 'wxee446d7507c68b11',
-                        api: 'imgSecCheck',
-                        data: {
-                            "Action": "ImageModeration",
-                            //要检查的敏感信息的内容
-                            "Scenes": ["PORN", "POLITICS", "TERRORISM"],
-                            // "Scenes": ["PORN"],
-                            "ImageBase64": base64Code,
-                        },
-                    }).then(res => {
-                        console.log("checkFinished");
-                        console.log(res.data.Response);
-                        if (res.data.Response.PornResult !== null && res.data.Response.PornResult.Suggestion !== 'PASS'
-                            || (res.data.Response.PoliticsResult !== null && res.data.Response.Suggestion !== 'PASS')
-                            || (res.data.Response.DisgustResult !== null) && res.data.DisgustResul.Suggestion !== 'PASS') {
-                            //如果图片包含敏感信息的话
-
-                            console.log("return false");
-                            resolve(false);
-                        } else {
-
-                            console.log("return true");
-                            resolve(true);
-                        }
-                    })
-                },
-                fail: res=>{
-                    console.log("fail!!!!!!!!!!!!!!!!!!!!!");
-                    console.log(res);
-                }
-            });
-        })
-
-
+    async checkImg() {
+        return true;
     }
 
 });

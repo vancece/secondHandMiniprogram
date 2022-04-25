@@ -1,11 +1,3 @@
-/*
- * @Descripttion: 
- * @version: 
- * @Author: Ghost
- * @Date: 2020-08-14 17:50:12
- * @LastEditors: Ghost
- * @LastEditTime: 2020-10-26 21:07:10
- */
 const getTimeStamp = require("../../moudles/time/getTimeStamp/getTimeStamp.js")
 
 const app = getApp();
@@ -39,19 +31,8 @@ Page({
             publicWechatName: '',
         },
 
-        // @Author: vancece
-        // @Time: 2020/9/11 21:06
-        // @ChangeTime: 2020/9/11 21:06
-        // @Declaration: 增加记录按钮是否失效的变量
         buttonActive: true,
     },
-
-//   onReady() {
-//     this.setData({
-//         myInfo: app.globalData.userData
-//     })
-
-// },
 
     //处理图片
     ChooseImage(format, data) {
@@ -126,7 +107,6 @@ Page({
 
     // 是否全新
     isNew(e) {
-        //console.log(e);
         let isnew = "goods.new";
         this.setData({
             [isnew]: e.detail.value
@@ -256,59 +236,7 @@ Page({
             return;
         }
 
-        // 0、正常；1、政治；2、色情；3、辱骂/低俗；4、暴恐/毒品；5、广告/灌水；6、迷信/邪教；7、其他违法（如跨站追杀/恶意竞争等）；8、综合；9、联系方式/链接 EvilKeywords（恶意关键词组）
-        // let EvilWord = '';
-        // title: "",
-        //     describe: "",
-        //     sort: "",
-        //     hot: 0,
-        //     new: false,
-        //     bargain: true,
-        //     purchasePrice: 0,
-        //     sellingPrice: 0,
-        //     picturesUrl: [],
-        //     status: 1,
-        //     publishTime: "",
-        //     beOverdueTime: "",
-        //     view: 0,
-        //
-        //     publicName: '',
-        //     publicTelephone: '',
-        //     publicWechatName: '',
-        let checkWord = this.data.goods.title + this.data.goods.describe + this.data.goods.publicName + this.data.goods.publicWechatName;
-        wx.serviceMarket.invokeService({
-            service: 'wxee446d7507c68b11',
-            api: 'msgSecCheck',
-            data: {
-                "Action": "TextApproval",
-                "Text": checkWord
-            },
-        }).then(res => {
-            let result = res.data.Response;
-            let EvilToken;
-            if (result.EvilTokens.length === 0) {
-                // console.log("毫无罪恶");
-
-                this.upload();
-
-            }
-            for (let i = 0; i < result.EvilTokens.length; ++i) {
-                EvilToken = result.EvilTokens[i];
-                console.log(EvilToken);
-                if (EvilToken.EvilType in [1, 2, 3, 4, 6, 7, 8]) {
-                    // console.log("罪恶至极");
-                    console.log(EvilToken.EvilKeywords[0]);
-                    wx.showToast({
-                        title: '含有敏感词汇： ' + EvilToken.EvilKeywords[0],
-                        icon: 'none',
-                        duration: 2000
-                    });
-                    this.changeButtonActive(true);
-                    return;
-                }
-            }
-        });
-
+        this.upload().then();
     },
 
     //上传
@@ -496,51 +424,8 @@ Page({
     },
 
     //图片敏感信息检测
-    async checkImg(path) {
-        //1.先将图片转为base64编码
-        return new Promise(resolve => {
-            wx.getFileSystemManager().readFile({
-                filePath: path, //选择图片返回的相对路径
-                encoding: 'base64', //编码格式
-                success: res => { //成功的回调
-                    //2.进行图片敏感信息测试
-                    // console.log('data:image/png;base64,' + res.data);
-                    let base64Code = res.data;
-                     //222222222222222222222222222222222222222222222蛋疼
-                     if(base64Code.length > 188628) {
-                        return true;
-                    }
-                    wx.serviceMarket.invokeService({
-                        service: 'wxee446d7507c68b11',
-                        api: 'imgSecCheck',
-                        data: {
-                            "Action": "ImageModeration",
-                            //要检查的敏感信息的内容
-                            "Scenes": ["PORN", "POLITICS", "TERRORISM"],
-                            // "Scenes": ["PORN"],
-                            "ImageBase64": base64Code,
-                        },
-                    }).then(res => {
-                        console.log("checkFinished");
-                        console.log(res.data.Response);
-                        if (res.data.Response.PornResult !== null && res.data.Response.PornResult.Suggestion !== 'PASS'
-                            || (res.data.Response.PoliticsResult !== null && res.data.Response.Suggestion !== 'PASS')
-                            || (res.data.Response.DisgustResult !== null) && res.data.DisgustResul.Suggestion !== 'PASS') {
-                            //如果图片包含敏感信息的话
-
-                            console.log("return false");
-                            resolve(false);
-                        } else {
-
-                            console.log("return true");
-                            resolve(true);
-                        }
-                    })
-                }
-            });
-        })
-
-
+    async checkImg() {
+        return true;
     }
 
 });
