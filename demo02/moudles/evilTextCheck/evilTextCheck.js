@@ -1,5 +1,8 @@
 const evilTextCheck = function (content) {
-    return true;
+    return {
+        result: true,
+        evilWord: ''
+    }
 }
 
 //一定要在这里面注册，否则没有用

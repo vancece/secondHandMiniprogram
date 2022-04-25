@@ -99,29 +99,9 @@ Page({
         }
         this.disableButton();
 
-        //在这里检查留言的信息是否合法
-        const evilTextCheck = require("../../moudles/evilTextCheck/evilTextCheck.js");
-        // console.log("await");
-        let result = await evilTextCheck.evilTextCheck(e.detail.message);
-        //如果含有敏感词汇的话
-        if (!result.result) {
-            wx.showToast({
-                title: '请改敏感词汇' + result.evilWord,
-                icon: 'none',
-                duration: 2000
-            });
-            this.ableButton();
-            return;
-        }
-
-        //发送到数据库
-
         //每次push之后记得将responseTarget改为空
         //1.如果是留言
-        const that = this;
         if (this.data.isDefaultComment) {
-            //包装传送数据
-
             wx.cloud.callFunction({
                 name: 'leaveMessageToNobodyInGoodsDisplay',
                 data: {

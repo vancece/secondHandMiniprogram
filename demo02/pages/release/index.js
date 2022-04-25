@@ -1,12 +1,3 @@
-/*
- * @Descripttion:
- * @version:
- * @Author: Ghost
- * @Date: 2020-08-14 17:50:12
- * @LastEditors: Ghost
- * @LastEditTime: 2020-10-26 12:46:56
- */
-
 const app = getApp();
 Page({
     data: {
@@ -39,10 +30,6 @@ Page({
             publicWechatName: '',
         },
 
-        // @Author: vancece
-        // @Time: 2020/9/11 21:06
-        // @ChangeTime: 2020/9/11 21:06
-        // @Declaration: 增加记录按钮是否失效的变量
         buttonActive: true,
     },
 
@@ -125,9 +112,9 @@ Page({
             [title]: e.detail.value
         })
     },
+
     //商品详情的输入框
     goodsDetail(e) {
-        // console.log(e);
         let describe = "goods.describe";
         this.setData({
             [describe]: e.detail.value
@@ -136,7 +123,6 @@ Page({
 
     //商品分类
     PickerChange(e) {
-        // console.log(e);
         this.setData({
             index: e.detail.value
         })
@@ -148,7 +134,6 @@ Page({
 
     // 是否全新
     isNew(e) {
-        //console.log(e);
         let isnew = "goods.new";
         this.setData({
             [isnew]: e.detail.value
@@ -157,7 +142,6 @@ Page({
 
     // 不接受还价
     isBargain(e) {
-        // console.log(e);
         let isBargain = "goods.bargain";
         this.setData({
             [isBargain]: e.detail.value
@@ -166,7 +150,6 @@ Page({
 
     // 购入价
     purchasePrice(e) {
-        //console.log(e);
         let purchasePrice = "goods.purchasePrice";
         this.setData({
             [purchasePrice]: Number(e.detail.value)
@@ -175,28 +158,24 @@ Page({
 
     //现卖价
     sellingPrice(e) {
-        //console.log(e);
         let sellingPrice = "goods.sellingPrice";
         this.setData({
             [sellingPrice]: Number(e.detail.value)
         })
     },
     publicName(e) {
-        //console.log(e);
         let publicName = "goods.publicName";
         this.setData({
             [publicName]: e.detail.value
         })
     },
     publicTelephone(e) {
-        //console.log(e);
         let publicTelephone = "goods.publicTelephone";
         this.setData({
             [publicTelephone]: e.detail.value
         })
     },
     publicWechatName(e) {
-        //console.log(e);
         let publicWechatName = "goods.publicWechatName";
         this.setData({
             [publicWechatName]: e.detail.value
@@ -281,16 +260,10 @@ Page({
             return;
         }
 
-        // /*
-        // * @Author: vancece
-        // * @Time: 2020/10/21 19:17
-        // * @ChangeTime: 2020/10/21 19:17
-        // * @Declaration: 添加公开信息验证
-        // */
         //手机号码正则表达式
         const telephoneReq = /^(((13[0-9]{1})|(14[0-9]{1})|(15[0-9]{1})|(16[0-9]{1})|(18[0-9]{1})|(19[0-9]{1})|(17[0-9]{1}))+\d{8})$/;
         //检查手机号码的有效性
-        if (!(this.data.goods.publicTelephone === '' || this.data.goods.publicTelephone === 0)&& !telephoneReq.test(this.data.goods.publicTelephone)) {
+        if (!(this.data.goods.publicTelephone === '' || this.data.goods.publicTelephone === 0) && !telephoneReq.test(this.data.goods.publicTelephone)) {
             wx.showToast({
                 title: '手机电话号码格式无效',
                 icon: 'none',
@@ -311,40 +284,8 @@ Page({
             return;
         }
 
-        // 0、正常；1、政治；2、色情；3、辱骂/低俗；4、暴恐/毒品；5、广告/灌水；6、迷信/邪教；7、其他违法（如跨站追杀/恶意竞争等）；8、综合；9、联系方式/链接 EvilKeywor ds（恶意关键词组）
-        // let EvilWord = '';
-        // title: "",
-        //     describe: "",
-        //     sort: "",
-        //     hot: 0,
-        //     new: false,
-        //     bargain: true,
-        //     purchasePrice: 0,
-        //     sellingPrice: 0,
-        //     picturesUrl: [],
-        //     status: 1,
-        //     publishTime: "",
-        //     beOverdueTime: "",
-        //     view: 0,
-        //
-        //     publicName: '',
-        //     publicTelephone: '',
-        //     publicWechatName: '',
-        let checkWord = this.data.goods.title + this.data.goods.describe + this.data.goods.publicName + this.data.goods.publicWechatName;
         this.showLoadingModal();
-        //进行敏感文字检测
-        const evilTextCheck = require("../../moudles/evilTextCheck/evilTextCheck.js");
-        let result = await evilTextCheck.evilTextCheck(checkWord);
-        if(!result.result) {
-            wx.showToast({
-                title: '文字包含敏感信息：' + result.evilWord,
-                icon: 'none',
-                duration: 2000
-            });
-            this.changeButtonActive(true);
-            this.hideLoadingModal();
-            return;
-        }
+
         await this.upload();
     },
 
@@ -368,30 +309,6 @@ Page({
                 filePath: tmp.tempFilePath, // 小程序临时文件路径
             })
             this.data.goods.picturesUrl.push(tmp1.fileID);
-
-            //检查图片是否含有敏感的信息
-            //^^^^^^^^^^这个代码可能会超时！！！！！！！！！！
-            let res = await this.checkImg(tmp.tempFilePath);
-            if (!res) {
-                wx.showToast({
-                    title: '图片' + i + '包含敏感信息',
-                    icon: 'none',
-                    duration: 2000
-                });
-                //清除图片
-                this.setData({
-                    imgList: []
-                })
-                this.hideLoadingModal();
-                this.changeButtonActive(true);
-                return;
-            } else {
-                wx.showToast({
-                    title: '图片' + i + '通过敏感检测',
-                    icon: 'none',
-                    duration: 2000
-                });
-            }
         }
 
 
@@ -407,17 +324,7 @@ Page({
                 goods: this.data.goods
             },
             success: function (res) {
-                // <!--
-                // * @CreatedTime: 2020/8/22 15:14
-                // * @FileName: index
-                // * @FilePath: I:\WeiXin\ershougou\demo02\pages\release\index.js
-                // * @Author: vancece
-                // * @Email: vancece@outlook.com
-                // * @LastChangeTime: 2020年9月11日21:14:09
-                // * @Declaration: 如果发布成功传参数并跳转到detail页面
-                // -->
                 //重定向页面
-                // console.log("即将跳转")
                 wx.showToast({
                     title: '可通过商品详情页面右上角订阅交易推送噢~',
                     icon: 'none',
@@ -442,11 +349,7 @@ Page({
             }
         });
     },
-    // @Author: vancece
-    // @Time: 2020/9/11 21:18
-    // @ChangeTime: 2020/9/11 21:18
-    // @Declaration:
-    //修改button有效性
+
     changeButtonActive(isActive) {
         this.setData({
             buttonActive: isActive
@@ -460,12 +363,7 @@ Page({
     hideLoadingModal() {
         this.selectComponent("#modal-loading").hideLoadingModal();
     },
-    // /*
-    // * @Author: vancece
-    // * @Time: 2020/10/21 18:45
-    // * @ChangeTime: 2020/10/21 18:45
-    // * @Declaration: 添加表单公开信息
-    // */
+
     //如果公开信息栏的问题按钮被按到的话
     questionButtonClick() {
         this.setData({
@@ -485,10 +383,4 @@ Page({
         const positiveNumber = /^[+]{0,1}[1-9]\d*$|^[+]{0,1}(0\.\d*[1-9])$|^[+]{0,1}([1-9]\d*\.\d*[1-9])$/;
         return positiveNumber.test(target);
     },
-
-    //图片敏感信息检测
-    async checkImg() {
-        return true;
-    }
-
 });
