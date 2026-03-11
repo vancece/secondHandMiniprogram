@@ -44,8 +44,8 @@
     },
     "compileType": "miniprogram",
     "libVersion": "2.12.1",
-    "appid": "wxa75f3d4f55bb0480",
-    "projectname": "demo02",
+    "appid": "your-appid-here",
+    "projectname": "secondHandMiniprogram",
     "debugOptions": {
         "hidedInDevtools": []
     },

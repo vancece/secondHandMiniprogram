@@ -10,7 +10,7 @@
 const cloud = require('wx-server-sdk')
 
 cloud.init({
-  env:"second-hand-5w4l0"
+  env: cloud.DYNAMIC_CURRENT_ENV  // 使用当前云环境
 })
 
 // 云函数入口函数

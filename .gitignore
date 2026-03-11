@@ -1,0 +1,33 @@
+# 微信小程序
+.DS_Store
+*.log
+*.swp
+*.swo
+*~
+
+# 临时文件
+~$*.docx
+~$*.xlsx
+
+# 编辑器配置
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# 依赖
+node_modules/
+npm-debug.log*
+
+# 微信开发者工具
+.wechat_devtools/
+
+# 云函数依赖
+cloud/*/node_modules/
+
+# 用户私有配置（需要用户自己配置）
+# project.config.json 中的 appid 需要替换
+
+# 系统文件
+Thumbs.db
+

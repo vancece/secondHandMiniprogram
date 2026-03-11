@@ -25,7 +25,7 @@ App({
         this.globalData.userDataInitFinished = false;
         const that = this;
         wx.cloud.init({
-            env: "second-hand-5w4l0"
+            env: "your-cloud-env-id"  // 请替换为你的云环境ID
         });
         this.globalData.userDataInitFinished = false;
         //0.缓存测试
